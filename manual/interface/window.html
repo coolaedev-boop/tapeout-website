@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Around the window · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="window.html" data-url="interface/window.html" aria-current="page"><i></i>Around the window</a>
+<a href="toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="interface/window.html">
+<h1 id="around-the-window">Around the window</h1>
+<p>A new game starts in <a href="panels.html#simple">Simple</a>, with only the board and your parts. This picture shows <strong>Builder</strong>, where everything is out. Click <strong>Logic</strong> at the top to choose it.</p>
+<p>Pick a part from the tray below the board. Once you place it, click it to see its settings in <strong>Inspect</strong>.</p>
+<div class="tour" markdown="0"><img src="../img/workbench.png" alt="The workbench with a board open, with nine places marked by number" width="1440" height="900"><b style="left:23.5%;top:2.6%">1</b><b style="left:61%;top:2.6%">2</b><b style="left:92%;top:10%">3</b><b style="left:8%;top:45%">4</b><b style="left:46%;top:28%">5</b><b style="left:93%;top:66%">6</b><b style="left:98.3%;top:55%">7</b><b style="left:56%;top:73.5%">8</b><b style="left:47%;top:95%">9</b></div>
+
+<ol class="key">
+<li><strong>Path.</strong> Home, Projects and the current board. When you go inside a chip, its name is added here. Click an earlier name to go back up.</li>
+<li><strong>Mode.</strong> Silicon, Logic or Assemble. Click the one you are in to change its <a href="panels.html#layouts">layout</a>. The dashed tape under the bar takes the mode's color, so you always know where you are.</li>
+<li><strong>Toolbar.</strong> Everything you can do right now, in groups. It changes with the mode. See <a href="toolbar.html">The toolbar</a>.</li>
+<li><strong>Left side.</strong> The Browser lists everything on the board. The Map shows the whole board. In a level, the Lesson is here too.</li>
+<li><strong>Board.</strong> Where you build. It is always there and always live.</li>
+<li><strong>Right side.</strong> Inspect shows whatever you selected and lets you change it. Memory, Code, Test bench, Debug and Budget open here.</li>
+<li><strong>Panel bar.</strong> One icon for each panel, the same ones on every board. Click to open it, click again to close it. <strong>＋</strong> adds more.</li>
+<li><strong>Bottom.</strong> The Parts tray, with every tape, gate and chip. Signals and the Console share this space, and Memory fits here too.</li>
+<li><strong>Tape deck.</strong> Play, step and rewind the clock. See <a href="tape-deck.html">Run and rewind</a>.</li>
+</ol>
+<h2 id="moving-around-the-board">Moving around the board</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pan</td>
+<td>Drag with the middle or right button, or hold <kbd>Space</kbd> and drag</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Scroll. It zooms at the pointer</td>
+</tr>
+<tr>
+<td>See the whole board</td>
+<td><kbd>F</kbd></td>
+</tr>
+<tr>
+<td>Jump somewhere far away</td>
+<td>Click or drag in the Map</td>
+</tr>
+<tr>
+<td>Hide everything but the board</td>
+<td><kbd>Tab</kbd>. Press it again to come back</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you zoom far out, chips turn into labeled blocks so that a large board stays readable.</p>
+<h2 id="selecting">Selecting</h2>
+<ul>
+<li>Click a part or a strip of tape to select it.</li>
+<li>Drag a box over empty board to select several.</li>
+<li>Click a switch or a single DIP slider to flip it.</li>
+<li>Double-click a chip to go inside.</li>
+<li>Double-click a memory to pull out its tape.</li>
+<li>Right-click a strip of tape to remove it.</li>
+</ul>
+<h2 id="if-you-are-lost">If you are lost</h2>
+<p>Press <kbd>Esc</kbd>. It closes one thing at a time: a menu, then the part in your hand, then a memory you pulled out, then an open panel or the part you picked, then one level up. Holding <kbd>Alt</kbd> shows the key of every tool that has one.</p>
+</article>
+<footer class="turn"><a href="../start/campaign.html"><small>Back</small>The campaign</a><a class="next" href="toolbar.html"><small>Next</small>The toolbar</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#moving-around-the-board">Moving around the board</a>
+<a href="#selecting">Selecting</a>
+<a href="#if-you-are-lost">If you are lost</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

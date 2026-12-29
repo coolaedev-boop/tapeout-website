@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your first circuit · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="first-circuit.html" data-url="start/first-circuit.html" aria-current="page"><i></i>Your first circuit</a>
+<a href="workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="start/first-circuit.html">
+<h1 id="your-first-circuit">Your first circuit</h1>
+<p>Make a lamp that needs both switches to turn on. Try it here first.</p>
+<figure class="board">
+<canvas aria-label="A starts on. Turn on B, then switch either one off. What happens to the lamp?" data-board="first" data-h="230"></canvas>
+<p><button class="try" data-try="first" hidden>Try it in the sandbox</button></p>
+<figcaption><strong>A</strong> starts on. Turn on <strong>B</strong>, then switch either one off. What happens to the lamp?</figcaption>
+</figure>
+<h2 id="open-an-empty-board">Open an empty board</h2>
+<ol>
+<li>From <strong>Home</strong>, choose <strong>Sandbox</strong>, then <strong>New board</strong>.</li>
+<li>Name the board and choose <strong>Start in Logic</strong>.</li>
+</ol>
+<h2 id="place-the-parts">Place the parts</h2>
+<ol>
+<li>In <strong>Parts</strong>, open <strong>In and out</strong> and pick <strong>Switch</strong>. Place two switches on the left, one below the other.</li>
+<li>Pick <strong>Output</strong> and place it to the right, level with the top switch.</li>
+<li>Press <kbd>Esc</kbd> to put the part down.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Faster</p>
+<p>Press <kbd>/</kbd> and type a part name to find it.</p>
+</div>
+<h2 id="join-them-with-tape">Join them with tape</h2>
+<ol>
+<li>Press <kbd>W</kbd>. Drag from the top switch to the output.</li>
+<li>Drag a second strip from the lower switch toward the right. Stop below the middle of the first strip.</li>
+<li>Choose <strong>AND</strong> in <strong>Gates</strong>. Drag it vertically across both strips, halfway between the switches and the output.</li>
+<li>Check that the teeth point toward the output. If they face the switches, press <kbd>V</kbd>, select the gate and press <kbd>T</kbd>.</li>
+</ol>
+<h2 id="try-it">Try it</h2>
+<p>Press <kbd>V</kbd> and click each switch. With just one switch on, the tape lights up to the gate. Turn on both and the signal reaches the lamp. You can leave the clock stopped.</p>
+<h2 id="check-every-case">Check every case</h2>
+<p>Press the <strong>Check</strong> icon on the right. The <strong>Test bench</strong> comes out. Try the four rows. Only the row with both inputs set to 1 should light the lamp.</p>
+<h2 id="keep-it-as-a-chip">Keep it as a chip</h2>
+<p>Select the AND strip and choose <strong>Make chip</strong> or press <kbd>Ctrl</kbd> <kbd>E</kbd>. The wires crossing the edge of the chip become its pins. Find the chip in <strong>My chips</strong> or double-click it on the board to look inside.</p>
+<h2 id="save">Save</h2>
+<p>Press <kbd>Ctrl</kbd> <kbd>S</kbd> to save. On a Mac, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.</p>
+<h2 id="next">Next</h2>
+<p>Try <a href="../parts/gates.html">OR and XOR</a> with the same switches, or start <a href="campaign.html">the campaign</a>.</p>
+</article>
+<footer class="turn"><a href="../index.html"><small>Back</small>Welcome</a><a class="next" href="workflow.html"><small>Next</small>From idea to chip</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#open-an-empty-board">Open an empty board</a>
+<a href="#place-the-parts">Place the parts</a>
+<a href="#join-them-with-tape">Join them with tape</a>
+<a href="#try-it">Try it</a>
+<a href="#check-every-case">Check every case</a>
+<a href="#keep-it-as-a-chip">Keep it as a chip</a>
+<a href="#save">Save</a>
+<a href="#next">Next</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

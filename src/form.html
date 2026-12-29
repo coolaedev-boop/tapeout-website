@@ -1,0 +1,9 @@
+<form class="join" data-open="{{open}}" action="{{kitAction}}" method="post">
+  <label for="{{id}}-email">Email address</label>
+  <div class="row">
+    <input id="{{id}}-email" name="email_address" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="{{id}}-note">
+    <button class="tape" type="submit">Join the wishlist</button>
+  </div>
+  <input type="hidden" name="fields[source]" value="direct">
+  <p id="{{id}}-note" class="note" role="status">Two emails, one for demo day and one for release. Unsubscribe any time.</p>
+</form>

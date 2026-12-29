@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test a circuit · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="testing.html" data-url="guides/testing.html" aria-current="page"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/testing.html">
+<h1 id="test-a-circuit">Test a circuit</h1>
+<p>A circuit that works for the case you tried may still be wrong for another. Test bench tries them all.</p>
+<h2 id="the-table-of-every-case">The table of every case</h2>
+<p>Open <strong>Test bench</strong> from the panel bar. For a board without a clock and with six input bits or fewer, you see every combination and its answer.</p>
+<ul>
+<li>Click a row to set the switches to it.</li>
+<li>The row that matches the switches right now is marked.</li>
+<li>Click a bit in the inputs to flip it, or type a number for a whole bus.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You type</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>42</code></td>
+<td>Decimal 42</td>
+</tr>
+<tr>
+<td><code>0x2A</code></td>
+<td>The same in hexadecimal</td>
+</tr>
+<tr>
+<td><code>0b101010</code></td>
+<td>The same in binary</td>
+</tr>
+<tr>
+<td><code>0b10XZ</code></td>
+<td>Bits can be X and Z too</td>
+</tr>
+</tbody>
+</table></div>
+<p>A number that is too big for its bus is refused, so you notice the mistake.</p>
+<h2 id="when-there-are-too-many-cases">When there are too many cases</h2>
+<p>Eight input bits already make 256 rows, and 32 make over four billion. Choose the cases that are likely to break:</p>
+<ol>
+<li>All zeros and all ones.</li>
+<li>The largest number plus one, to test the last carry.</li>
+<li>One bit on by itself, for each bit.</li>
+<li>A few ordinary numbers.</li>
+</ol>
+<p>Better still, test the small chip inside completely, then trust it in the large one.</p>
+<h2 id="circuits-with-a-clock">Circuits with a clock</h2>
+<p>The answer depends on what came before, so a table is not enough. Set the inputs, press <kbd>.</kbd> for one tick, and look. Use <strong>Probe</strong> on the wires you care about. The <strong>Signals</strong> panel then draws them over time.</p>
+<h2 id="in-a-level">In a level</h2>
+<p><strong>Verify</strong> runs the level's own test. When it fails, the rows are tried on your board and it stops at the first one that is wrong, with the switches already set to it. <strong>Test bench</strong> opens on that row: <code>1 → 0</code> means your lamp gave 1 and should give 0. The lamp has a cross on the board too.</p>
+<ul>
+<li><strong>Apply this row</strong> sets the switches to it again after you have tried something else.</li>
+<li><strong>Trace</strong> opens Debug and shows how the wrong value got there.</li>
+</ul>
+<p>Transistor levels are tested with all four signals on each input, so a cell must behave well when it is given X or Z.</p>
+</article>
+<footer class="turn"><a href="../parts/assemble.html"><small>Back</small>Assemble parts</a><a class="next" href="debugging.html"><small>Next</small>Find a fault</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#the-table-of-every-case">The table of every case</a>
+<a href="#when-there-are-too-many-cases">When there are too many cases</a>
+<a href="#circuits-with-a-clock">Circuits with a clock</a>
+<a href="#in-a-level">In a level</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

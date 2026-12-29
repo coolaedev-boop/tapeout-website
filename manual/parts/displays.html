@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Displays · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="displays.html" data-url="parts/displays.html" aria-current="page"><i></i>Displays</a>
+<a href="devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="parts/displays.html">
+<h1 id="displays">Displays</h1>
+<p>From one digit to a full-color screen, and a speaker.</p>
+<h2 id="7-segment">7-segment</h2>
+<p>Shows a number in hexadecimal, one digit for every four bits.</p>
+<figure class="board">
+<canvas aria-label="A 7-segment digit on a counter." data-board="counter" data-h="230"></canvas>
+<p><button class="try" data-try="counter" hidden>Try it in the sandbox</button></p>
+<figcaption>A 7-segment digit on a counter.</figcaption>
+</figure>
+<h2 id="8-8-matrix">8 × 8 matrix</h2>
+<p>Sixty-four small lamps on one 64-bit bus. Bit 0 is the top left. Each group of eight bits is a row.</p>
+<figure class="board">
+<canvas aria-label="Click the small sliders to draw." data-board="pixels" data-h="260"></canvas>
+<p><button class="try" data-try="pixels" hidden>Try it in the sandbox</button></p>
+<figcaption><strong>Click the small sliders</strong> to draw.</figcaption>
+</figure>
+<h2 id="text-screen">Text screen</h2>
+<p>Its name in Parts is <strong>ASCII CRT</strong>. It shows the character whose code is on its eight-bit bus. <code>0x41</code> is the letter A.</p>
+<figure class="board">
+<canvas aria-label="A ROM feeds the screen one letter after another." data-board="rom" data-h="230"></canvas>
+<p><button class="try" data-try="rom" hidden>Try it in the sandbox</button></p>
+<figcaption>A ROM feeds the screen one letter after another.</figcaption>
+</figure>
+<h2 id="speaker">Speaker</h2>
+<p>Plays its wire while the board runs. Each time the wire goes from 0 to 1 and back, the cone moves out and in once. If that happens 440 times a second, you hear the note A.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>What you hear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 bit</td>
+<td>A plain note. The cone is all the way in or all the way out</td>
+</tr>
+<tr>
+<td>2 bits or more</td>
+<td>The cone goes as far as the number says, so you can shape the sound</td>
+</tr>
+</tbody>
+</table></div>
+<p>How high it sounds depends on the clock speed. Every wire of a counter is half as fast as the one before it, so the next wire plays the same note one octave lower.</p>
+<p>Click the speed next to <strong>Play</strong> to set how fast the clock runs. A speaker is silent while the board is paused or runs at top speed. Its volume is <strong>Workbench</strong> in Options.</p>
+<h2 id="framebuffer">Framebuffer</h2>
+<p>A color screen that is also a memory. Each pixel has an address. Write a color there and the pixel changes.</p>
+<figure class="board">
+<canvas aria-label="Random colors written to every pixel in turn." data-board="screen" data-h="300"></canvas>
+<p><button class="try" data-try="screen" hidden>Try it in the sandbox</button></p>
+<figcaption>Random colors written to every pixel in turn.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>1 to 1024 pixels each way. Ready-made: 64 × 64, 128 × 128 and 256 × 256</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Black and white, four greys, RGB332, RGB444, RGB565, RGB888</td>
+</tr>
+</tbody>
+</table></div>
+<p>The names tell you how the bits are divided. RGB332 has three bits of red, three of green and two of blue, which fits in one byte.</p>
+<p>To find a pixel's address, multiply its row by the width of the screen and add its column.</p>
+<h2 id="streaming-display">Streaming display</h2>
+<p>A screen without an address. It takes pixels one after another, from left to right and top to bottom, as an old television did.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PixelClk</td>
+<td>Moves to the next pixel</td>
+</tr>
+<tr>
+<td>VSync</td>
+<td>Goes back to the top left</td>
+</tr>
+<tr>
+<td>WriteEn, PixelData</td>
+<td>The color, and whether to draw it</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>Where the next pixel goes</td>
+</tr>
+<tr>
+<td>FrameDone</td>
+<td>A pulse after the last pixel</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="make-it-bigger">Make it bigger</h2>
+<p>Select a screen and choose <strong>Bigger</strong> in Inspect. Its picture lifts off the board and floats, and you can drag its corner. Put it anywhere while you work on the circuit behind it. <strong>Full screen</strong>, on the picture's own bar, is for playing. Choose <strong>Bigger</strong> again to put it back.</p>
+<p>A framebuffer is also a memory, so <strong>Edit</strong> in the toolbar shows its pixels as words, and you can change them there.</p>
+<h2 id="section-note">Section note</h2>
+<p>A strip of masking tape with your words on it. It connects to nothing and it costs nothing. A board with labels is much easier to come back to.</p>
+</article>
+<footer class="turn"><a href="memory.html"><small>Back</small>Memory</a><a class="next" href="devices.html"><small>Next</small>Devices</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#7-segment">7-segment</a>
+<a href="#8-8-matrix">8 × 8 matrix</a>
+<a href="#text-screen">Text screen</a>
+<a href="#speaker">Speaker</a>
+<a href="#framebuffer">Framebuffer</a>
+<a href="#streaming-display">Streaming display</a>
+<a href="#make-it-bigger">Make it bigger</a>
+<a href="#section-note">Section note</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

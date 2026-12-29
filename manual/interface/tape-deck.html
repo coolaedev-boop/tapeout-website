@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Run and rewind · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="tape-deck.html" data-url="interface/tape-deck.html" aria-current="page"><i></i>Run and rewind</a>
+<a href="home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="interface/tape-deck.html">
+<h1 id="run-and-rewind">Run and rewind</h1>
+<p>The tape deck along the bottom runs the board's clock. It also remembers what happened, so you can wind back and look.</p>
+<figure class="board">
+<canvas aria-label="A counter. It goes up by one at each beat of the Clock tape on the left." data-board="counter" data-h="230"></canvas>
+<p><button class="try" data-try="counter" hidden>Try it in the sandbox</button></p>
+<figcaption>A counter. It goes up by one at each beat of the <strong>Clock</strong> tape on the left.</figcaption>
+</figure>
+<h2 id="the-keys">The keys</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key on the deck</th>
+<th>Shortcut</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Play</strong> or <strong>Pause</strong></td>
+<td><kbd>Space</kbd></td>
+<td>Runs the clock, or stops it</td>
+</tr>
+<tr>
+<td><strong>Step</strong></td>
+<td><kbd>.</kbd></td>
+<td>One tick</td>
+</tr>
+<tr>
+<td><strong>+10</strong></td>
+<td></td>
+<td>Ten ticks</td>
+</tr>
+<tr>
+<td><strong>Back</strong></td>
+<td></td>
+<td>One tick back</td>
+</tr>
+<tr>
+<td><strong>Reset</strong></td>
+<td></td>
+<td>Back to the start. Registers and RAM return to their first values</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-by">Step by</h2>
+<p>On a board with a processor you can choose how far <strong>Step</strong> and <strong>+10</strong> go: one <strong>Tick</strong>, one <strong>Clock</strong> or one whole <strong>Instruction</strong>. Inspect says which instruction it is at and what that one does. <strong>Back</strong> always goes one tick back.</p>
+<h2 id="speed">Speed</h2>
+<p>Drag the slider, or click the number to type a speed. You can write <code>2 Hz</code>, <code>5 kHz</code> or <code>10 MHz</code>, or choose <strong>Max</strong>. The number is a target. How fast a board really runs depends on its size and your computer, and Telemetry shows the true figure.</p>
+<h2 id="is-it-running">Is it running?</h2>
+<p>Look at the reels. They turn while the clock runs and stop when it is paused. You can still flip switches when they are still.</p>
+<p>If something is wrong, the line above the tape turns red and says what:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bus clash</strong></td>
+<td>Two parts are driving the same wire with different values</td>
+</tr>
+<tr>
+<td><strong>Short</strong></td>
+<td>A transistor board joins the supply straight to ground</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rewind">Rewind</h2>
+<p>Drag the tape between the two reels to the left. The whole board goes back with it: tape, lamps, registers and memory. Drag right to come forward again.</p>
+<p>If you flip a switch after winding back, history splits there. The deck puts a gold mark there, and the old future is dropped once you carry on. A coral mark shows where a stop was reached. Point at a mark to read its tick.</p>
+<p>The recorder keeps a limited stretch of ticks. At very high speed it cannot keep them all. Turn on <strong>Record every tick</strong> in the speed menu when you need each one.</p>
+<div class="admonition note">
+<p class="admonition-title">No clock on the board</p>
+<p>In Simple the deck is a single line that says so, and it grows when the board gets a clock. In Builder the keys are grey, because nothing waits for a tick. Changes show right away.</p>
+</div>
+</article>
+<footer class="turn"><a href="panels.html"><small>Back</small>Panels and layouts</a><a class="next" href="home.html"><small>Next</small>Home, Projects, Options</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#the-keys">The keys</a>
+<a href="#step-by">Step by</a>
+<a href="#speed">Speed</a>
+<a href="#is-it-running">Is it running?</a>
+<a href="#rewind">Rewind</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gates · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="gates.html" data-url="parts/gates.html" aria-current="page"><i></i>Gates</a>
+<a href="buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="parts/gates.html">
+<h1 id="gates">Gates</h1>
+<p>A gate looks at its inputs and gives one answer. Click the switches in each example to try it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Output is 1 when</th>
+<th>Transistors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#not">NOT</a></td>
+<td>the input is 0</td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="#buf">BUF</a></td>
+<td>the input is 1</td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="#and">AND</a></td>
+<td>both inputs are 1</td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="#nand">NAND</a></td>
+<td>at least one input is 0</td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="#or">OR</a></td>
+<td>at least one input is 1</td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="#nor">NOR</a></td>
+<td>both inputs are 0</td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="#xor">XOR</a></td>
+<td>the inputs are different</td>
+<td>made from other gates</td>
+</tr>
+<tr>
+<td><a href="#xnor">XNOR</a></td>
+<td>the inputs are the same</td>
+<td>made from other gates</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#mux">MUX</a> and <a href="#tri">TRI</a> choose and connect signals.</p>
+<p>The small tables show all four <a href="../basics/signals.html">signals</a>, not only 0 and 1. In these tables a floating input counts as unknown. On the board, gate tape reads loose tape as 0.</p>
+<h2 id="not">NOT</h2>
+<p>Turns a signal around. It is also called an inverter. Beads mark the output side of every gate that inverts.</p>
+<figure class="board">
+<canvas aria-label="A working NOT example." data-board="not" data-h="190"></canvas>
+<p><button class="try" data-try="not" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>NOT, all four states</caption><tr><th>In</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th>Out</th><td class="s1">1</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="buf">BUF</h2>
+<p>Repeats its input. It changes nothing about the answer. It is useful for giving a wire a name, or for holding a place.</p>
+<figure class="board">
+<canvas aria-label="A working BUF example." data-board="buf" data-h="190"></canvas>
+<p><button class="try" data-try="buf" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>BUF, all four states</caption><tr><th>In</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th>Out</th><td class="s0">0</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="and">AND</h2>
+<p>1 only when both inputs are 1. Use it to let a signal through only when another one allows it.</p>
+<figure class="board">
+<canvas aria-label="A working AND example." data-board="and" data-h="220"></canvas>
+<p><button class="try" data-try="and" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>AND, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s0">0</td><td class="s0">0</td><td class="s0">0</td><td class="s0">0</td></tr><tr><th class="s1">1</th><td class="s0">0</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sX">X</th><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="nand">NAND</h2>
+<p>The opposite of AND. Every other gate can be built from NANDs alone, which is why the campaign starts with it.</p>
+<figure class="board">
+<canvas aria-label="A working NAND example." data-board="nand" data-h="220"></canvas>
+<p><button class="try" data-try="nand" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>NAND, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s1">1</td><td class="s1">1</td><td class="s1">1</td><td class="s1">1</td></tr><tr><th class="s1">1</th><td class="s1">1</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sX">X</th><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="or">OR</h2>
+<p>1 when either input is 1, or both are.</p>
+<figure class="board">
+<canvas aria-label="A working OR example." data-board="or" data-h="220"></canvas>
+<p><button class="try" data-try="or" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>OR, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s0">0</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="s1">1</th><td class="s1">1</td><td class="s1">1</td><td class="s1">1</td><td class="s1">1</td></tr><tr><th class="sX">X</th><td class="sX">X</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="sX">X</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="nor">NOR</h2>
+<p>The opposite of OR. In a real chip two of them, crossed over, make a <a href="../basics/clocks.html#memory-without-a-clock">memory of one bit</a>.</p>
+<figure class="board">
+<canvas aria-label="A working NOR example." data-board="nor" data-h="220"></canvas>
+<p><button class="try" data-try="nor" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>NOR, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s1">1</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="s1">1</th><td class="s0">0</td><td class="s0">0</td><td class="s0">0</td><td class="s0">0</td></tr><tr><th class="sX">X</th><td class="sX">X</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="sX">X</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="xor">XOR</h2>
+<p>1 when the inputs are different. It adds two bits without the carry, and it flips a signal on demand: when one input is 1, the output is the opposite of the other.</p>
+<figure class="board">
+<canvas aria-label="A working XOR example." data-board="xor" data-h="220"></canvas>
+<p><button class="try" data-try="xor" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>XOR, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s0">0</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="s1">1</th><td class="s1">1</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sX">X</th><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="xnor">XNOR</h2>
+<p>1 when the inputs are the same. To test whether two numbers are equal, use one for each bit and AND the answers together.</p>
+<figure class="board">
+<canvas aria-label="A working XNOR example." data-board="xnor" data-h="220"></canvas>
+<p><button class="try" data-try="xnor" hidden>Try it in the sandbox</button></p>
+</figure>
+<div class="scroll"><table class="truth"><caption>XNOR, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s1">1</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="s1">1</th><td class="s0">0</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sX">X</th><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<h2 id="mux">MUX</h2>
+<p>Chooses one of two signals. The bottom input, <strong>S</strong>, is the selector: <strong>0 takes the top input, 1 takes the middle one</strong>. Its answer can be a whole bus.</p>
+<figure class="board">
+<canvas aria-label="Change S to choose between A and B." data-board="mux" data-h="260"></canvas>
+<p><button class="try" data-try="mux" hidden>Try it in the sandbox</button></p>
+<figcaption>Change <strong>S</strong> to choose between A and B.</figcaption>
+</figure>
+<p>If the selector is X but both inputs are the same, the answer is still known.</p>
+<h2 id="tri">TRI</h2>
+<p>Connects or lets go. The signal at the end of the tape is the enable. When it is 1, every wire the tape crosses goes through. When it is 0, the outputs are Z, as if the wires had been cut.</p>
+<figure class="board">
+<canvas aria-label="Turn EN off and the lamp has nothing driving it." data-board="tri" data-h="220"></canvas>
+<p><button class="try" data-try="tri" hidden>Try it in the sandbox</button></p>
+<figcaption>Turn <strong>EN</strong> off and the lamp has nothing driving it.</figcaption>
+</figure>
+<div class="scroll"><table class="truth"><caption>TRI, all four states</caption><tr><th>In \ Enable</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="sZ">Z</td><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="s1">1</th><td class="sZ">Z</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sX">X</th><td class="sZ">Z</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="sZ">Z</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<p>Use TRI when several parts share one wire. Turn on exactly one of them at a time. See <a href="buses.html#shared-bus">Shared bus</a>.</p>
+<h2 id="gates-for-a-whole-bus">Gates for a whole bus</h2>
+<p>Gate tape reads every wire it crosses, so the length of the strip decides how many inputs it has.</p>
+<ul>
+<li><strong>AND</strong>, <strong>OR</strong> and <strong>XOR</strong>, and their opposites, turn all those wires into one answer. XOR is 1 when an odd number of them are 1.</li>
+<li><strong>NOT</strong>, <strong>BUF</strong>, <strong>TRI</strong> and <strong>REG</strong> work on each wire by itself.</li>
+</ul>
+<p>To compare or combine two buses bit by bit, use <a href="library.html#wide-gates">Wide gates</a>.</p>
+</article>
+<footer class="turn"><a href="io.html"><small>Back</small>Switches and lamps</a><a class="next" href="buses.html"><small>Next</small>Buses</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#not">NOT</a>
+<a href="#buf">BUF</a>
+<a href="#and">AND</a>
+<a href="#nand">NAND</a>
+<a href="#or">OR</a>
+<a href="#nor">NOR</a>
+<a href="#xor">XOR</a>
+<a href="#xnor">XNOR</a>
+<a href="#mux">MUX</a>
+<a href="#tri">TRI</a>
+<a href="#gates-for-a-whole-bus">Gates for a whole bus</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

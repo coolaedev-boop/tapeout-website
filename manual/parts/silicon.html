@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Silicon parts · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="silicon.html" data-url="parts/silicon.html" aria-current="page"><i></i>Silicon parts</a>
+<a href="assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="parts/silicon.html">
+<h1 id="transistors">Transistors</h1>
+<p>These parts are in <strong>Silicon</strong> mode only. <a href="../basics/silicon.html">Down to transistors</a> explains how they work together.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VDD</strong></td>
+<td>The supply. Always 1</td>
+</tr>
+<tr>
+<td><strong>GND</strong></td>
+<td>Ground. Always 0</td>
+</tr>
+<tr>
+<td><strong>NMOS</strong></td>
+<td>Joins its two ends when its gate is 1</td>
+</tr>
+<tr>
+<td><strong>PMOS</strong></td>
+<td>Joins its two ends when its gate is 0. It has a small circle on its gate</td>
+</tr>
+<tr>
+<td><strong>Node</strong></td>
+<td>A point where wires meet. Use it to join more than two</td>
+</tr>
+<tr>
+<td><strong>Switch, LED</strong></td>
+<td>For trying a cell in the sandbox. They are not part of the finished cell</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nmos-and-pmos">NMOS and PMOS</h2>
+<figure class="board">
+<div class="cmos" data-cmos="not"></div>
+<figcaption>One of each makes an inverter.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>NMOS</th>
+<th>PMOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Open</td>
+<td>Joined</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Joined</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>X or Z</td>
+<td>Nobody knows</td>
+<td>Nobody knows</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use NMOS to connect to ground and PMOS to connect to the supply. The other way round gives a weak signal in a real chip, and Tapeout marks it.</p>
+<h2 id="build-cell">Build cell</h2>
+<p>Opens an empty cell with its rails and pins in place. If you have one unfinished, the button says <strong>Resume cell</strong>.</p>
+<p><strong>Verify &amp; promote</strong> checks every combination of all four signals, for cells with up to four inputs. A cell that passes takes the place of the plain gate in your designs.</p>
+<h2 id="wire">Wire</h2>
+<p>Silicon uses plain wire instead of tape. Green is a 1, blue-grey is a 0, dashed violet is Z, and red is X or a short.</p>
+</article>
+<footer class="turn"><a href="library.html"><small>Back</small>Ready-made chips</a><a class="next" href="assemble.html"><small>Next</small>Assemble parts</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#nmos-and-pmos">NMOS and PMOS</a>
+<a href="#build-cell">Build cell</a>
+<a href="#wire">Wire</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

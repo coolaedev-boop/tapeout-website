@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The campaign · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="campaign.html" data-url="start/campaign.html" aria-current="page"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="start/campaign.html">
+<h1 id="the-campaign">The campaign</h1>
+<p>Light a lamp with one strip of tape. Then wire two transistors into an inverter. Later you’ll reuse the parts you build to make a processor and write programs for it.</p>
+<p>The first time you play, a short scene shows where you are going, and then the first level opens. Any key skips the scene. <strong>Options → Accessibility → Watch the opening</strong> shows it again.</p>
+<p>Open the campaign from <strong>Home</strong>, or press <kbd>F2</kbd>.</p>
+<h2 id="first-light">First Light</h2>
+<p>The tape is ready and switch <strong>A</strong> is on. Bobbin changes his instructions as you switch between mouse, keyboard and controller. He uses your <a href="../interface/keys.html#remap-controls">current bindings</a>.</p>
+<ul>
+<li><strong>Mouse and keyboard</strong> — Drag from the dot beside <strong>A</strong> to the dot beside <strong>Y</strong>, then release.</li>
+<li><strong>Keyboard only</strong> — Use the arrows and press <kbd>Enter</kbd> at each end. Hold <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> with an arrow to jump between parts.</li>
+<li><strong>Controller</strong> — Move with the left stick and press Confirm at each end. Hold the left bumper and tap the D-pad to jump between parts.</li>
+</ul>
+<p>When the lamp lights, give your computer a name or accept the suggested one.</p>
+<h2 id="the-seven-zones">The seven zones</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>You build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Switches and logic</td>
+<td>A lamp that lights, an inverter and a NAND from transistors, then the other gates and a half adder</td>
+</tr>
+<tr>
+<td>2. Buses and arithmetic</td>
+<td>Adders, subtraction, selectors and an ALU</td>
+</tr>
+<tr>
+<td>3. Clock, state and memory</td>
+<td>An enabled flip-flop, registers, a program counter, RAM and ROM</td>
+</tr>
+<tr>
+<td>4. Single-core CPU</td>
+<td>A decoder, branches and a processor that runs a program</td>
+</tr>
+<tr>
+<td>5. Program your CPU</td>
+<td>Programs that add numbers, find the largest value and change data</td>
+</tr>
+<tr>
+<td>6. Multi-core</td>
+<td>A shared bus, an arbiter, a lock and two processors working together</td>
+</tr>
+<tr>
+<td>7. Tapeout</td>
+<td>The same work on two cores, then four, then the final check</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can start Zone 2 after <strong>Two Coins</strong> and Zone 3 after <strong>2-to-1 MUX</strong>. The <strong>Program Counter</strong> needs both the <strong>8-Bit Register</strong> and the <strong>4-Bit Ripple Adder</strong>. You can skip levels marked <strong>Optional</strong>.</p>
+<h2 id="in-a-level">In a level</h2>
+<ul>
+<li>What the circuit must do is at the top left of the board. Click it to open the <strong>Lesson</strong> panel, which also names the pins and shows the par score.</li>
+<li>The first level is done as soon as the lamp lights. In all others, <strong>Verify</strong> tests your circuit. You can also press <kbd>Enter</kbd>. The rows run on the board while you watch.</li>
+<li>If a test fails, the switches are set to the first failing case and the wrong output is marked. Fix it and verify again.</li>
+<li>When every row is right, the card shows your stars and the next level. Any key skips the scene before it, then <kbd>Enter</kbd> starts the next level and <kbd>Esc</kbd> goes back to your board.</li>
+<li>Some parts may be missing from the tray on purpose. Build them from the parts you have.</li>
+</ul>
+<h2 id="if-you-have-built-circuits-before">If you have built circuits before</h2>
+<p>Choose <strong>I’ve built circuits before</strong> in the first level, or <strong>Test out</strong> on the campaign tree. Build the last machine of a chapter from an empty board. If it passes, that chapter and the ones before it are open, and you go on with the next.</p>
+<h2 id="hints">Hints</h2>
+<p><strong>Bobbin</strong> is the small robot at the edge of the Parts tray. He shows what the level asks and gives the hints. Click him to read his note again. He is quiet while you work.</p>
+<p>Press <kbd>H</kbd> or choose <strong>Next hint</strong> on his note. Each one says more than the last. After that, Bobbin can do it instead of telling it:</p>
+<ul>
+<li>On many boards <strong>Show me</strong> shows the next step as a ghost: a chip that settles into its place, or a strip of tape that grows from pin to pin. Do it yourself where he shows it, and ask again for the next one.</li>
+<li>A dashed outline is a place for a chip. It says which one. Let go of the chip near it, and it lands exactly there.</li>
+<li>Where there is nothing to show, <strong>Guided solution</strong> shows a working circuit and opens the next level.</li>
+</ul>
+<p>After a guided solution the level is marked for another try, so you can come back and do it by yourself.</p>
+<p>For just the circuit requirements, turn on <strong>Spec only</strong> in <strong>Options → Accessibility</strong>. In the same place you can set Bobbin to <strong>Quiet</strong> or <strong>Off</strong>. When he is off, the hints are in the Lesson panel.</p>
+<h2 id="stars">Stars</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Star</th>
+<th>How to earn it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td>The circuit is correct</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>You used no more gates than par</td>
+</tr>
+<tr>
+<td>Third</td>
+<td>The longest chain of gates is no longer than par</td>
+</tr>
+</tbody>
+</table></div>
+<p>On levels with a cycle target, the two extra stars are for clock cycles and gate count. A correct answer always opens the next level, whatever the score. Your computer's speed never matters.</p>
+<h2 id="your-parts">Your parts</h2>
+<p>Later levels can reuse the parts you’ve built. On arithmetic levels, choose <strong>Use standard library</strong> to use the supplied parts.</p>
+<p>Pick any finished level on the map to <strong>Open my part</strong> or <strong>Use in sandbox</strong>.</p>
+</article>
+<footer class="turn"><a href="workflow.html"><small>Back</small>From idea to chip</a><a class="next" href="../interface/window.html"><small>Next</small>Around the window</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#first-light">First Light</a>
+<a href="#the-seven-zones">The seven zones</a>
+<a href="#in-a-level">In a level</a>
+<a href="#if-you-have-built-circuits-before">If you have built circuits before</a>
+<a href="#hints">Hints</a>
+<a href="#stars">Stars</a>
+<a href="#your-parts">Your parts</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

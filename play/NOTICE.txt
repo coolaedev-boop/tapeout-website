@@ -1,0 +1,64 @@
+TAPEOUT (Virtual Logic Simulator)
+Third-Party Software Notices and Licenses
+=========================================
+
+This application builds on the following third-party libraries and toolchains:
+
+1. .NET Runtime & Base Class Library
+   Copyright (c) .NET Foundation and Contributors
+   License: MIT License (https://licenses.nuget.org/MIT)
+
+2. BRUTAL Framework (Windowing, GLFW, Vulkan, OpenGL, ImGui bindings)
+   Used for native cross-platform windowing, rendering, and UI presentation.
+   BRUTAL game development framework is Copyright (c) 2024 Ahwoo Limited.
+   This product is built with BRUTAL, a game development framework by Ahwoo Limited,
+   used under the BRUTAL License v1.0. See Licenses/BRUTAL in the playtest package.
+   www.ahwoo.com/brutal
+
+3. Dear ImGui
+   Copyright (c) 2014-2026 Omar Cornut
+   License: MIT License (https://github.com/ocornut/imgui/blob/master/LICENSE.txt)
+
+4. GLFW
+   Copyright (c) 2002-2006 Marcus Geelnard
+   Copyright (c) 2006-2019 Camilla Lowy
+   License: zlib/libpng License (https://www.glfw.org/license.html)
+
+5. MoltenVK 1.4.2 (Vulkan on Apple's Metal, in the Mac version)
+   Copyright (c) The Brenwill Workshop Ltd.
+   License: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+   See Licenses/MoltenVK.txt in the playtest package. Changed for Tapeout: only the
+   Apple Silicon part is kept, and the file is named libvulkan.1.dylib.
+
+6. xUnit.net (test runner, development/test projects only)
+   Copyright (c) .NET Foundation and Contributors
+   License: Apache License 2.0
+
+7. Jost and JetBrains Mono (static instances of Google Fonts variable fonts)
+   Copyright 2020 The Jost Project Authors and The JetBrains Mono Project Authors
+   SIL Open Font License 1.1. See assets/fonts/Jost-OFL.txt and assets/fonts/JetBrainsMono-OFL.txt.
+
+8. Lucide (lucide-static 1.94.0), including Feather-derived icons
+   See assets/fonts/Lucide-LICENSE.txt for the ISC and MIT licenses and credits.
+
+9. Permanent Marker
+   Copyright (c) 2010 Font Diner, Inc.
+   License: Apache License 2.0. See assets/fonts/PermanentMarker-LICENSE.txt.
+
+10. Monaco Editor 0.58.0 (the editor core of Code - OSS), including the Codicons icon font
+   Copyright (c) Microsoft Corporation
+   License: MIT License; Codicons font: Creative Commons Attribution 4.0
+   See assets/code/LICENSES.txt for the full texts and the components Monaco includes.
+
+11. Music, room tones, sound effects and Bobbin's wordless sounds
+   Made for Tapeout with ElevenLabs (https://elevenlabs.io), then edited for the game.
+   They are part of the game under the ElevenLabs terms. Do not reuse or share them as separate files.
+
+Offline-First Guarantee:
+Tapeout requires no user account and no cloud connection.
+All circuit designs, custom chips, campaign progress, records, and settings are
+stored locally on your device.
+
+Play data:
+Playtest builds can send play data to PostHog, and only after you choose "Share play data".
+You can turn it off in Options at any time. Without that choice nothing is sent.

@@ -1,0 +1,29 @@
+@font-face { font-family: Tektur; src: url(Tektur.woff2) format("woff2"); font-weight: 400 900; }
+html, body { margin: 0; height: 100%; background: #0B0F16; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; }
+* { -webkit-tap-highlight-color: transparent; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+/* The notch, the round corners and the line at the bottom stay clear of every button. */
+#stage { position: absolute; left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); top: env(safe-area-inset-top, 0px); bottom: max(0px, env(safe-area-inset-bottom, 0px) - 8px); transition: transform .18s; }
+#game { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+#panels iframe { position: absolute; border: 0; background: #0B0F16; }
+#panels iframe.typing { position: fixed; left: 0 !important; top: var(--top) !important; width: 100% !important; height: var(--high) !important; z-index: 5; }
+/* The system keyboard only opens for a real field. 16 px keeps Safari from zooming in. */
+#keys { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; resize: none; pointer-events: none; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; background: #0B0F16; color: #E8EDF2; font: 15px system-ui, sans-serif; text-align: center; transition: opacity .3s; }
+#loading b { font: 900 clamp(34px, 8vw, 64px) Tektur, system-ui; letter-spacing: .02em; }
+#loading.done { visibility: hidden; opacity: 0; pointer-events: none; }
+#bar { width: min(300px, 60vw); height: 14px; margin: 18px auto 12px; background: #1B2430; border-radius: 2px; overflow: hidden; }
+#bar i { display: block; height: 100%; width: 0; background: #4FE0B0; transition: width .2s; }
+#loading span { color: #93A1B0; }
+#loading a { color: #4FE0B0; }
+#turn { position: absolute; inset: 0; display: none; place-items: center; background: #0B0F16; color: #E8EDF2; font: 16px system-ui, sans-serif; text-align: center; }
+#turn b { display: block; font: 700 26px Tektur, system-ui; margin: 14px 0 6px; }
+#turn span { color: #93A1B0; }
+@media (orientation: portrait) and (max-width: 520px) and (pointer: coarse) { #turn { display: grid; } }
+#loading > div { max-width: min(420px, 90vw); overflow-wrap: anywhere; }
+#bar { margin-inline: auto; }
+#loading button, #loading a { display: inline-block; font: inherit; padding: 12px 16px; }
+#loading button { border: none; border-radius: 4px; background: #4FE0B0; color: #0B0F16; cursor: pointer; }
+#loading button[hidden] { display: none; }
+#notice { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); max-width: 90vw; padding: 10px 16px; background: #171f2b; color: #fff; font: 15px system-ui; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #loading, #stage, #bar i { transition: none; } }

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From idea to chip · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="workflow.html" data-url="start/workflow.html" aria-current="page"><i></i>From idea to chip</a>
+<a href="campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="start/workflow.html">
+<h1 id="from-idea-to-chip">From idea to chip</h1>
+<p>The first three steps give you a reusable chip. If you want to check how fast it can run or put it on a breadboard, continue with step four.</p>
+<h2 id="1-build-it">1. Build it</h2>
+<p>Work in <strong>Logic</strong> mode. Place parts, join them with tape and flip switches as you go. Keep each idea small enough to test by itself.</p>
+<p><a href="first-circuit.html">Your first circuit</a> shows the basics. <a href="../basics/wires.html">Wires and buses</a> covers the rest.</p>
+<h2 id="2-test-it">2. Test it</h2>
+<p>Open <strong>Test bench</strong>. For a board without a clock and with up to six input bits, it lists every combination. For anything with a clock, step through it and read the <strong>Signals</strong> panel.</p>
+<p><a href="../guides/testing.html">Test a circuit</a> and <a href="../guides/debugging.html">Find a fault</a> explain how to track down a wrong answer.</p>
+<h2 id="3-make-it-a-chip">3. Make it a chip</h2>
+<p>Select the working part and press <kbd>Ctrl</kbd> <kbd>E</kbd>. Wires that crossed your selection become the pins. Now use that chip in something bigger, and test again.</p>
+<figure class="board">
+<canvas aria-label="The half adder from the first page, packed into a chip. It behaves the same." data-board="halfchip" data-h="250"></canvas>
+<p><button class="try" data-try="halfchip" hidden>Try it in the sandbox</button></p>
+<figcaption>The half adder from the first page, packed into a chip. It behaves the same.</figcaption>
+</figure>
+<p>Two half adders and an OR gate make a full adder. Chain four full adders to add four-bit numbers.</p>
+<h2 id="4-give-it-a-size-and-a-speed">4. Give it a size and a speed</h2>
+<p>So far your circuit has no delay, no size and no power use. Open the <strong>Budget</strong> panel and choose a chip spec. Tapeout now works out how large the chip would be, how fast it could run and how much power it would take.</p>
+<p>If it is too slow, split long chains of gates with registers. <a href="../guides/tapeout.html">Make a real chip</a> shows how.</p>
+<h2 id="5-sign-off-and-tape-out">5. Sign off and tape out</h2>
+<p><strong>Run Sign-Off</strong> checks the circuit, size, timing, power and yield. When they all pass, <strong>Tape it out</strong> makes a finished chip.</p>
+<p>A taped-out chip is fixed. If you change the design later, tape it out again to make the next revision. The old one keeps working where you used it.</p>
+<h2 id="6-put-it-on-a-board">6. Put it on a board</h2>
+<p>Switch to <strong>Assemble</strong>. Your chip now has a real package with legs. Plug it into a breadboard with resistors, lamps and buttons, and run it. When that works, turn it into a circuit board and export files for a board maker, KiCad or an FPGA.</p>
+<p><a href="../guides/assemble.html">Breadboards and PCBs</a> covers this step.</p>
+<div class="admonition note">
+<p class="admonition-title">Undo works at every step</p>
+<p>You can go back to Logic, change the design and come forward again. Nothing you built is thrown away.</p>
+</div>
+</article>
+<footer class="turn"><a href="first-circuit.html"><small>Back</small>Your first circuit</a><a class="next" href="campaign.html"><small>Next</small>The campaign</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#1-build-it">1. Build it</a>
+<a href="#2-test-it">2. Test it</a>
+<a href="#3-make-it-a-chip">3. Make it a chip</a>
+<a href="#4-give-it-a-size-and-a-speed">4. Give it a size and a speed</a>
+<a href="#5-sign-off-and-tape-out">5. Sign off and tape out</a>
+<a href="#6-put-it-on-a-board">6. Put it on a board</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

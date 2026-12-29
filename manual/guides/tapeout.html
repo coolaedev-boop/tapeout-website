@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make a real chip · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html" aria-current="page"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/tapeout.html">
+<h1 id="make-a-real-chip">Make a real chip</h1>
+<p>In Logic a circuit has no size and no delay. Give it a <strong>chip spec</strong> and Tapeout works out what it would be like in silicon. The wiring stays the same.</p>
+<h2 id="choose-a-spec">Choose a spec</h2>
+<p>Open <strong>Budget</strong>, or choose <strong>Tapeout</strong> in the Debug group, and pick an era:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Era</th>
+<th>Process</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1985 8-bit MCU</td>
+<td>1000 nm</td>
+</tr>
+<tr>
+<td>2000 desktop CPU</td>
+<td>180 nm</td>
+</tr>
+<tr>
+<td>2008 quad-core CPU</td>
+<td>65 nm</td>
+</tr>
+<tr>
+<td>2008 unified-shader GPU</td>
+<td>65 nm</td>
+</tr>
+<tr>
+<td>Edge AI accelerator</td>
+<td>7 nm</td>
+</tr>
+</tbody>
+</table></div>
+<p>An era fills in everything below, and you can change each one.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Smaller or larger means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Process</strong></td>
+<td>1000, 180, 65 or 7 nm. Smaller is faster and denser but costs more to make</td>
+</tr>
+<tr>
+<td><strong>Die size</strong></td>
+<td>More room, but more chips fail in the factory</td>
+</tr>
+<tr>
+<td><strong>Package</strong></td>
+<td>More pins for signals in and out</td>
+</tr>
+<tr>
+<td><strong>Clock</strong></td>
+<td>How fast it must run</td>
+</tr>
+<tr>
+<td><strong>Power limit</strong></td>
+<td>How much heat it may give off</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Logical</strong> turns all of this off again.</p>
+<h2 id="your-budgets">Your budgets</h2>
+<p>Each limit is a strip of tape on the right. It turns red when you go over, and the button under it is a quick way to fix it. Click a strip to see on the board where that number comes from.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Strip</th>
+<th>On the board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Area</strong></td>
+<td>The parts that take the most room</td>
+</tr>
+<tr>
+<td><strong>Pins</strong></td>
+<td>The switches and lamps that become pins</td>
+</tr>
+<tr>
+<td><strong>Fmax</strong></td>
+<td>The slowest path, in gold</td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>Who uses the most power</td>
+</tr>
+<tr>
+<td><strong>Hotspot</strong></td>
+<td>How hot each block gets</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="find-what-to-fix">Find what to fix</h2>
+<p>The buttons under <strong>Show on the board</strong> color the whole board. Blue is cold and red is the worst.</p>
+<p><img alt="The heat map of a board. One counter runs hot and the other one is asleep" src="../img/heat.png" /></p>
+<ol>
+<li>Pick a view, such as <strong>Heat</strong>. The labels sit on the worst parts.</li>
+<li>The panel on the right lists the same parts in order. Click one to go to it.</li>
+<li>Choose <strong>Look inside</strong> to open the worst one. The colors work in there too, so you can go down until you find the gate that costs you.</li>
+<li><strong>Back out</strong> goes up again.</li>
+</ol>
+<p>Heat comes from real switching, so play or step the circuit first. <strong>Reset meter</strong> starts counting again. Only a whole block has a temperature. Inside a block the colors show who uses the power.</p>
+<h2 id="too-slow">Too slow?</h2>
+<p>Between two ticks a signal must get through every gate on its path. The slowest path sets the top speed, called <strong>Fmax</strong>.</p>
+<p>If the clock is faster than that, registers store X because the answer had not arrived. It happens the same way every time, so you can study it. <strong>Why X?</strong> names the register that was late and by how much.</p>
+<p>Three ways to fix it:</p>
+<ol>
+<li><strong>Slow the clock.</strong> Choose <strong>Use fastest</strong>.</li>
+<li><strong>Cut the path.</strong> Put a register in the middle. This is called pipelining. The answer comes a tick later but the clock can run much faster.</li>
+<li><strong>Shorten the path.</strong> Use a quicker adder, or a smaller process.</li>
+</ol>
+<p><strong>Slow path</strong> draws it on the board in gold, with the time each part takes. <strong>Hold checks</strong> shows the opposite: signals that arrive too soon. Sign-off adds small delay buffers for those. The labs <strong>Overclocking</strong> and <strong>Pipelining</strong> show the same circuit before and after.</p>
+<h2 id="too-hot">Too hot?</h2>
+<p><strong>Heat</strong> colors the parts that switch most. Only signals that change use much power. Give idle registers a clock that stops when they have nothing to do. The lab <strong>Clock gating</strong> shows how much that saves.</p>
+<h2 id="two-clocks">Two clocks</h2>
+<p>If one part runs on a different clock, signals between them can arrive at a bad moment. Pass each through <strong>two registers in a row</strong> on the receiving side. <strong>Clock areas</strong> gives each clock its own color, and marks a crossing that is not safe. Sign-off lists every one of them.</p>
+<h2 id="sign-off">Sign off</h2>
+<p><strong>Run Sign-Off</strong> fills in a sheet and stamps each check. <strong>Show me</strong> next to a failed check takes you to the problem on the board.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Function</strong></td>
+<td>It gives the right answers</td>
+</tr>
+<tr>
+<td><strong>Fit</strong></td>
+<td>It fits the die and the pins</td>
+</tr>
+<tr>
+<td><strong>Timing</strong></td>
+<td>It is fast enough</td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>It stays under the limit</td>
+</tr>
+<tr>
+<td><strong>Crossings</strong></td>
+<td>Every signal between clocks is safe</td>
+</tr>
+<tr>
+<td><strong>Yield and cost</strong></td>
+<td>Advice only. It never stops you</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tape-it-out">Tape it out</h2>
+<p>When the checks pass, <strong>Tape it out</strong> wraps the design as a finished chip with your name for it. It keeps the pin layout of your blueprint. It is now in <a href="assemble.html">Assemble</a>, ready to plug in.</p>
+<p>Changed the design? Tape it out again to get the next revision.</p>
+<div class="admonition note">
+<p class="admonition-title">Two different speeds</p>
+<p>The clock of your chip is what it would do as real silicon. <strong>Telemetry</strong> shows how fast your computer is simulating it. A slow computer never changes a result.</p>
+</div>
+</article>
+<footer class="turn"><a href="scale.html"><small>Back</small>Build big</a><a class="next" href="assemble.html"><small>Next</small>Breadboards and PCBs</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#choose-a-spec">Choose a spec</a>
+<a href="#your-budgets">Your budgets</a>
+<a href="#find-what-to-fix">Find what to fix</a>
+<a href="#too-slow">Too slow?</a>
+<a href="#too-hot">Too hot?</a>
+<a href="#two-clocks">Two clocks</a>
+<a href="#sign-off">Sign off</a>
+<a href="#tape-it-out">Tape it out</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

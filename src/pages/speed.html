@@ -1,0 +1,66 @@
+<!--
+title: How Tapeout measures simulation speed | Tapeout
+desc: Tapeout learns the circuit you built, turns the repeating parts into native code, checks the result, and skips work that repeats. Here is how, with measurements and limits.
+-->
+<div class="wrap prose">
+  <h1>How we measure simulation speed.</h1>
+  <p class="intro">These are historical desktop results on an Apple M1. They measure simulated clock steps, not physical CPU frequency or browser speed. The browser sample runs WebAssembly on one thread and does not generate native circuit code.</p>
+
+  <h2>Why it’s hard</h2>
+  <p>At one billion steps a second, each step has one nanosecond. A 3.2 GHz computer gets about three of its own clock cycles in that time, which isn’t enough to work out thousands of gates. Done exactly, one step after another, our 32-bit RISC-V computer runs at about 4.4 million steps a second.</p>
+  <p>Going faster means doing less work and still getting the same answer.</p>
+
+  <h2>Reading the circuit</h2>
+  <p>The simulator starts from the tape you laid. It groups flip-flops back into registers and turns the gates between them into arithmetic. It has no list of known processors and no special case for our examples. A processor, a GPU or something nobody has built before is handled the same way.</p>
+
+  <h2>Learning the paths</h2>
+  <p>A processor spends most of its gates deciding what the current instruction is. When the same code runs again, those decisions come out the same. The simulator watches which paths a program keeps taking, settles those decisions once, and compiles what’s left into native machine code. What remains is close to the real job: add these registers, load that word, compare and branch.</p>
+  <p>This happens on a copy, in the background, while your board keeps running. Nobody has to turn it on.</p>
+
+  <h2>Checking the answer</h2>
+  <p>New code has to prove itself before it touches your board. The engine compares a sample of the optimized execution with reference results. A check can catch a mismatch on the path exercised. It cannot prove every future input correct.</p>
+  <p>It’s also guarded while it runs. If a branch goes a new way, a program rewrites its own code or an input changes, the exact simulator takes that step instead.</p>
+
+  <h2>Skipping what repeats</h2>
+  <p>Sometimes a whole machine returns to a state it has been in before, with the same registers, memory and inputs. From there it must do the same thing again, so the simulator can jump over many rounds at once.</p>
+  <p>This is how a simulated machine can pass the clock speed of the computer it runs on. It counts for a machine that’s waiting or going round in a loop. It doesn’t make new work free.</p>
+
+  <h2>GPUs and many copies</h2>
+  <p>A GPU built in tape goes through the same steps as a processor. The Pixel-4 example has four lanes that fill a picture together, each with its own coverage and depth test, and you can write its program.</p>
+  <p>The simulator can also test one design many times over. On an M1, a single vector operation moves one gate forward in 128 copies of a circuit. In one check, 1,024 RISC-V computers ran six different programs side by side, and every register and memory word matched the same computers run one by one. For large tests of regular circuits it can use the graphics card, which was up to 4.7 times faster than all eight processor cores.</p>
+
+  <h2>Reading the counters</h2>
+  <ul>
+    <li>Reference mode evaluates each clock step in sequence.</li>
+    <li>Optimized execution computes transitions using the circuit’s recurring paths. Its rate does not count independent full gate evaluations.</li>
+    <li>Effective clock advancement includes repeated states skipped in bulk. The two waiting machines below are examples. A high idle rate tells you little about rendering a new picture.</li>
+  </ul>
+  <h2>Historical desktop measurements</h2>
+  <p>Apple M1 with 8 GB of memory, December 22 and 25, 2026. The original measurements describe steady-state execution after warm-up. They exclude startup and compilation. They are not a benchmark of the current playtest.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Measurements table">
+  <table>
+    <thead><tr><th>Board</th><th>What it was doing</th><th>Steps a second</th></tr></thead>
+    <tbody>
+      <tr><td>RISC-V computer, reference</td><td>The same programs without shortcuts</td><td>4.3 to 4.6 million</td></tr>
+      <tr><td>RISC-V computer, optimized</td><td>Making random numbers</td><td>2.46 billion effective</td></tr>
+      <tr><td>RISC-V computer, optimized</td><td>Unpredictable branches</td><td>2.01 billion</td></tr>
+      <tr><td>RISC-V computer, optimized</td><td>Sweeping through memory</td><td>1.29 billion</td></tr>
+      <tr><td>RISC-V computer, optimized</td><td>Drawing, with keys being pressed</td><td>1.13 billion</td></tr>
+      <tr><td>RISC-V computer, optimized</td><td>Following pointers</td><td>1.09 billion</td></tr>
+      <tr><td>RISC-V computer, optimized</td><td>Sorting</td><td>0.91 billion</td></tr>
+      <tr><td>Pixel-4 GPU</td><td>Waiting, with its picture finished</td><td>46 billion effective</td></tr>
+      <tr><td>Quad-core, 64-bit</td><td>Waiting, with its program finished</td><td>70 billion effective</td></tr>
+      <tr><td>Linux desktop on 32-bit RISC-V</td><td>Running Linux</td><td>1.6 million</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The RISC-V programs work on fresh data every round and print a checksum, which matched the same program compiled for the Mac. The processor finishes about one instruction per step. RISC-V and Linux were measured on December 22, 2026, the GPU and the quad-core on December 25.</p>
+
+  <h2>Limits of those measurements</h2>
+  <ul>
+    <li>New work still has to be computed. Programs that rarely repeat can gain little. The Linux workload here was a guest running on a simulated processor.</li>
+    <li>Compilation and startup add to the time a player waits. Include both when measuring time to a result.</li>
+    <li>Stepping and debugging may change the execution path. Compare the same inputs and final state, and report sustained and peak rates separately.</li>
+  </ul>
+  <a class="tape" href="/#join">Join the wishlist</a>
+</div>

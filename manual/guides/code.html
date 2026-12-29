@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Write programs · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="code.html" data-url="guides/code.html" aria-current="page"><i></i>Write programs</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/code.html">
+<h1 id="write-programs">Write programs</h1>
+<p>A processor on your board can run programs that you write in Tapeout. Every step you take in the code is a real tick on the board.</p>
+<h2 id="start-here">Start here</h2>
+<ol>
+<li>Open <strong>Projects → Computers → Tapeout-8 Computer</strong>.</li>
+<li>Press <kbd>F4</kbd>. The code opens beside the board.</li>
+<li>Change something and press <kbd>Ctrl</kbd> <kbd>Enter</kbd>. The program is built, loaded into the ROM and started. The words it became are in <a href="../parts/memory.html#see-and-change-what-is-inside">Memory</a>.</li>
+</ol>
+<h2 id="follow-a-program">Follow a program</h2>
+<ul>
+<li>Click left of a line number to set a <strong>breakpoint</strong>. Press <kbd>F5</kbd> to run until it is reached.</li>
+<li><kbd>F10</kbd> runs one line. <kbd>F11</kbd> goes into a call. <kbd>Shift</kbd> <kbd>F10</kbd> goes one line <strong>back</strong>.</li>
+<li><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>W</kbd> lights up the wires that the line uses.</li>
+<li>Pick a part on the board and the lines that use it are marked.</li>
+</ul>
+<h2 id="languages">Languages</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tapeout-8</strong></td>
+<td>The small computer in the campaign</td>
+</tr>
+<tr>
+<td><strong>RISC-V assembly</strong></td>
+<td>The RISC-V computers</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>The RISC-V computers. You need to install a RISC-V version of GCC. Tapeout finds it</td>
+</tr>
+<tr>
+<td><strong>VCB assembly</strong></td>
+<td>Boards imported from Virtual Circuit Board</td>
+</tr>
+<tr>
+<td><strong>Your own</strong></td>
+<td>A processor you designed</td>
+</tr>
+<tr>
+<td><strong>Verilog</strong></td>
+<td>Describing a circuit in text. It becomes a part on your board</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tapeout-8">Tapeout-8</h2>
+<p>Eight-bit registers and sixteen instructions. Labels end with a colon and comments begin with a semicolon.</p>
+<pre><code>        LDI  R0, 10     ; start at ten
+        LDI  R1, 1
+again:  SUB  R0, R1     ; one less
+        JNZ  again      ; until it reaches zero
+        HALT
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Instruction</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>NOP</code></td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>LDI Rd, number</code></td>
+<td>Put a number in a register</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ADD Rd, Rs</code></td>
+<td>Add</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>SUB Rd, Rs</code></td>
+<td>Subtract</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>AND Rd, Rs</code></td>
+<td>AND, bit by bit</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>OR Rd, Rs</code></td>
+<td>OR, bit by bit</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>XOR Rd, Rs</code></td>
+<td>XOR, bit by bit</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>ADDI Rd, number</code></td>
+<td>Add a number</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>LD Rd, address</code></td>
+<td>Read from memory</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>ST Rd, address</code></td>
+<td>Write to memory</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>LDR Rd, Rs</code></td>
+<td>Read from the address in a register</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>STR Rd, Rs</code></td>
+<td>Write to the address in a register</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>JMP label</code></td>
+<td>Go to a label</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>JZ label</code></td>
+<td>Go there if the last answer was zero</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>JNZ label</code></td>
+<td>Go there if it was not zero</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>HALT</code></td>
+<td>Stop</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adding, subtracting and the logic instructions set two flags: <strong>Z</strong> for zero and <strong>N</strong> for negative.</p>
+<h2 id="your-own-instructions">Your own instructions</h2>
+<p>If you design a processor with its own instructions, choose <strong>Your own instruction set</strong>. A file called <code>machine.isa</code> opens. List each instruction and its bits, and the editor understands your language at once.</p>
+<p>Full help while typing arrives when your machine proves it can compute anything. Tapeout tests that on a private copy: it runs each instruction and then a short program with a loop and a decision. If something is missing, the editor says what.</p>
+<h2 id="make-the-editor-yours">Make the editor yours</h2>
+<p>The <strong>…</strong> menu opens four plain files: <code>theme.json</code> for colors, <code>keys.json</code> for keys, <code>panels.json</code> for your own panels of signals and registers, and <code>layouts.json</code> for arrangements.</p>
+<p><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>D</kbd> moves the editor to a window of its own, for a second screen.</p>
+<div class="admonition note">
+<p class="admonition-title">It is safe to experiment</p>
+<p>Your program runs only on the simulated machine. It cannot read files on your computer.</p>
+</div>
+</article>
+<footer class="turn"><a href="debugging.html"><small>Back</small>Find a fault</a><a class="next" href="computer.html"><small>Next</small>Build a computer</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#start-here">Start here</a>
+<a href="#follow-a-program">Follow a program</a>
+<a href="#languages">Languages</a>
+<a href="#tapeout-8">Tapeout-8</a>
+<a href="#your-own-instructions">Your own instructions</a>
+<a href="#make-the-editor-yours">Make the editor yours</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

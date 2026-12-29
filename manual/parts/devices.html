@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devices · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="devices.html" data-url="parts/devices.html" aria-current="page"><i></i>Devices</a>
+<a href="library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="parts/devices.html">
+<h1 id="devices">Devices</h1>
+<p>Devices connect a circuit to something outside it: your keyboard, the time, a network or a speaker.</p>
+<div class="admonition note">
+<p class="admonition-title">Nothing connects by itself</p>
+<p>Network, Bluetooth and sound devices start switched off or simulated. A board can only use the real thing after you select it and connect it yourself in Inspect. The choice is not saved with the board.</p>
+</div>
+<p>Some devices have a number, such as the time of a timer. Set it with <strong>−</strong> and <strong>+</strong> beside the device in your hand, before you put it down.</p>
+<h2 id="input-and-time">Input and time</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keyboard</strong></td>
+<td>One bit per key, up to 60 keys. <strong>Press</strong> stays 1 while you hold a key. <strong>Pulse</strong> is 1 for one tick. Choose <strong>Use my keys</strong> in Inspect so the board gets them and shortcuts do not. <kbd>Esc</kbd> gives them back</td>
+</tr>
+<tr>
+<td><strong>Timer</strong></td>
+<td>Changes every 1 to 60,000 milliseconds</td>
+</tr>
+<tr>
+<td><strong>VSync</strong></td>
+<td>Beats 60 times a second, for moving pictures</td>
+</tr>
+<tr>
+<td><strong>Pointer display</strong></td>
+<td>A screen that shows any part of its memory. One word says where the picture starts, so a program can change the whole picture at once</td>
+</tr>
+<tr>
+<td><strong>Clock divider</strong></td>
+<td>A slower clock. It stays on for a number of ticks and off for the same number, from 1 to 8192</td>
+</tr>
+<tr>
+<td><strong>Random</strong></td>
+<td>New random bits each time its clock input goes from 0 to 1. It always starts the same way, so a run can be repeated</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="board">
+<canvas aria-label="A divider makes a slower clock from a fast one." data-board="divider" data-h="230"></canvas>
+<p><button class="try" data-try="divider" hidden>Try it in the sandbox</button></p>
+<figcaption>A divider makes a slower clock from a fast one.</figcaption>
+</figure>
+<figure class="board">
+<canvas aria-label="The Random blueprint gives a new digit at every beat of its clock." data-board="random" data-h="230"></canvas>
+<p><button class="try" data-try="random" hidden>Try it in the sandbox</button></p>
+<figcaption>The <strong>Random</strong> blueprint gives a new digit at every beat of its clock.</figcaption>
+</figure>
+<h2 id="watching">Watching</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Breakpoint</strong></td>
+<td>Stops the clock when a signal goes on. Select the part or pin first. In Debug, <strong>Keep it on the board</strong> also does this for a signal that goes off or reaches a value</td>
+</tr>
+<tr>
+<td><strong>Event log</strong></td>
+<td>Writes a line in the Console each time something happens. Click a line to go back to that tick</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="storage">Storage</h2>
+<p><strong>VMem</strong> is a memory that works the way it does in Virtual Circuit Board. Its address and data are changed by toggling, one bit at a time. Use it when you bring a board over or want to follow a design made for that game. For anything new, a <a href="memory.html#ram">RAM</a> is simpler.</p>
+<p>To keep something after you close the game, open <strong>Memory → What it starts with</strong> and choose <strong>Start with this</strong>. The contents are then saved in the board.</p>
+<h2 id="network">Network</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wi-Fi</strong></td>
+<td>Asks for a web page and gives you the bytes one by one</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi buffered</strong></td>
+<td>The same, but it puts the whole answer into a memory for you</td>
+</tr>
+<tr>
+<td><strong>Ethernet</strong></td>
+<td>A network card for a computer you built. It sends and receives packets through command and status registers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ethernet gives your machine a small private network with an address of its own. It can call out to the internet but nothing outside can call in. <strong>Local only</strong> keeps every packet on your computer.</p>
+<h2 id="bluetooth">Bluetooth</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bluetooth read</strong></td>
+<td>Reads one value from a nearby gadget</td>
+</tr>
+<tr>
+<td><strong>Bluetooth sensor</strong></td>
+<td>Stays connected and always holds the newest reading in 32 bits</td>
+</tr>
+<tr>
+<td><strong>Bluetooth radio</strong></td>
+<td>Connect, read, write and subscribe, under your circuit's control</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each has a simulated version that behaves like the real one, so you can build and test with no hardware at all.</p>
+<h2 id="sound">Sound</h2>
+<p><strong>Audio out</strong> plays samples that your circuit gives it, through your speakers or paired headphones. Fill its buffer a little ahead. It has a pin that tells you when there is room.</p>
+<h2 id="pins-and-registers">Pins and registers</h2>
+<p>Select a device to see its pins, its live state, what it last did and the numbers to write to its registers. On a computer you also find it in the Browser under <strong>Plugged in</strong>. The <a href="../reference/words.html#device-registers">device tables</a> list them all.</p>
+</article>
+<footer class="turn"><a href="displays.html"><small>Back</small>Displays</a><a class="next" href="library.html"><small>Next</small>Ready-made chips</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#input-and-time">Input and time</a>
+<a href="#watching">Watching</a>
+<a href="#storage">Storage</a>
+<a href="#network">Network</a>
+<a href="#bluetooth">Bluetooth</a>
+<a href="#sound">Sound</a>
+<a href="#pins-and-registers">Pins and registers</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

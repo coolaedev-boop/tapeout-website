@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buses · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="buses.html" data-url="parts/buses.html" aria-current="page"><i></i>Buses</a>
+<a href="memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="parts/buses.html">
+<h1 id="buses-and-tunnels">Buses and tunnels</h1>
+<p>These parts divide wide strips, join them and carry signals over a distance.</p>
+<h2 id="split">Split</h2>
+<p>Takes a bus apart. By default it gives one pin per bit. In Inspect you can choose bigger pieces, such as two groups of four bits.</p>
+<figure class="board">
+<canvas aria-label="Four bits in, four lamps out. Bit 0 is at the top." data-board="split" data-h="300"></canvas>
+<p><button class="try" data-try="split" hidden>Try it in the sandbox</button></p>
+<figcaption>Four bits in, four lamps out. Bit 0 is at the top.</figcaption>
+</figure>
+<h2 id="merge">Merge</h2>
+<p>The opposite of Split. It puts bits, or smaller buses, next to each other to make a wider one. The top input becomes the lowest bits.</p>
+<h2 id="shared-bus">Shared bus</h2>
+<p>A wire that several parts can drive, one at a time. Give each one a <a href="gates.html#tri">TRI</a> with its own enable.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Who is driving</th>
+<th>The bus shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One part</td>
+<td>Its value</td>
+</tr>
+<tr>
+<td>Nobody</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>Two that agree</td>
+<td>The value</td>
+</tr>
+<tr>
+<td>Two that disagree</td>
+<td>X, and the deck shows <strong>Bus clash</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>pull-up</strong> or <strong>pull-down</strong> in Inspect gives the bus a value when nobody is driving it.</p>
+<h2 id="net-tunnel">Net tunnel</h2>
+<p>A label that acts as a wire. Two tunnels with the same name on the same board are joined, however far apart they are. No tape is drawn.</p>
+<p>Names only reach across one level. A tunnel inside a chip does not touch one outside it.</p>
+<h2 id="wireless">Wireless</h2>
+<p>Sends a bit through the air on a channel. Every strip of <strong>Wireless</strong> tape on the same channel gets it. Pick the channel in Inspect, from 1 to 8, or give it a name.</p>
+<figure class="board">
+<canvas aria-label="No tape between the two strips." data-board="wireless" data-h="220"></canvas>
+<p><button class="try" data-try="wireless" hidden>Try it in the sandbox</button></p>
+<figcaption>No tape between the two strips.</figcaption>
+</figure>
+<p>It differs from a tunnel in two ways. Several strips may send at once, and the channel is 1 if <strong>any</strong> of them sends 1. And when nobody sends, it reads 0, not Z.</p>
+<div class="admonition tip">
+<p class="admonition-title">Which one?</p>
+<p>Use a tunnel for a named signal such as <code>Reset</code>. Use wireless when many parts may raise the same flag. Use a shared bus when parts take turns sending data.</p>
+</div>
+</article>
+<footer class="turn"><a href="gates.html"><small>Back</small>Gates</a><a class="next" href="memory.html"><small>Next</small>Memory</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#split">Split</a>
+<a href="#merge">Merge</a>
+<a href="#shared-bus">Shared bus</a>
+<a href="#net-tunnel">Net tunnel</a>
+<a href="#wireless">Wireless</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wires and buses · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="wires.html" data-url="basics/wires.html" aria-current="page"><i></i>Wires and buses</a>
+<a href="chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="basics/wires.html">
+<h1 id="wires-and-buses">Wires and buses</h1>
+<p>Use <strong>Signal</strong> for one bit or <strong>Ribbon</strong> for up to 64 bits side by side.</p>
+<h2 id="lay-a-strip">Lay a strip</h2>
+<p>Press <kbd>W</kbd>. Drag in any direction or click the two ends of a strip. Press <kbd>Esc</kbd> to cancel.</p>
+<p>You can also do it <a href="../interface/keys.html#without-a-mouse">without a mouse</a>: move with the arrow keys and press <kbd>Enter</kbd> at each end.</p>
+<ul>
+<li>End a strip on another wire to join them. If the wires just cross, they stay separate.</li>
+<li>One input takes one driver. If you need several, use a <a href="../parts/buses.html#shared-bus">shared bus</a>.</li>
+<li>Lay a gate across signal tape. The flat side reads inputs and the teeth point toward the output. Press <kbd>T</kbd> to flip it.</li>
+<li>Move a part and any signal tape or ribbon attached to it swings along, bends around other parts on its own, and settles into place. When the path is clear again, automatic bends straighten back out. One Undo restores both the part and its tape.</li>
+</ul>
+<p><strong>Glow</strong> lights when the signal is high. <strong>Ticker</strong> shows recent values, newest first. <strong>Clock</strong> follows the tape deck and draws its own waveform. <strong>Power</strong> supplies a steady 1. <strong>Wireless</strong> connects strips on the same channel. Gates read loose tape as 0.</p>
+<h2 id="color">Color</h2>
+<p>Pick a color in <strong>In your hand</strong>, or select a strip and change it in Inspect. Color never changes what a circuit does. It helps you tell wires apart: one color for data, another for control.</p>
+<p>In a level, tape gets its color from what it carries. All tape from one pin has the same color, so you can follow it across the board. Addresses are yellow, switches such as Go and En are pink, and resets are white. Pick any color but mint to use your own.</p>
+<h2 id="buses">Buses</h2>
+<p>A bus is a wide strip that carries several bits. Set the width before you place a part, from 1 to 64.</p>
+<figure class="board">
+<canvas aria-label="Eight sliders, one ribbon, two digits. Click the sliders to change the number." data-board="bus" data-h="210"></canvas>
+<p><button class="try" data-try="bus" hidden>Try it in the sandbox</button></p>
+<figcaption>Eight sliders, one ribbon, two digits. <strong>Click the sliders</strong> to change the number.</figcaption>
+</figure>
+<ul>
+<li>Bit 0 is the smallest. It sits along the bright edge of the ribbon.</li>
+<li>Lay the end of a <strong>Signal</strong> on a ribbon and it goes into the bit under it. You can see which one: its color runs on along that bit.</li>
+<li>A strip and a pin should have the same width. When they do not, a small card offers to fix it.</li>
+<li>Shift-click a pin to copy its width for the next part.</li>
+</ul>
+<p>To get single bits out of a bus, or to put bits together, use <a href="../parts/buses.html#split">Split</a> and <a href="../parts/buses.html#merge">Merge</a>.</p>
+<h2 id="long-distances">Long distances</h2>
+<p>Tape across a crowded board is hard to follow. A <a href="../parts/buses.html#net-tunnel">net tunnel</a> joins two places that share a name, with nothing drawn in between.</p>
+<h2 id="reading-numbers">Reading numbers</h2>
+<p>A wide strip shows its value in hexadecimal when you zoom in. Hexadecimal counts 0 to 9 and then A to F, so one digit is exactly four bits.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Decimal</th>
+<th>Hex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0000</code></td>
+<td>0</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>1001</code></td>
+<td>9</td>
+<td><code>9</code></td>
+</tr>
+<tr>
+<td><code>1010</code></td>
+<td>10</td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td><code>1111</code></td>
+<td>15</td>
+<td><code>F</code></td>
+</tr>
+<tr>
+<td><code>0100 1010</code></td>
+<td>74</td>
+<td><code>4A</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In Test bench you can type <code>0x4A</code> for hexadecimal or <code>0b1001010</code> for binary. <code>X</code> and <code>Z</code> work as digits too.</p>
+</article>
+<footer class="turn"><a href="signals.html"><small>Back</small>Signals</a><a class="next" href="chips.html"><small>Next</small>Chips inside chips</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#lay-a-strip">Lay a strip</a>
+<a href="#color">Color</a>
+<a href="#buses">Buses</a>
+<a href="#long-distances">Long distances</a>
+<a href="#reading-numbers">Reading numbers</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

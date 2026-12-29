@@ -1,0 +1,8 @@
+public/
+node_modules/
+.wrangler/
+.local/
+.DS_Store
+*.csv
+.env*
+* 2.*

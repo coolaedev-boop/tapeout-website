@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Touch · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="touch.html" data-url="interface/touch.html" aria-current="page"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="interface/touch.html">
+<h1 id="touch">Touch</h1>
+<p>Everything in Tapeout works with fingers, on a phone, a tablet or a laptop with a touch screen. Touch the screen and big buttons appear. Move a mouse and they go away again.</p>
+<h2 id="gestures">Gestures</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fingers</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tap</td>
+<td>Press it, pick it, place it, flip a switch</td>
+</tr>
+<tr>
+<td>Double tap</td>
+<td>Open a chip or a gate</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>Show what you can do with the thing under your finger. On a button part, hold it down</td>
+</tr>
+<tr>
+<td>Drag</td>
+<td>Lay tape, move a part, cut. With <strong>Select</strong> on an empty place it moves the board</td>
+</tr>
+<tr>
+<td>Two fingers</td>
+<td>Move the board, with any tool</td>
+</tr>
+<tr>
+<td>Pinch</td>
+<td>Zoom. All the way in on a chip opens it, all the way out leaves it</td>
+</tr>
+<tr>
+<td>Two-finger tap</td>
+<td>Undo</td>
+</tr>
+<tr>
+<td>Three-finger tap</td>
+<td>Redo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Put down a second finger to cancel a drag. Nothing is laid or moved then. Every gesture has a button too, so you never need one.</p>
+<p>To see the gestures again, open <strong>Menu → Controls → Show me</strong>.</p>
+<h2 id="buttons">Buttons</h2>
+<ul>
+<li><strong>The tools</strong> stand at the side. Swipe them to see the rest.</li>
+<li><strong>Shift</strong> does what the key does. Hold it with one thumb while you drag with the other hand. Tap it for the next thing only, or tap twice to lock it.</li>
+<li><strong>Wheel</strong> opens the action wheel with tools, parts and colors.</li>
+<li><strong>All</strong> lists every command. Tap the star beside one to add it to the tools at the side.</li>
+<li><strong>Panels</strong> opens a panel. On a phone one panel shows at a time. Drag its header toward the edge to put it away, or the other way to make it bigger.</li>
+<li><strong>Back</strong> or <strong>Done</strong> closes one thing, like <kbd>Esc</kbd>.</li>
+</ul>
+<p>A bar at the top offers what fits the thing you picked, such as Rotate, Mirror and Delete.</p>
+<h2 id="aim-closely">Aim closely</h2>
+<p>While you drag, a round magnifier shows what is under your finger. The end of a tape snaps to a pin that is near.</p>
+<p>For very small targets, turn on <strong>Exact</strong> in the tools. Your finger then steers a crosshair from anywhere on the board, and <strong>Press</strong> clicks there. The four arrows jump to the next pin.</p>
+<h2 id="keys-for-your-own-machines">Keys for your own machines</h2>
+<p>When a board that listens to a keyboard starts to run, its keys appear on the screen. They come from the keys you gave its keyboard part. Arrow keys become one pad, and you can hold several keys at once. <strong>Done</strong> puts them away, and <strong>Type into it</strong> brings them back.</p>
+<p>Memory words and other numbers get number keys of their own. The Code editor has a row with Tab, arrows, brackets and signs above your device's keyboard. Tap a line number to set a breakpoint, or hold it to give the breakpoint a condition.</p>
+<h2 id="make-it-fit-your-hands">Make it fit your hands</h2>
+<p>Open <strong>Options → Controls</strong>.</p>
+<ul>
+<li><strong>Button size</strong> has three steps.</li>
+<li><strong>Arrange the buttons</strong> lets you drag every button to where your thumbs are.</li>
+<li><strong>Left-handed</strong> puts the tools on the right.</li>
+<li><strong>Big buttons</strong> is there on Windows and Linux. <em>Auto</em> shows the big buttons when you touch the screen. <em>Always</em> keeps them, and <em>Off</em> gives the normal look, where a finger works like a mouse.</li>
+<li><strong>Vibration</strong> turns the small ticks on or off. iPads have no motor, and Safari on an iPhone does not let games use it. There you see a small ring instead.</li>
+</ul>
+</article>
+<footer class="turn"><a href="keys.html"><small>Back</small>Keys</a><a class="next" href="../basics/signals.html"><small>Next</small>Signals</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#gestures">Gestures</a>
+<a href="#buttons">Buttons</a>
+<a href="#aim-closely">Aim closely</a>
+<a href="#keys-for-your-own-machines">Keys for your own machines</a>
+<a href="#make-it-fit-your-hands">Make it fit your hands</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

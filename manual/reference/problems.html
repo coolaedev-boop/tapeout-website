@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When something is wrong · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="problems.html" data-url="reference/problems.html" aria-current="page"><i></i>When something is wrong</a>
+<a href="words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="reference/problems.html">
+<h1 id="when-something-goes-wrong">When something goes wrong</h1>
+<h2 id="on-the-board">On the board</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Why</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A lamp is hatched</td>
+<td>Its signal is X</td>
+<td>Select it and choose <strong>Why X?</strong></td>
+</tr>
+<tr>
+<td>A lamp is a dashed ring</td>
+<td>Nothing is driving it</td>
+<td>Look for a missing strip, or a TRI that is off</td>
+</tr>
+<tr>
+<td><strong>Bus clash</strong></td>
+<td>Two outputs disagree on one wire</td>
+<td>Turn on only one TRI at a time</td>
+</tr>
+<tr>
+<td><strong>VDD is shorted to GND</strong></td>
+<td>A transistor board joins the supply to ground</td>
+<td>The line names the transistors. Follow the red path</td>
+</tr>
+<tr>
+<td><strong>That makes a feedback loop</strong></td>
+<td>Gates feed back into themselves</td>
+<td>Put a <strong>REG</strong> in the loop</td>
+</tr>
+<tr>
+<td>Tape will not connect</td>
+<td>The widths are different</td>
+<td>Use a <a href="../parts/library.html#bus-adapter">bus adapter</a>, Split or Merge</td>
+</tr>
+<tr>
+<td>The clock keys are grey</td>
+<td>Nothing on this board uses a clock</td>
+<td>Nothing is wrong</td>
+</tr>
+<tr>
+<td>A button is grey</td>
+<td>It does not apply right now</td>
+<td>Hold the pointer over it to see why</td>
+</tr>
+<tr>
+<td>Editing is blocked</td>
+<td>You are in the past, in Debug, or in a read-only part</td>
+<td>Drag the tape all the way right, or press <kbd>Esc</kbd></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="opening-a-board">Opening a board</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>This board didn't open</strong></td>
+<td>Its file is damaged, and the line below says where. <strong>Try again</strong>, or choose <strong>Show the file</strong> and put back a copy</td>
+</tr>
+<tr>
+<td>A board stays on the loading screen</td>
+<td>Very big boards need a second or two. <strong>Cancel</strong> always works, and your last board is still there</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-a-level">In a level</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A part is missing from the tray</td>
+<td>The level wants you to build it</td>
+</tr>
+<tr>
+<td>Verify fails but it looks right</td>
+<td>Check the pin names against the Lesson panel</td>
+</tr>
+<tr>
+<td>A later level uses the wrong chip</td>
+<td>It uses yours. Choose <strong>Use standard library</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="speed">Speed</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The board runs slower than the number you set</td>
+<td>That number is a target. Close <strong>Signals</strong> recordings you do not need, or set <strong>Max</strong></td>
+</tr>
+<tr>
+<td>The window feels slow on a huge board</td>
+<td>Zoom in, and turn off <strong>Values</strong> in the toolbar and <strong>Moving signals</strong> in Options</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-window">The window</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A panel has vanished</td>
+<td>Click <strong>＋</strong> in the panel bar</td>
+</tr>
+<tr>
+<td>Everything has vanished except the board</td>
+<td>Press <kbd>Tab</kbd></td>
+</tr>
+<tr>
+<td>The layout is a mess</td>
+<td>Click the tab you are in at the top, right-click the layout and choose <strong>Put back</strong></td>
+</tr>
+<tr>
+<td>Text is too small</td>
+<td><strong>Options → Display → Interface scale</strong></td>
+</tr>
+<tr>
+<td>The movement bothers you</td>
+<td><strong>Options → Accessibility → Reduce motion</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="still-stuck">Still stuck</h2>
+<p>Write down what you did last, what you expected and what happened. For a wrong signal, add the tick and the path at the top of the window. Tapeout never sends anything by itself.</p>
+</article>
+<footer class="turn"><a href="../guides/import.html"><small>Back</small>VCB and Verilog</a><a class="next" href="words.html"><small>Next</small>Words</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#on-the-board">On the board</a>
+<a href="#opening-a-board">Opening a board</a>
+<a href="#in-a-level">In a level</a>
+<a href="#speed">Speed</a>
+<a href="#the-window">The window</a>
+<a href="#still-stuck">Still stuck</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

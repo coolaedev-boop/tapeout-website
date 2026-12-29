@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keys · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="keys.html" data-url="interface/keys.html" aria-current="page"><i></i>Keys</a>
+<a href="touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="interface/keys.html">
+<h1 id="keys">Keys</h1>
+<p>On a Mac, <kbd>Cmd</kbd> works wherever this page says <kbd>Ctrl</kbd>.</p>
+<h2 id="remap-controls">Remap controls</h2>
+<p>Open <strong>Options → Controls</strong> and choose <strong>Keyboard shortcuts</strong> or <strong>Controller buttons</strong>. Select an action, then press its new key, button or trigger. Changes save immediately. If another action uses that control, the two actions swap.</p>
+<ul>
+<li>In Options, use <kbd>Tab</kbd> or the controller bumpers to switch sections. Use the arrows or D-pad to move, then press <kbd>Enter</kbd> or Confirm to choose.</li>
+<li>Press <kbd>Esc</kbd> to cancel a change. During controller capture you can also tap the D-pad, so you can assign Back to another button.</li>
+<li><strong>Restore defaults</strong> resets only the list you have open.</li>
+</ul>
+<p>The tables below show the defaults. The board, the Controls panel and Bobbin's first lesson use your current bindings. Menu navigation and Code editor shortcuts stay the same.</p>
+<h2 id="tools">Tools</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>V</kbd></td>
+<td>Select</td>
+</tr>
+<tr>
+<td><kbd>W</kbd></td>
+<td>Lay tape</td>
+</tr>
+<tr>
+<td><kbd>P</kbd></td>
+<td>Probe</td>
+</tr>
+<tr>
+<td><kbd>X</kbd></td>
+<td>Cut</td>
+</tr>
+<tr>
+<td><kbd>C</kbd> or <kbd>Shift</kbd> <kbd>C</kbd></td>
+<td>Cycle signal tape colors forward or backward</td>
+</tr>
+<tr>
+<td><kbd>T</kbd></td>
+<td>Flip the output side of gate tape</td>
+</tr>
+<tr>
+<td><kbd>N</kbd></td>
+<td>Toggle AND/NAND, OR/NOR or XOR/XNOR</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td>
+<td>Remove what is selected</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Close or cancel one thing. In Simple it also lets go of the part you picked</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="placing-parts">Placing parts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></td>
+<td>Quick place. Type the name of a part or a tool and press <kbd>Enter</kbd></td>
+</tr>
+<tr>
+<td><kbd>1</kbd> to <kbd>9</kbd></td>
+<td>By default, Switch, Glow, NOT, AND, OR, XOR, Ribbon, REG and Wireless. Hover over a part and press a number to assign it</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Space</kbd></td>
+<td>Show or hide Parts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory">Memory</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Shift</kbd> <kbd>F4</kbd></td>
+<td>Open Memory</td>
+</tr>
+<tr>
+<td>Double-click a memory part</td>
+<td>Pull out its tape</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd>, in a word</td>
+<td>Keep it and go to the next word</td>
+</tr>
+<tr>
+<td><kbd>↑</kbd>, <kbd>↓</kbd></td>
+<td>The word before, the word after</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="without-a-mouse">Without a mouse</h2>
+<p>Press an arrow key on a board and a pointer appears. It does everything the mouse does.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></td>
+<td>Move the pointer</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> and an arrow</td>
+<td>Move it a little</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> and an arrow</td>
+<td>Go to the next pin, part or strip that way</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Click: start or end a strip, place a part, flip a switch</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd>, held, and an arrow</td>
+<td>Drag</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td>
+<td>Verify, in a level</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Put down what you hold, then the pointer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Moving the mouse puts the pointer away.</p>
+<h2 id="with-a-controller">With a controller</h2>
+<p>Plug in any Xbox, PlayStation, Nintendo or USB controller at any time. Tapeout detects it automatically and uses the same pointer and jump controls as the keyboard. Button prompts in <strong>Options → Controls</strong> match your controller.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left Stick / D-Pad</td>
+<td>Move the pointer on the board, or navigate menus and lists</td>
+</tr>
+<tr>
+<td><kbd>LB</kbd> + D-Pad</td>
+<td>Go to the next pin, part or strip that way</td>
+</tr>
+<tr>
+<td><kbd>LB</kbd> + Left Stick</td>
+<td>Fine movement and straight-line tape lock</td>
+</tr>
+<tr>
+<td><kbd>A</kbd> (or Cross)</td>
+<td>Click: start or end a strip, place a part, flip a switch. Hold to drag, double-tap to dive into a chip or pull memory</td>
+</tr>
+<tr>
+<td><kbd>B</kbd> (or Circle)</td>
+<td>Cancel, put down what you hold, or go back one layer</td>
+</tr>
+<tr>
+<td><kbd>X</kbd> (or Square)</td>
+<td>Cut wire or part under pointer, or remove selection</td>
+</tr>
+<tr>
+<td><kbd>Y</kbd> (or Triangle)</td>
+<td>Quick place (browse Parts, Panels, Tools and Quick bar with <kbd>LB</kbd> / <kbd>RB</kbd>)</td>
+</tr>
+<tr>
+<td>Hold <kbd>RB</kbd></td>
+<td>Open the action wheel. Aim with the stick and release to choose. Use <kbd>LT</kbd> and <kbd>RT</kbd> to switch pages</td>
+</tr>
+<tr>
+<td>Tap <kbd>RB</kbd></td>
+<td>Cycle active tool (Select, Lay tape, Probe, Cut)</td>
+</tr>
+<tr>
+<td>Right Stick</td>
+<td>Pan the board, or scroll panels and lists</td>
+</tr>
+<tr>
+<td><kbd>LT</kbd> / <kbd>RT</kbd></td>
+<td>Zoom out / in (zooming far in over a chip dives inside)</td>
+</tr>
+<tr>
+<td><kbd>R3</kbd></td>
+<td>Fit the whole board (<kbd>LB</kbd> + <kbd>R3</kbd> toggles Just the board)</td>
+</tr>
+<tr>
+<td><kbd>Start</kbd> (Menu)</td>
+<td>Play or pause the clock, or Verify (<kbd>LB</kbd> + <kbd>Start</kbd> steps one tick)</td>
+</tr>
+<tr>
+<td><kbd>LB</kbd> + <kbd>X</kbd> / <kbd>Y</kbd></td>
+<td>Undo / Redo</td>
+</tr>
+<tr>
+<td><kbd>LB</kbd> + <kbd>B</kbd> / <kbd>RB</kbd></td>
+<td>Save / Verify (or Make chip in sandbox)</td>
+</tr>
+<tr>
+<td><kbd>L3</kbd></td>
+<td>Open the color wheel, flip gate tape, Verify, or toggle Parts (<kbd>LB</kbd> + <kbd>L3</kbd> inverts gate or asks for a Hint)</td>
+</tr>
+<tr>
+<td><kbd>LB</kbd> + <kbd>LT</kbd> / <kbd>RT</kbd></td>
+<td>Cycle Quick bar slots 1 to 9</td>
+</tr>
+<tr>
+<td><kbd>View</kbd> (Back)</td>
+<td>Toggle the UI pointer to reach any toolbar, panel, tab or slider (D-Pad jumps between controls; <kbd>LB</kbd> + <kbd>View</kbd> opens Options)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A guide in the corner of the screen shows your context-sensitive actions (and expands when you hold <kbd>LB</kbd>), and a <strong>Controls</strong> icon appears on the right sidebar whenever you use a controller or keyboard-only controls so you can adjust haptics, sensitivity, deadzone and labels right beside the board. Moving the mouse returns to mouse control automatically.</p>
+<h2 id="editing">Editing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Z</kbd></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> or <kbd>Ctrl</kbd> <kbd>Y</kbd></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd></td>
+<td>Copy, paste</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>D</kbd></td>
+<td>Duplicate, with the wires inside</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>E</kbd></td>
+<td>Make a chip from the selection</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>S</kbd>, <kbd>Ctrl</kbd> <kbd>O</kbd></td>
+<td>Save, load</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="running">Running</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Space</kbd></td>
+<td>Play or pause the clock</td>
+</tr>
+<tr>
+<td><kbd>.</kbd></td>
+<td>One tick</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Verify, in a level, when the arrow-key pointer is not showing</td>
+</tr>
+<tr>
+<td><kbd>H</kbd></td>
+<td>Hint, in a level</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="looking-around">Looking around</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>F</kbd></td>
+<td>Fit the whole board</td>
+</tr>
+<tr>
+<td><kbd>M</kbd></td>
+<td>Map</td>
+</tr>
+<tr>
+<td><kbd>Tab</kbd></td>
+<td>Just the board</td>
+</tr>
+<tr>
+<td><kbd>F8</kbd></td>
+<td><a href="panels.html#layouts">Layouts</a></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>1</kbd> to <kbd>9</kbd></td>
+<td>The first to the ninth icon on the bar at the right. Press again to put it back</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>, held</td>
+<td>Show the key of every tool</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> <kbd>F10</kbd></td>
+<td>The menu of a panel, for moving it without the mouse</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>F1</kbd></td>
+<td>Small bars or full bars</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="going-places">Going places</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>?</kbd></td>
+<td><strong>Learn</strong>, beside the board, at the part or wire you selected. With nothing selected, at the panel you worked in last, or the mode</td>
+</tr>
+<tr>
+<td><kbd>F2</kbd></td>
+<td>The campaign</td>
+</tr>
+<tr>
+<td><kbd>F3</kbd></td>
+<td>Debug</td>
+</tr>
+<tr>
+<td><kbd>F4</kbd></td>
+<td>Code</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Transistors inside the selected gate</td>
+</tr>
+<tr>
+<td><kbd>F6</kbd></td>
+<td>The stats line</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Full screen</td>
+</tr>
+<tr>
+<td><kbd>F7</kbd>, <kbd>F12</kbd></td>
+<td>The profiler and the developer overlay. First turn on <strong>Developer tools</strong> in <strong>Options → Advanced</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-the-code-editor">In the Code editor</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td>
+<td>Build and restart the machine</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd></td>
+<td>Load changes and keep it running</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Run or pause</td>
+</tr>
+<tr>
+<td><kbd>F9</kbd></td>
+<td>Set a breakpoint</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> <kbd>F9</kbd></td>
+<td>Breakpoint with a condition</td>
+</tr>
+<tr>
+<td><kbd>F10</kbd>, <kbd>F11</kbd>, <kbd>Shift</kbd> <kbd>F11</kbd></td>
+<td>Step over, into, out</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> <kbd>F10</kbd></td>
+<td>Step back</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>F10</kbd></td>
+<td>Run to the cursor</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>W</kbd></td>
+<td>Light up the wires this line uses</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>M</kbd></td>
+<td>Show the word this line became, in Memory</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>D</kbd></td>
+<td>Move Code to its own window, or back</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd></td>
+<td>Every command</td>
+</tr>
+</tbody>
+</table></div>
+<p>While you type in the editor, board shortcuts are off. The same goes for <strong>Learn</strong> beside the board. <kbd>Esc</kbd> there gives the keys back to the board.</p>
+</article>
+<footer class="turn"><a href="home.html"><small>Back</small>Home, Projects, Options</a><a class="next" href="touch.html"><small>Next</small>Touch</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#remap-controls">Remap controls</a>
+<a href="#tools">Tools</a>
+<a href="#placing-parts">Placing parts</a>
+<a href="#memory">Memory</a>
+<a href="#without-a-mouse">Without a mouse</a>
+<a href="#with-a-controller">With a controller</a>
+<a href="#editing">Editing</a>
+<a href="#running">Running</a>
+<a href="#looking-around">Looking around</a>
+<a href="#going-places">Going places</a>
+<a href="#in-the-code-editor">In the Code editor</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

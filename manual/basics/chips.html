@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chips inside chips · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="chips.html" data-url="basics/chips.html" aria-current="page"><i></i>Chips inside chips</a>
+<a href="clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="basics/chips.html">
+<h1 id="chips-inside-chips">Chips inside chips</h1>
+<p>A chip is a circuit you have packed up and given a name. You use it like any other part, and you can open it at any time to see it working.</p>
+<figure class="board">
+<canvas aria-label="A four-bit adder made of four full adders. Each of those is made of two half adders. Change either number on the sliders." data-board="adder" data-h="420"></canvas>
+<p><button class="try" data-try="adder" hidden>Try it in the sandbox</button></p>
+<figcaption>A four-bit adder made of four full adders. Each of those is made of two half adders. <strong>Change either number</strong> on the sliders.</figcaption>
+</figure>
+<h2 id="make-a-chip">Make a chip</h2>
+<ol>
+<li>Select the parts that belong together.</li>
+<li>Press <kbd>Ctrl</kbd> <kbd>E</kbd> or choose <strong>Make chip</strong>.</li>
+<li>Name it.</li>
+</ol>
+<p>Every wire that crossed the edge of your selection becomes a pin. Name the wires first and the pins get good names.</p>
+<h2 id="go-inside">Go inside</h2>
+<p>Double-click a chip, or select it and choose <strong>Go inside</strong>. The board opens up out of it, the path at the top of the window grows by one name, and you see that chip's circuit with the live values it has <strong>in that place</strong>. Two copies of the same chip can show different values. Press <kbd>Esc</kbd> to come back out.</p>
+<p>Inside a chip you can also choose <strong>See transistors</strong>. It opens the gate you picked, or the first one that has a transistor drawing.</p>
+<h2 id="one-design-many-copies">One design, many copies</h2>
+<p>All copies of a chip share one design. Change it once and every copy changes. The Browser shows how many there are, such as <code>shared ×4</code>.</p>
+<p>To change only one, go inside it and choose <strong>Make this copy unique</strong> at the top of the board. It gets a design of its own.</p>
+<h2 id="good-habits">Good habits</h2>
+<ul>
+<li>Test before you pack. A fault is easier to find while everything is in view.</li>
+<li>Pack small things. A chip that does one job gets used again.</li>
+<li>Name pins for what they mean, such as <code>Carry</code>, not where they go.</li>
+</ul>
+<h2 id="where-chips-are-kept">Where chips are kept</h2>
+<p>Chips are saved under <strong>My chips</strong> and can be used on every board. Placing one on another board copies its design there, so changing that board never breaks an old one.</p>
+</article>
+<footer class="turn"><a href="wires.html"><small>Back</small>Wires and buses</a><a class="next" href="clocks.html"><small>Next</small>Clocks and memory</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#make-a-chip">Make a chip</a>
+<a href="#go-inside">Go inside</a>
+<a href="#one-design-many-copies">One design, many copies</a>
+<a href="#good-habits">Good habits</a>
+<a href="#where-chips-are-kept">Where chips are kept</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

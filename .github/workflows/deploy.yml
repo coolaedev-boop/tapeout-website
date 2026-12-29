@@ -1,0 +1,74 @@
+name: Deploy to SiteGround
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-siteground
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Build and verify release bundle
+        run: node build.mjs --release
+
+      - name: Deploy public/ to SiteGround via rsync over SSH
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_PORT: ${{ vars.SG_PORT || '18765' }}
+          SG_TARGET_DIR: ${{ vars.SG_TARGET_DIR || 'www/playtapeout.com/public_html' }}
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SG_KNOWN_HOSTS: ${{ secrets.SG_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          for var in SG_HOST SG_USER SG_SSH_KEY SG_KNOWN_HOSTS; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing required GitHub secret: $var (configure it in Settings -> Environments -> production)"
+              exit 1
+            fi
+          done
+
+          SSH_DIR="$(mktemp -d)"
+          trap 'rm -rf "$SSH_DIR"' EXIT
+          chmod 700 "$SSH_DIR"
+
+          printf '%s\n' "$SG_SSH_KEY" > "$SSH_DIR/id_ed25519"
+          chmod 600 "$SSH_DIR/id_ed25519"
+
+          printf '%s\n' "$SG_KNOWN_HOSTS" > "$SSH_DIR/known_hosts"
+          chmod 600 "$SSH_DIR/known_hosts"
+
+          SSH_CMD="ssh -i $SSH_DIR/id_ed25519 -p $SG_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$SSH_DIR/known_hosts -o BatchMode=yes"
+
+          # Verify target directory exists before syncing
+          $SSH_CMD "${SG_USER}@${SG_HOST}" "test -d \"\$HOME/${SG_TARGET_DIR}\""
+
+          rsync -rlptvz --delete --delete-delay --delay-updates \
+            --exclude='.well-known/' \
+            --exclude='cgi-bin/' \
+            --exclude='php.ini' \
+            --exclude='.user.ini' \
+            --exclude='error_log' \
+            -e "$SSH_CMD" \
+            public/ \
+            "${SG_USER}@${SG_HOST}:${SG_TARGET_DIR}/"

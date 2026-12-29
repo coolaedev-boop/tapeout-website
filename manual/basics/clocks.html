@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clocks and memory · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="clocks.html" data-url="basics/clocks.html" aria-current="page"><i></i>Clocks and memory</a>
+<a href="silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="basics/clocks.html">
+<h1 id="clocks-and-memory">Clocks and memory</h1>
+<p>A gate forgets its inputs as soon as they change. To remember something, a circuit needs a clock and somewhere to store a bit.</p>
+<h2 id="the-clock">The clock</h2>
+<p>The clock is a signal that goes 0, 1, 0, 1. The moment it goes from 0 to 1 is called a <strong>tick</strong>, or an edge. Every register looks at its input at that moment and holds what it saw until the next one.</p>
+<p>A board has one clock, and the <a href="../interface/tape-deck.html">tape deck</a> runs it. A register with nothing on its clock end follows it by itself. To slow the clock down or see it, lay <strong>Clock</strong> tape. It draws its own wave.</p>
+<h2 id="a-flip-flop-stores-one-bit">A flip-flop stores one bit</h2>
+<figure class="board">
+<canvas aria-label="Q follows D, but only when the clock ticks. The pale strip is Clock tape." data-board="dff" data-h="250"></canvas>
+<p><button class="try" data-try="dff" hidden>Try it in the sandbox</button></p>
+<figcaption><strong>Q</strong> follows <strong>D</strong>, but only when the clock ticks. The pale strip is <strong>Clock</strong> tape.</figcaption>
+</figure>
+<p>Between ticks, D can change as often as it likes. Q does not move. That is what lets a big circuit settle before anyone reads the answer.</p>
+<h2 id="all-together">All together</h2>
+<p>At a tick, every register reads first and then they all change at once. This is why a row of flip-flops passes a value along by one step per tick, instead of letting it run straight through.</p>
+<h2 id="from-bits-to-memory">From bits to memory</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Holds</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../parts/memory.html#dff">REG</a>, across one wire</td>
+<td>One bit</td>
+<td>A flag, one stage of a counter</td>
+</tr>
+<tr>
+<td>REG, across several wires</td>
+<td>One number</td>
+<td>The result of a sum</td>
+</tr>
+<tr>
+<td><a href="../parts/memory.html#register-file">Register file</a></td>
+<td>A few numbers</td>
+<td>A processor's registers</td>
+</tr>
+<tr>
+<td><a href="../parts/memory.html#ram">RAM</a></td>
+<td>Many numbers</td>
+<td>Data</td>
+</tr>
+<tr>
+<td><a href="../parts/memory.html#rom">ROM</a></td>
+<td>Many numbers that do not change</td>
+<td>A program</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-counter">A counter</h2>
+<p>Feed a register's output through "add one" and back into its input. At each tick it stores the next number.</p>
+<figure class="board">
+<canvas aria-label="This four-bit counter runs from 0 to F and starts again." data-board="counter" data-h="230"></canvas>
+<p><button class="try" data-try="counter" hidden>Try it in the sandbox</button></p>
+<figcaption>This four-bit counter runs from 0 to F and starts again.</figcaption>
+</figure>
+<p>Counters are everywhere. One of them walks through a program, and in a processor it is called the <strong>program counter</strong>.</p>
+<h2 id="starting-again">Starting again</h2>
+<p>Flip-flops hold 0 when a board starts. <strong>Reset</strong> on the tape deck takes every register and RAM back to how it began, so you can run the same thing twice.</p>
+<h2 id="memory-without-a-clock">Memory without a clock</h2>
+<p>In a real chip, two gates that feed each other can hold a bit. This is a latch, and it is how the insides of a flip-flop work.</p>
+<p>To see that, select a flip-flop and choose <strong>Inside</strong>. You get its ten gates and the four phases of one tick, and each gate opens into its transistors.</p>
+<p>Tapeout does not run a loop of gates. It says <strong>That makes a feedback loop. Add a flip-flop first.</strong> With a flip-flop in the loop, the same idea works:</p>
+<figure class="board">
+<canvas aria-label="Turn Set on, wait for a tick and turn it off. The lamp stays on until you use Rst." data-board="bit" data-h="260"></canvas>
+<p><button class="try" data-try="bit" hidden>Try it in the sandbox</button></p>
+<figcaption>Turn <strong>Set</strong> on, wait for a tick and turn it off. The lamp stays on until you use <strong>Rst</strong>.</figcaption>
+</figure>
+</article>
+<footer class="turn"><a href="chips.html"><small>Back</small>Chips inside chips</a><a class="next" href="silicon.html"><small>Next</small>Down to transistors</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#the-clock">The clock</a>
+<a href="#a-flip-flop-stores-one-bit">A flip-flop stores one bit</a>
+<a href="#all-together">All together</a>
+<a href="#from-bits-to-memory">From bits to memory</a>
+<a href="#a-counter">A counter</a>
+<a href="#starting-again">Starting again</a>
+<a href="#memory-without-a-clock">Memory without a clock</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

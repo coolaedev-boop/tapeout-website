@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The toolbar · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="toolbar.html" data-url="interface/toolbar.html" aria-current="page"><i></i>The toolbar</a>
+<a href="panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="interface/toolbar.html">
+<h1 id="the-toolbar">The toolbar</h1>
+<p>The toolbar changes with the mode. Hover over a grey button to see why it’s unavailable.</p>
+<h2 id="simple-and-builder">Simple and Builder</h2>
+<p>In <strong>Simple</strong> the toolbar holds what you need most: Undo, Select, Lay tape, Cut, the part in your hand, Quick place and zoom. Select a part and the group <strong>With this</strong> appears, with Rotate, Mirror, Duplicate and Make chip. A <a href="panels.html#kits">kit</a> brings its own tools along.</p>
+<p>In <strong>Builder</strong> every group below is there all the time. Every key works in both.</p>
+<h2 id="the-four-main-tools">The four main tools</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Select</strong></td>
+<td><kbd>V</kbd></td>
+<td>Pick, move and box-select parts. Flip switches</td>
+</tr>
+<tr>
+<td><strong>Lay tape</strong></td>
+<td><kbd>W</kbd></td>
+<td>Drag a strip in any direction, or click its two ends</td>
+</tr>
+<tr>
+<td><strong>Probe</strong></td>
+<td><kbd>P</kbd></td>
+<td>Click a pin or tape to follow its signal in the Signals panel</td>
+</tr>
+<tr>
+<td><strong>Cut</strong></td>
+<td><kbd>X</kbd></td>
+<td>Click a strip or part to remove it</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Silicon, <strong>Lay tape</strong> becomes <strong>Wire</strong>, because transistors are joined with plain wire.</p>
+<h2 id="the-groups-in-logic">The groups in Logic</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Buttons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>History</strong></td>
+<td>Undo, Redo</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Select, Lay tape, Probe, Cut</td>
+</tr>
+<tr>
+<td><strong>In your hand</strong></td>
+<td>The part you are about to place, with its color, width and direction</td>
+</tr>
+<tr>
+<td><strong>Make</strong></td>
+<td><strong>Make chip</strong> packs the selection. <strong>Duplicate</strong> copies it. <strong>Stamp</strong> makes rows of <a href="../guides/scale.html#make-many-at-once">copies</a></td>
+</tr>
+<tr>
+<td><strong>Arrange</strong></td>
+<td>Rotate, Mirror, Tidy up, Align, Copy, Paste, Delete</td>
+</tr>
+<tr>
+<td><strong>Find</strong></td>
+<td><strong>Quick place</strong> finds any part or tool by name</td>
+</tr>
+<tr>
+<td><strong>View</strong></td>
+<td>Values, Map, pale or dark board, zoom</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="in-your-hand">In your hand</h3>
+<p>Set the color and width <strong>before</strong> you place something and it arrives ready. Click the number to type one, or to see the other sizes the part has. Shift-click a pin on the board to copy its width.</p>
+<h3 id="the-strip-at-the-right-end">The strip at the right end</h3>
+<p>When there is one main thing to do next, it is a strip of tape at the right end: <strong>Verify</strong> in a level, <strong>Grade</strong> in a challenge, <strong>Exit debug</strong>, or <strong>Tape it out</strong>. The sandbox has none.</p>
+<h2 id="groups-that-come-and-go">Groups that come and go</h2>
+<p>One extra group appears when it is useful, and leaves again:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You select a memory</td>
+<td><strong>Edit</strong>, <strong>Load file</strong>, <strong>Save file</strong></td>
+</tr>
+<tr>
+<td>You select a screen</td>
+<td><strong>Bigger</strong>, <strong>Edit</strong></td>
+</tr>
+<tr>
+<td>The board is a computer</td>
+<td><strong>Boot</strong>, <strong>Save disk</strong>, <strong>Type into it</strong>, and <strong>Bigger</strong> if it has a screen</td>
+</tr>
+<tr>
+<td>The board came from Virtual Circuit Board</td>
+<td><strong>Original</strong>, <strong>Tape</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-the-other-modes">In the other modes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Groups you will not see in Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Silicon</strong></td>
+<td>Rails (VDD, GND) and Devices (PMOS, NMOS, Node)</td>
+</tr>
+<tr>
+<td><strong>Debug</strong></td>
+<td>Step gate by gate, stop when something happens, ask why, record and replay</td>
+</tr>
+<tr>
+<td><strong>Tapeout</strong></td>
+<td>Process, era, clock speed, and overlays for slow paths, heat and clocks</td>
+</tr>
+<tr>
+<td><strong>Assemble</strong></td>
+<td>Breadboard or PCB, jumper wire, meter, power, and the four PCB steps</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="make-it-yours">Make it yours</h2>
+<p>Click the gear at the right end. Drag groups to reorder them, press <strong>✕</strong> to remove one, and add others from the shelf. <strong>Put it back</strong> restores the original. You can also choose <strong>Small tools</strong>, <strong>Words only</strong> or <strong>Icons and words</strong>. Each mode remembers its own arrangement.</p>
+</article>
+<footer class="turn"><a href="window.html"><small>Back</small>Around the window</a><a class="next" href="panels.html"><small>Next</small>Panels and layouts</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#simple-and-builder">Simple and Builder</a>
+<a href="#the-four-main-tools">The four main tools</a>
+<a href="#the-groups-in-logic">The groups in Logic</a>
+<a href="#groups-that-come-and-go">Groups that come and go</a>
+<a href="#in-the-other-modes">In the other modes</a>
+<a href="#make-it-yours">Make it yours</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

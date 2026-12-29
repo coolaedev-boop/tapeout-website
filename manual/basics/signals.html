@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signals · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="signals.html" data-url="basics/signals.html" aria-current="page"><i></i>Signals</a>
+<a href="wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="basics/signals.html">
+<h1 id="signals">Signals</h1>
+<p>A wire carries one of four things. Two of them are ordinary. The other two tell you that something needs your attention.</p>
+<div class="states" markdown="0">
+<svg viewBox="0 0 150 22" role="img" aria-label="Bright striped tape"><path d="M2 3h146v16H2z" fill="#45E0A0"/><path d="M14 3h16L20 19H4zM42 3h16L48 19H32zM70 3h16L76 19H60zM98 3h16l-10 16H88zM126 3h16l-10 16h-16z" fill="#0B1512" fill-opacity=".18"/></svg><p><strong>1</strong>, on. Bright tape with moving stripes.</p>
+<svg viewBox="0 0 150 22" role="img" aria-label="Dim tape"><path d="M2 3h146v16H2z" fill="#285048" stroke="#3E7A68" stroke-width="1.5"/></svg><p><strong>0</strong>, off. The same tape, dim and still.</p>
+<svg viewBox="0 0 150 22" role="img" aria-label="Hatched coral tape"><path d="M2 3h146v16H2z" fill="#6B2F2C"/><path d="M8 19 24 3M24 19 40 3M40 19 56 3M56 19 72 3M72 19 88 3M88 19l16-16M104 19l16-16M120 19l16-16M8 3l16 16M24 3l16 16M40 3l16 16M56 3l16 16M72 3l16 16M88 3l16 16M104 3l16 16M120 3l16 16" stroke="#FF6B5A" stroke-width="2.5"/></svg><p><strong>X</strong>, unknown. It is 0 or 1, but nobody can say which.</p>
+<svg viewBox="0 0 150 22" role="img" aria-label="A dashed outline with no fill"><path d="M3 4h144v14H3z" fill="none" stroke="#A884FF" stroke-width="2" stroke-dasharray="7 5"/></svg><p><strong>Z</strong>, floating. Nothing is driving this wire at all.</p>
+</div>
+
+<p>Turn on <strong>Values</strong> in the View group to print the letter on every strip.</p>
+<h2 id="why-a-wire-is-x">Why a wire is X</h2>
+<ul>
+<li><strong>Two outputs disagree.</strong> One says 0, the other says 1. The deck shows <strong>Bus clash</strong>.</li>
+<li><strong>A pin has nothing on it.</strong> A chip or a memory treats an empty pin as unknown. Loose tape is different: gates read it as 0.</li>
+<li><strong>The clock is too fast.</strong> On a board with a chip spec, a register that gets its answer too late stores X.</li>
+</ul>
+<p>Select the wire and choose <strong>Why?</strong> to be taken to the cause.</p>
+<h2 id="x-does-not-always-spread">X does not always spread</h2>
+<p>A gate gives a clear answer whenever the inputs it knows are enough. AND with a 0 is 0, whatever the other input is.</p>
+<div class="scroll"><table class="truth"><caption>AND, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s0">0</td><td class="s0">0</td><td class="s0">0</td><td class="s0">0</td></tr><tr><th class="s1">1</th><td class="s0">0</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sX">X</th><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="s0">0</td><td class="sX">X</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<div class="scroll"><table class="truth"><caption>OR, all four states</caption><tr><th>A \ B</th><th class="s0">0</th><th class="s1">1</th><th class="sX">X</th><th class="sZ">Z</th></tr><tr><th class="s0">0</th><td class="s0">0</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="s1">1</th><td class="s1">1</td><td class="s1">1</td><td class="s1">1</td><td class="s1">1</td></tr><tr><th class="sX">X</th><td class="sX">X</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr><tr><th class="sZ">Z</th><td class="sX">X</td><td class="s1">1</td><td class="sX">X</td><td class="sX">X</td></tr></table></div>
+
+<p>XOR always needs both inputs, so one X makes the answer X.</p>
+<h2 id="z-is-useful">Z is useful</h2>
+<p>A wire with several drivers needs all but one of them to let go. That is what Z is for. A <a href="../parts/gates.html#tri">TRI</a> gate gives Z when its enable is off. See <a href="../parts/buses.html#shared-bus">Shared bus</a>.</p>
+<h2 id="telling-them-apart-without-color">Telling them apart without color</h2>
+<p>Stripes mean 1, plain means 0, hatching means X and a dashed outline means Z. <strong>Options → Accessibility</strong> also has a colorblind palette.</p>
+</article>
+<footer class="turn"><a href="../interface/touch.html"><small>Back</small>Touch</a><a class="next" href="wires.html"><small>Next</small>Wires and buses</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#why-a-wire-is-x">Why a wire is X</a>
+<a href="#x-does-not-always-spread">X does not always spread</a>
+<a href="#z-is-useful">Z is useful</a>
+<a href="#telling-them-apart-without-color">Telling them apart without color</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

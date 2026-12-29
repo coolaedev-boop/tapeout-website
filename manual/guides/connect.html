@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bluetooth and internet · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html" aria-current="page"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/connect.html">
+<h1 id="use-the-network-and-bluetooth">Use the network and Bluetooth</h1>
+<p>A board can fetch a web page, read a sensor or play sound through your headphones.</p>
+<h2 id="try-one-first">Try one first</h2>
+<p>These are in <strong>Projects → Things to try</strong>, under <strong>Examples</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wi-Fi Reader</strong></td>
+<td>Fetching a page, byte by byte</td>
+</tr>
+<tr>
+<td><strong>Bluetooth Sensor Monitor</strong></td>
+<td>A live reading on plain wires</td>
+</tr>
+<tr>
+<td><strong>Bluetooth Button and Light</strong></td>
+<td>A small state machine that talks to a gadget</td>
+</tr>
+<tr>
+<td><strong>Bluetooth Speaker</strong></td>
+<td>Sound from a ROM</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="connect-a-device">Connect a device</h2>
+<ol>
+<li>Place the device from <strong>Parts → In and out</strong>.</li>
+<li>Select it on the board, or under <strong>Plugged in</strong> in the Browser. Its settings are in Inspect.</li>
+<li>Try it without hardware first: <strong>Connect simulated device</strong> for Bluetooth, <strong>Simulated headphones</strong> for sound, <strong>Test offline</strong> for the web.</li>
+<li>To use the real thing, choose <strong>Find real devices</strong> or <strong>Find audio outputs</strong> and pick yours from the list. A web address needs <strong>Allow one read</strong>.</li>
+</ol>
+<p>Search runs only when you press the button, and it shows only devices that fit.</p>
+<h2 id="what-a-board-may-do">What a board may do</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing connects by itself</td>
+<td>A saved board holds wires only. You choose the device each time</td>
+</tr>
+<tr>
+<td>Changing a device is separate</td>
+<td>It is off until you turn on <strong>Let the board change this device</strong></td>
+</tr>
+<tr>
+<td>Going back in time disconnects</td>
+<td>A reset, an edit or a rewind ends the connection</td>
+</tr>
+<tr>
+<td>Ethernet stays private</td>
+<td>A computer on your board can call out to public addresses, but nothing can call in</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="headphones">Headphones</h2>
+<p>Pair them in your computer's own settings first. Then choose them as the output of <strong>Audio out</strong>. The Bluetooth Speaker board needs a clock of 50 kHz or more to keep the sound steady.</p>
+<p><strong>Load sound into Audio clip</strong> puts your own file on the board. It becomes part of the board, so share only sound that you may share.</p>
+<h2 id="test-with-a-script">Test with a script</h2>
+<p>A plan can press the switches, check the outputs and even drop the connection at chosen ticks. It is run from the command line, and <a href="../reference/files.html#command-line">Files</a> lists the options.</p>
+</article>
+<footer class="turn"><a href="assemble.html"><small>Back</small>Breadboards and PCBs</a><a class="next" href="labs.html"><small>Next</small>Examples and labs</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#try-one-first">Try one first</a>
+<a href="#connect-a-device">Connect a device</a>
+<a href="#what-a-board-may-do">What a board may do</a>
+<a href="#headphones">Headphones</a>
+<a href="#test-with-a-script">Test with a script</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

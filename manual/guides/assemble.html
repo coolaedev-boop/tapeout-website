@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breadboards and PCBs · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html" aria-current="page"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/assemble.html">
+<h1 id="breadboards-and-pcbs">Breadboards and PCBs</h1>
+<p><strong>Assemble</strong> is a desk. Take the chip you taped out, add real parts, and make something you could build in real life.</p>
+<p>It has two halves. Choose one at the left end of the toolbar.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Breadboard</th>
+<th>PCB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>For</strong></td>
+<td>Trying things quickly</td>
+<td>A finished board</td>
+</tr>
+<tr>
+<td><strong>You join parts with</strong></td>
+<td>Jumper wires</td>
+<td>Copper tracks</td>
+</tr>
+<tr>
+<td><strong>You can export it</strong></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="breadboard">Breadboard</h2>
+<p><img alt="A chip on a breadboard" src="../img/breadboard.png" /></p>
+<p>The holes are joined underneath. Each short column of five is one connection, and the long rows at the edges carry power and ground.</p>
+<ol>
+<li>Drag <strong>USB power</strong> to the desk. Connect it to the red and blue rows.</li>
+<li>Open <strong>My chips</strong> and place your chip across the gap in the middle.</li>
+<li>Connect its power and ground pins. Add a 100 nF capacitor beside it.</li>
+<li>Add an LED with a 330 ohm resistor in line.</li>
+<li>Give it a <strong>Clock can</strong> if it has a clock pin.</li>
+<li>Turn on the <strong>Power</strong>.</li>
+</ol>
+<p><strong>Wire it up</strong> does the first steps for you. It places the chip with power, a clock and a lamp or switch for each pin.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<p>The desk tells you, in words, on the part:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No power</td>
+<td>Wire the chip's supply and ground pins</td>
+</tr>
+<tr>
+<td>Taking too much current</td>
+<td>Put a 330 ohm resistor in line with the LED</td>
+</tr>
+<tr>
+<td>Wrong way round</td>
+<td>Turn the LED. The long leg goes to the higher voltage</td>
+</tr>
+<tr>
+<td>Two outputs joined</td>
+<td>Remove one of the wires</td>
+</tr>
+<tr>
+<td>An input with nothing on it</td>
+<td>Add a 10k resistor to power or ground</td>
+</tr>
+<tr>
+<td>More than a USB port gives</td>
+<td>Use fewer lamps, or larger resistors</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the <strong>Meter</strong> to read the voltage at any hole.</p>
+<h2 id="pcb">PCB</h2>
+<p>The breadboard you built becomes a circuit board in four steps. The strip at the top shows where you are.</p>
+<p><img alt="Laying out a circuit board" src="../img/pcb.png" /></p>
+<ol>
+<li><strong>Place.</strong> Set the board's outline and arrange the parts. Thin lines show what still has to be joined. <strong>Place parts</strong> gives you a start.</li>
+<li><strong>Route.</strong> Draw copper from pad to pad. There are two layers: front and back. Press <strong>Via</strong> to change sides. <strong>Auto-route</strong> finishes what is left.</li>
+<li><strong>Check.</strong> The rule check finds tracks that touch, come too close or are missing. Click a line in the list to go there.</li>
+<li><strong>Export.</strong> Choose what you want to make.</li>
+</ol>
+<h3 id="exports">Exports</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Export</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Board house</strong></td>
+<td>A zip with everything a circuit-board maker asks for: copper, mask, printing, outline, drill holes, a parts list and part positions</td>
+</tr>
+<tr>
+<td><strong>KiCad</strong></td>
+<td>A project you can open and continue in KiCad</td>
+</tr>
+<tr>
+<td><strong>FPGA</strong></td>
+<td>Your chip's logic for an iCEBreaker or an iCE40-HX8K board, with pins assigned and a report</td>
+</tr>
+</tbody>
+</table></div>
+<p>Board house refuses while a route is missing or a rule is broken. That is on purpose, because a mistake there costs money.</p>
+<div class="admonition warning">
+<p class="admonition-title">Before you order</p>
+<p>Look through the files in another viewer and check the parts against their data sheets. Your chip itself cannot be bought. To run it in real life, load it into an FPGA.</p>
+</div>
+</article>
+<footer class="turn"><a href="tapeout.html"><small>Back</small>Make a real chip</a><a class="next" href="connect.html"><small>Next</small>Bluetooth and internet</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#breadboard">Breadboard</a>
+<a href="#pcb">PCB</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panels and layouts · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="panels.html" data-url="interface/panels.html" aria-current="page"><i></i>Panels and layouts</a>
+<a href="tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="interface/panels.html">
+<h1 id="panels-and-layouts">Panels and layouts</h1>
+<p>Everything around the board is a panel. You can move any of them, stack them or take them away. The board itself always stays.</p>
+<h2 id="simple">Simple</h2>
+<p>A new game starts in <strong>Simple</strong>. You see the board, your parts and little else. A panel comes out when you ask for it and goes back when you are done.</p>
+<p><img alt="The Simple layout" src="../img/simple.png" /></p>
+<p>Pick a part and <strong>Inspect</strong> lies on the board as a small card. Click the empty board and it goes. You can drag the card, or press the strip of tape in its corner to keep it on the right.</p>
+<p>Simple gives your board the most room, and you can stay in it for as long as you like. If you want everything to stay open, change to <strong>Builder</strong> under <a href="#layouts">Layouts</a>.</p>
+<h2 id="kits">Kits</h2>
+<p>In Simple the bar at the right holds seven icons. Four of them are kits, which bring out several panels and tools together. Press the icon again and they all go back.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Brings out</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inspect</strong></td>
+<td></td>
+<td>What is this?</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td></td>
+<td>What does it remember?</td>
+</tr>
+<tr>
+<td><strong>Find</strong></td>
+<td>Browser and Map</td>
+<td>Where is it?</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>Test bench, Debug, Signals and Telemetry, with Probe, Why? and Stop when</td>
+<td>Is it right?</td>
+</tr>
+<tr>
+<td><strong>Program</strong></td>
+<td>Code and Console, with Step by instruction</td>
+<td>What should it run?</td>
+</tr>
+<tr>
+<td><strong>Tape out</strong></td>
+<td>Budget, and the way into Tapeout</td>
+<td>Is it ready to be a chip?</td>
+</tr>
+<tr>
+<td><strong>Learn</strong></td>
+<td></td>
+<td>How does it work?</td>
+</tr>
+</tbody>
+</table></div>
+<p>A small strip of tape on a kit means it could help with this board and you have not opened it yet. Each board remembers which kits were out.</p>
+<h2 id="work-with-a-panel">Work with a panel</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open or close</td>
+<td>Click its icon in the bar on the right</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>Drag it by its title. The places it can go light up</td>
+</tr>
+<tr>
+<td>Stack two together</td>
+<td>Drop one on the title of the other</td>
+</tr>
+<tr>
+<td>Float over the board</td>
+<td>Drop it on the board</td>
+</tr>
+<tr>
+<td>Fold</td>
+<td>Click its title. Only the title stays</td>
+</tr>
+<tr>
+<td>Keep it open</td>
+<td>Click the small strip of masking tape in its corner</td>
+</tr>
+<tr>
+<td>Add one</td>
+<td>Click <strong>＋</strong> at the bottom of the bar</td>
+</tr>
+</tbody>
+</table></div>
+<p>With tape on, a panel stays until you close it. Without tape, it closes when you click the board. Right-click a title to do all of this from a menu.</p>
+<p>Learn always keeps to a side, and Code gets a window of its own when you drop it on the board.</p>
+<h2 id="what-each-panel-is-for">What each panel is for</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lesson</strong></td>
+<td>What this level, lab or challenge wants. Steps tick themselves off as you do them</td>
+</tr>
+<tr>
+<td><strong>Browser</strong></td>
+<td>Everything on the board as a list. Double-click a chip to go inside. On a computer it also lists what is plugged in</td>
+</tr>
+<tr>
+<td><strong>Map</strong></td>
+<td>The whole board, and the places you saved. Click to go there</td>
+</tr>
+<tr>
+<td><strong>Parts</strong></td>
+<td>Every tape, gate, chip and device you can place</td>
+</tr>
+<tr>
+<td><strong>Signals</strong></td>
+<td>Values over time, drawn as pen lines on chart paper</td>
+</tr>
+<tr>
+<td><strong>Console</strong></td>
+<td>The screen of a computer and everything it stores. Click the screen and type. <strong>Event log</strong> shows stops, memory writes and device events. Click a line to go back to it</td>
+</tr>
+<tr>
+<td><strong>Inspect</strong></td>
+<td>Whatever you selected, and what you can do to it. With nothing selected, the board itself</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>Every word in every ROM, RAM, register file and screen. <a href="../parts/memory.html#see-and-change-what-is-inside">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td>The program editor</td>
+</tr>
+<tr>
+<td><strong>Test bench</strong></td>
+<td>Inputs, outputs and the table of every case</td>
+</tr>
+<tr>
+<td><strong>Debug</strong></td>
+<td>Stops, pinned signals, the gate by gate list and the way into Debug</td>
+</tr>
+<tr>
+<td><strong>Telemetry</strong></td>
+<td>Tick, speed and how busy the board is</td>
+</tr>
+<tr>
+<td><strong>Budget</strong></td>
+<td>Size, pins, speed, power and sign-off</td>
+</tr>
+<tr>
+<td><strong>Learn</strong></td>
+<td>This manual, beside your board. Press <kbd>?</kbd>, or choose <strong>Learn about this</strong> in Inspect, and it opens at whatever you selected</td>
+</tr>
+</tbody>
+</table></div>
+<p>To change a part, select it on the board and open <strong>Inspect</strong>.</p>
+<h2 id="layouts">Layouts</h2>
+<p>A layout is an arrangement of panels. <strong>Silicon</strong>, <strong>Logic</strong> and <strong>Assemble</strong> at the top each have their own. Click the tab you are in, or press <kbd>F8</kbd>, and they lie in front of you as cards. With a controller, choose <strong>Layouts</strong> in the action wheel.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Under Logic</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple</strong></td>
+<td>The most room for your board. Only the parts are out</td>
+</tr>
+<tr>
+<td><strong>Builder</strong></td>
+<td>Everything at once, each in its own place</td>
+</tr>
+<tr>
+<td><strong>Wide board</strong></td>
+<td>Large boards. Only Parts, Signals and a small map</td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td>Writing programs. Code on the left, a wide memory under the board</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>Reading and changing what a memory holds</td>
+</tr>
+<tr>
+<td><strong>Debug</strong></td>
+<td>Hunting for a fault. Long signal charts</td>
+</tr>
+<tr>
+<td><strong>Tape out</strong></td>
+<td>Size, speed and power</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Under Silicon</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple</strong></td>
+<td>The most room for your cell</td>
+</tr>
+<tr>
+<td><strong>Cell</strong></td>
+<td>Drawing with transistors</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>Is the gate right? Test bench and Signals are out</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Under Assemble</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple</strong></td>
+<td>The most room for your desk</td>
+</tr>
+<tr>
+<td><strong>Desk</strong></td>
+<td>Every step, with all the papers</td>
+</tr>
+<tr>
+<td><strong>Breadboard</strong>, <strong>Circuit board</strong>, <strong>Send it off</strong></td>
+<td>One step each</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Memory</strong> is there once your board has a memory, and <strong>Code</strong> once a processor of yours reads its program from one. A strip of tape on the tab says that a new layout has come.</p>
+<p><strong>Just the board</strong>, at the bottom of the cards, hides every panel. <kbd>Tab</kbd> does the same.</p>
+<h3 id="your-own-layouts">Make your own</h3>
+<ol>
+<li>Choose <strong>New layout</strong>. It starts as a copy of the layout you are in.</li>
+<li>Give it a name.</li>
+<li>Move, add and close panels. It keeps every change.</li>
+</ol>
+<p>Right-click a card to rename, copy, move, send or remove it. With the keyboard press <kbd>Shift</kbd> + <kbd>F10</kbd> on it, with a controller the button for Cut. <strong>Send as text</strong> copies the layout, and a friend who has copied that text finds <strong>Paste layout</strong> in their own grid.</p>
+<p>The layouts that came with the game keep your changes too. <strong>Put back</strong>, in the same menu, makes one as it was.</p>
+<p>A level opens in Simple, or in the layout it is about. Your own layout returns when you go back to the sandbox, and every board remembers the layout you left it in.</p>
+</article>
+<footer class="turn"><a href="toolbar.html"><small>Back</small>The toolbar</a><a class="next" href="tape-deck.html"><small>Next</small>Run and rewind</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#simple">Simple</a>
+<a href="#kits">Kits</a>
+<a href="#work-with-a-panel">Work with a panel</a>
+<a href="#what-each-panel-is-for">What each panel is for</a>
+<a href="#layouts">Layouts</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

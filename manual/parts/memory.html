@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="memory.html" data-url="parts/memory.html" aria-current="page"><i></i>Memory</a>
+<a href="displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="parts/memory.html">
+<h1 id="memory">Memory</h1>
+<p>These parts remember. All of them store when the board's clock ticks. Leave the clock end free and it reaches them without a wire. <a href="../basics/clocks.html">Clocks and memory</a> explains how.</p>
+<h2 id="dff">REG</h2>
+<p>A flip-flop on tape. At each tick it copies the signal on its flat side to the other side and holds it. Lay it across several wires to store a whole number. That is a register.</p>
+<p>Leave its end free to use the board's clock, or put another signal there to use that instead.</p>
+<figure class="board">
+<canvas aria-label="Change D, then wait for the tick." data-board="dff" data-h="250"></canvas>
+<p><button class="try" data-try="dff" hidden>Try it in the sandbox</button></p>
+<figcaption>Change <strong>D</strong>, then wait for the tick.</figcaption>
+</figure>
+<p>It holds 0 when the board starts, and again after <strong>Reset</strong> on the tape deck.</p>
+<h2 id="register-file">Register file</h2>
+<p>Sixteen registers of eight bits, like the ones inside a processor.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pins</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two read addresses, two read outputs</td>
+<td>Look at two registers at once. The answer comes right away</td>
+</tr>
+<tr>
+<td>Write address, data, write enable</td>
+<td>Store into one register at the tick, when enable is 1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ram">RAM</h2>
+<p>Many numbers, each with an address. Reading is immediate. Writing happens at the tick when <strong>WE</strong> is 1.</p>
+<figure class="board">
+<canvas aria-label="Set an address and some data, turn on WE, and wait for a tick. Then change the address and come back." data-board="ram" data-h="300"></canvas>
+<p><button class="try" data-try="ram" hidden>Try it in the sandbox</button></p>
+<figcaption>Set an address and some data, turn on <strong>WE</strong>, and wait for a tick. Then change the address and come back.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>256 × 8</td>
+<td>256 bytes</td>
+</tr>
+<tr>
+<td>256 × 16</td>
+<td>256 words of 16 bits</td>
+</tr>
+<tr>
+<td>Any size</td>
+<td>2 to 16 million words of 1 to 64 bits, up to eight read ports. Click the number in your hand</td>
+</tr>
+</tbody>
+</table></div>
+<p>One address bit more means twice the memory: 8 bits reach 256 words and 16 bits reach 65,536.</p>
+<h2 id="rom">ROM</h2>
+<p>Like RAM, but the circuit cannot change it. You fill it before you run, usually with a program.</p>
+<figure class="board">
+<canvas aria-label="A counter steps through the words. They are letters: HELLO, TAPEOUT." data-board="rom" data-h="230"></canvas>
+<p><button class="try" data-try="rom" hidden>Try it in the sandbox</button></p>
+<figcaption>A counter steps through the words. They are letters: <code>HELLO, TAPEOUT</code>.</figcaption>
+</figure>
+<h2 id="see-and-change-what-is-inside">See and change what is inside</h2>
+<p>A memory part is a strip of tape on a card, and you can change it at any time, even while the clock runs. There are three ways to see the same words.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>How</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pull it out</strong></td>
+<td>Double-click the part. Its tape comes out of the card. Drag the end for more, and press <kbd>Esc</kbd> to roll it in</td>
+<td>A quick look or a small change</td>
+</tr>
+<tr>
+<td><strong>The panel</strong></td>
+<td>Click Memory in the panel bar, or press <kbd>Shift</kbd> <kbd>F4</kbd></td>
+<td>Working on one memory while you build</td>
+</tr>
+<tr>
+<td><strong>Wide</strong></td>
+<td>Drag the panel to the bottom, or choose the <strong>Memory</strong> or <strong>Code</strong> layout</td>
+<td>Programs, text and pictures, 16 words to a row</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="A ROM with its tape pulled out on the board" src="../img/memory.png" /></p>
+<ul>
+<li><strong>Click a hole</strong> to flip that bit. A black dot is 1.</li>
+<li><strong>Click an address</strong>, then type the word in hex, as a number or as a letter. <kbd>Enter</kbd> goes to the next word.</li>
+<li><strong>00</strong>, <strong>FF</strong>, <strong>Add 1</strong> and <strong>Invert</strong> change the word you picked.</li>
+<li><strong>Follow</strong> keeps the word being read in view. Scrolling turns it off.</li>
+<li>Green is being read. Amber was just written.</li>
+<li>The search field takes an address, a name or a value. Put text in quotes to find letters.</li>
+</ul>
+<p>A ROM keeps what you punch, and <strong>Undo</strong> takes it back. A RAM changes for now, and rewinding takes it back. To make a RAM start with what it holds, open <strong>What it starts with</strong> and choose <strong>Start with this</strong>.</p>
+<h3 id="files">Files</h3>
+<p>Select the part and the toolbar shows <strong>Load file</strong> and <strong>Save file</strong>. If a file is larger than the memory, Tapeout fills what fits and tells you.</p>
+<h3 id="keep-some-of-it">Keep some of it</h3>
+<p><strong>Reset</strong> puts every memory back to what it started with. Under <strong>Keep through Reset</strong> you can name a range of addresses that stays as it is, such as a high score.</p>
+<h3 id="who-wrote-that">Who wrote that?</h3>
+<p><strong>Last writes</strong> lists the newest changes with their tick, the old value and the new one. Click a line to go back to that moment.</p>
+<p>To write a program instead of numbers, press <kbd>F4</kbd>. See <a href="../guides/code.html">Write programs</a>.</p>
+<h2 id="memory-with-a-delay">Memory with a delay</h2>
+<p>Large real memories do not answer at once. Two chips in the library behave that way, for lessons about speed:</p>
+<ul>
+<li><strong>SyncSram</strong> gives its answer one tick after you ask.</li>
+<li><strong>DramChannel</strong> opens a row first and then reads from it. Reading many words from one row is much faster than jumping around.</li>
+</ul>
+<p>The lab <a href="../guides/labs.html">DRAM bursts</a> shows the difference.</p>
+</article>
+<footer class="turn"><a href="buses.html"><small>Back</small>Buses</a><a class="next" href="displays.html"><small>Next</small>Displays</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#dff">REG</a>
+<a href="#register-file">Register file</a>
+<a href="#ram">RAM</a>
+<a href="#rom">ROM</a>
+<a href="#see-and-change-what-is-inside">See and change what is inside</a>
+<a href="#memory-with-a-delay">Memory with a delay</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

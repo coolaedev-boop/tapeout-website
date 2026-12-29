@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a computer · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="computer.html" data-url="guides/computer.html" aria-current="page"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/computer.html">
+<h1 id="build-a-computer">Build a computer</h1>
+<p>A processor does three things over and over: fetch an instruction, work out what it means, and do it. You already have every part it needs.</p>
+<h2 id="the-parts">The parts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Job</th>
+<th>Build it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Program counter</strong></td>
+<td>Holds the address of the next instruction</td>
+<td>A register and an adder</td>
+</tr>
+<tr>
+<td><strong>Program memory</strong></td>
+<td>Holds the instructions</td>
+<td><a href="../parts/memory.html#rom">ROM</a></td>
+</tr>
+<tr>
+<td><strong>Decoder</strong></td>
+<td>Turns an instruction into control signals</td>
+<td>Gates, or a small ROM</td>
+</tr>
+<tr>
+<td><strong>Registers</strong></td>
+<td>Hold the numbers in use</td>
+<td><a href="../parts/memory.html#register-file">Register file</a></td>
+</tr>
+<tr>
+<td><strong>ALU</strong></td>
+<td>Calculates</td>
+<td><a href="../parts/library.html#alu">The library</a> or your own</td>
+</tr>
+<tr>
+<td><strong>Data memory</strong></td>
+<td>Holds everything else</td>
+<td><a href="../parts/memory.html#ram">RAM</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="an-order-that-works">An order that works</h2>
+<ol>
+<li><strong>Count.</strong> Make the program counter and feed it to a ROM. Step it and watch instructions go by.</li>
+<li><strong>Load.</strong> Decode one instruction that puts a number in a register.</li>
+<li><strong>Add.</strong> Connect two registers to the ALU, and its answer back to the register file.</li>
+<li><strong>Remember.</strong> Add RAM with a load and a store instruction.</li>
+<li><strong>Jump.</strong> Put a MUX in front of the program counter so that it can take a new address.</li>
+<li><strong>Decide.</strong> Let the zero flag choose whether that jump happens. Now it can run any program.</li>
+</ol>
+<p>Test each step before the next one. Zone 4 of the campaign leads you through the same path.</p>
+<h2 id="watch-one-instruction">Watch one instruction</h2>
+<p>On a board with a processor, the tape deck has <strong>Step by</strong>: Tick, Clock or Instruction. Choose <strong>Instruction</strong> and press <strong>Step</strong>. With nothing selected, Inspect shows the program counter, the registers and the instruction it is at. <strong>Why?</strong> shows where the program counter came from, <strong>Open Code</strong> goes to the line, and <strong>Transistors</strong> checks every gate of the computer against its transistors.</p>
+<h2 id="talk-to-the-outside">Talk to the outside</h2>
+<p>Give each device an address, as if it were memory. When the processor writes to that address, enable the device instead of the RAM.</p>
+<ul>
+<li>A framebuffer for pictures</li>
+<li>A keyboard for input</li>
+<li>A timer, so that a game runs at a steady speed</li>
+</ul>
+<p>The Browser lists these under <strong>Plugged in</strong>, with a lamp for each. Whatever your computer prints appears in the <strong>Console</strong> at the bottom, and you can type there. See <a href="../parts/devices.html">Devices</a> for more.</p>
+<h2 id="more-than-one-core">More than one core</h2>
+<p>Two processors can share memory if only one uses it at a time. An <strong>arbiter</strong> decides whose turn it is. If each has a cache, they also need to tell each other when something changes. Open <strong>Coherent Dual-Core</strong> in the examples and step it to see both.</p>
+<h2 id="machines-to-take-apart">Machines to take apart</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>Worth looking at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CMOS Teaching CPU</strong></td>
+<td>Four bits, open down to its transistors</td>
+</tr>
+<tr>
+<td><strong>Tapeout-8 Computer</strong></td>
+<td>Small enough to follow every wire</td>
+</tr>
+<tr>
+<td><strong>RISC-V Starter Computer</strong></td>
+<td>A real instruction set, with 64 KB of memory. Program it in C</td>
+</tr>
+<tr>
+<td><strong>Catch the Star</strong></td>
+<td>A complete game with two cores and a screen</td>
+</tr>
+<tr>
+<td><strong>TQ-2008</strong></td>
+<td>Four 64-bit cores with three levels of cache</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<footer class="turn"><a href="code.html"><small>Back</small>Write programs</a><a class="next" href="scale.html"><small>Next</small>Build big</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#the-parts">The parts</a>
+<a href="#an-order-that-works">An order that works</a>
+<a href="#watch-one-instruction">Watch one instruction</a>
+<a href="#talk-to-the-outside">Talk to the outside</a>
+<a href="#more-than-one-core">More than one core</a>
+<a href="#machines-to-take-apart">Machines to take apart</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

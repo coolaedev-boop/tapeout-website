@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home, Projects, Options · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="home.html" data-url="interface/home.html" aria-current="page"><i></i>Home, Projects, Options</a>
+<a href="keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="../guides/assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="../guides/connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="../guides/labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="../guides/import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="interface/home.html">
+<h1 id="home-projects-options">Home, Projects, Options</h1>
+<p>Choose <strong>Sandbox</strong> on Home to open Projects. Tapeout saves your boards on this computer.</p>
+<p><img alt="The Home screen" src="../img/home.png" /></p>
+<h2 id="home">Home</h2>
+<p>Continue your last board, carry on with the campaign, or start something new. Under the picture it says what you made last and what comes next.</p>
+<p>The computer at the bottom is the one you are building. You name it after the first level. Click the name to change it. Each place beside it is a zone, and a dashed one has not started yet. The more you have finished, the more has come off its roll of tape.</p>
+<h2 id="projects">Projects</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>My work</strong></td>
+<td>Your boards, and boards you brought in from other tools. Each card shows the real board</td>
+</tr>
+<tr>
+<td><strong>My chips</strong></td>
+<td>Every chip you packed, as a blueprint ready to place. Chips you taped out are below them</td>
+</tr>
+<tr>
+<td><strong>Things to try</strong></td>
+<td><strong>Examples</strong> to take apart, from a half adder to a game. <strong>Computers</strong>, which are complete processors. <strong>Labs</strong> about speed, power, memory and graphics. The <strong>Library</strong> of ready-made chips</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Import</strong> in the toolbar brings in a file from <a href="../guides/import.html">another tool</a>.</p>
+<p>Open the <strong>…</strong> menu on a saved project to rename it, duplicate it or show it in its folder.</p>
+<p>When a large board loads, the strip under its name shows progress. Choose <strong>Cancel</strong> to go back.</p>
+<h2 id="learn">Learn</h2>
+<p><strong>Learn</strong> opens this manual inside the game, from Home or from the top bar of any page. It works offline and remembers the pages you have opened.</p>
+<p><strong>Try it in the sandbox</strong> opens an example as a real board. Your own board waits behind it. <strong>Return</strong> in the top bar brings it back as you left it.</p>
+<h2 id="options">Options</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What you can change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Display</strong></td>
+<td>Pale or dark board, interface scale from 85% to 130%, fullscreen, and <strong>Tape color</strong> Full or Quiet</td>
+</tr>
+<tr>
+<td><strong>Accessibility</strong></td>
+<td>Colorblind palette, <strong>Reduce motion</strong>, <strong>Moving signals</strong>, <strong>Spec only</strong>, which hides the lesson prompts, how much you see of <strong>Bobbin</strong>, and <strong>Watch the opening</strong></td>
+</tr>
+<tr>
+<td><strong>Audio</strong></td>
+<td>Sound effects and their volume</td>
+</tr>
+<tr>
+<td><strong>Workbench</strong></td>
+<td>Words under the tools, panels that close by themselves, Keep Parts open, the statistics line and the map. <strong>Reset all layouts</strong> puts every panel and tool back</td>
+</tr>
+<tr>
+<td><strong>Controls</strong></td>
+<td><a href="keys.html#remap-controls">Remap keys and controller buttons</a>, change button labels, and adjust pointer speed, stick deadzone and haptics</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Tools for developers</td>
+</tr>
+<tr>
+<td><strong>About</strong></td>
+<td>Version and licenses</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changes apply at once and are saved.</p>
+<p>Turn on <strong>Reduce motion</strong> to skip transitions. Signals, lamps and loading progress still update.</p>
+</article>
+<footer class="turn"><a href="tape-deck.html"><small>Back</small>Run and rewind</a><a class="next" href="keys.html"><small>Next</small>Keys</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#home">Home</a>
+<a href="#projects">Projects</a>
+<a href="#learn">Learn</a>
+<a href="#options">Options</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!--
+title: Tapeout, a logic game where you build a computer out of tape
+desc: Lay tape between switches and lamps, turn it into gates, and keep going until you have a processor. Join the wishlist and get one email when the demo is out and one on release day.
+body: home
+live: true
+-->
+<section class="play" id="play" aria-labelledby="h1">
+  <div class="game">
+    <img src="/assets/img/play.webp" alt="A board of tape in the game, with the parts to build with along the bottom." width="1600" height="1000" fetchpriority="high">
+    <div class="startup">
+      <h1 id="h1">Build a computer <br>out of tape.</h1>
+      <a class="tape big" href="/play/" data-play>Play now</a>
+      <p>Try Switches and Numbers in your browser. Use a mouse or turn your phone sideways to play.</p>
+    </div>
+  </div>
+</section>
+<div class="mat">
+  <section class="hero" aria-label="What Tapeout is">
+    <div class="wrap">
+      <div class="lead">
+        <p>Tapeout is a logic game. Lay tape between switches and lamps, turn it into gates, and keep going until you have a processor.</p>
+        {{form:hero}}
+      </div>
+    </div>
+    <div class="stage" id="hero-board" data-board="hero">
+      <canvas aria-hidden="true"></canvas>
+      <noscript><img src="/assets/img/hero-still.webp" alt="A full adder made of tape. One switch is on and the display reads 1."></noscript>
+    </div>
+    <p class="sr" id="hero-says" role="status"></p>
+  </section>
+
+  <section class="climb" aria-label="How far it goes">
+    <div class="ribbon" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap">
+      <article>
+        <div class="words">
+          <h2>Your first level is one strip of tape.</h2>
+          <p>It runs from a switch to a lamp. Stripes slide along it while it carries a signal, so you can always see what’s on.</p>
+        </div>
+        <div class="stage" data-board="one"><canvas aria-hidden="true"></canvas></div>
+      </article>
+      <article>
+        <div class="words">
+          <h2>Gates are tape too.</h2>
+          <p>Lay AND tape across two wires and the lamp waits for both switches. The teeth show which way the answer comes out.</p>
+        </div>
+        <div class="stage" data-board="two"><canvas aria-hidden="true"></canvas></div>
+      </article>
+      <article>
+        <div class="words">
+          <h2>Wrap up what you built.</h2>
+          <p>It becomes a blueprint with pins, ready to use again. This one is a half adder: it adds two bits. Bigger chips are made of chips like it.</p>
+        </div>
+        <div class="stage" data-board="three"><canvas aria-hidden="true"></canvas></div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<section class="film" aria-labelledby="h-film">
+  <div class="screen">
+    <video muted playsinline preload="none" poster="/assets/img/zoom-start.webp" width="1600" height="588" aria-label="The view moves from the whole processor down to the shared cache and one core, with signals moving along the tape.">
+      <source src="/assets/img/zoom-phone.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="/assets/img/zoom.mp4" type="video/mp4">
+    </video>
+    <button class="key" type="button" data-replay hidden>Play again</button>
+  </div>
+  <div class="wrap">
+    <h2 id="h-film">Then keep going until it’s a quad-core.</h2>
+    <p>This 64-bit processor is running in the game and comes with it as an example. Open a core, then a part inside it, and keep going down until you reach single gates.</p>
+  </div>
+</section>
+
+<section class="ways wrap" aria-labelledby="h-ways">
+  <h2 id="h-ways">Three workbenches in the desktop game.</h2>
+  <div class="bench" data-tabs>
+    <div class="tabs" role="tablist" aria-label="Workbenches">
+      <button role="tab" id="t-silicon" aria-controls="p-silicon" aria-selected="false" tabindex="-1" class="silicon">Silicon</button>
+      <button role="tab" id="t-logic" aria-controls="p-logic" aria-selected="true" class="logic">Logic</button>
+      <button role="tab" id="t-assemble" aria-controls="p-assemble" aria-selected="false" tabindex="-1" class="assemble">Assemble</button>
+    </div>
+    <div role="tabpanel" id="p-silicon" aria-labelledby="t-silicon" class="silicon">
+      <picture><source media="(max-width: 700px)" srcset="/assets/img/silicon-phone.webp" width="900" height="504"><img src="/assets/img/silicon.webp" width="1600" height="853" loading="lazy" alt="An inverter on the Silicon bench: two transistors between power and ground. A is 0, so Y is 1."></picture>
+      <p>Go under the gates. Wire transistors between power and ground, and watch which ones open.</p>
+    </div>
+    <div role="tabpanel" id="p-logic" aria-labelledby="t-logic" class="logic">
+      <picture><source media="(max-width: 700px)" srcset="/assets/img/logic-phone.webp" width="900" height="504"><img src="/assets/img/logic.webp" width="1600" height="853" loading="lazy" alt="A half adder on the Logic bench. Switch A is on, so the Sum lamp is lit."></picture>
+      <p>Where most of the game happens. Build in tape, run the clock, and drag the tape back to rewind when something goes wrong.</p>
+    </div>
+    <div role="tabpanel" id="p-assemble" aria-labelledby="t-assemble" class="assemble">
+      <picture><source media="(max-width: 700px)" srcset="/assets/img/assemble-phone.webp" width="900" height="504"><img src="/assets/img/assemble.webp" width="1600" height="853" loading="lazy" alt="A finished chip on a breadboard on the Assemble bench, with a clock, a button and two number displays."></picture>
+      <p>Turn your design into a chip and plug it into a breadboard. Then lay out a circuit board and export the files for a board house or KiCad.</p>
+    </div>
+  </div>
+</section>
+
+<section class="made wrap" aria-labelledby="h-made">
+  <h2 id="h-made">What it can grow into.</h2>
+  <figure class="big">
+    <video muted playsinline loop preload="none" poster="/assets/img/shape-ai.webp" width="1000" height="508" data-loop aria-label="A circle, a square, a triangle and an X are drawn in turn, and the matching score rises each time."><source src="/assets/img/shape-ai.mp4" type="video/mp4"></video>
+    <figcaption><b>Shape AI.</b> Draw on the pad and the circuit scores your drawing against four shapes. The highest bar is its guess.</figcaption>
+  </figure>
+  <figure class="small">
+    <img src="/assets/img/gpu.webp" width="1100" height="543" loading="lazy" alt="Part of the Pixel-4 GPU: blueprint chips named Lane 0 and Lane 3, joined by ribbons of tape.">
+    <figcaption><b>Pixel-4 GPU.</b> Four lanes fill an 8 × 8 picture together. It’s 3,175 gates, and you can program it.</figcaption>
+  </figure>
+</section>
+
+<section class="speed" aria-labelledby="h-speed">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-speed">How it reaches gigahertz.</h2>
+      <p>In our December 2026 Apple M1 tests, the desktop game evaluated about 4 million steps a second in reference mode. Compiling common paths can make it faster.</p>
+    </div>
+    <div class="how">
+      <div><h3>It reads your tape</h3><p>Flip-flops become registers and gates become arithmetic. It has no list of known chips, so your own processor or GPU is treated like any of ours.</p></div>
+      <div><h3>It learns the paths</h3><p>The same code makes a processor take the same decisions. Those are settled once, and what’s left becomes native machine code.</p></div>
+      <div><h3>It checks itself</h3><p>New code first runs beside the exact simulator. Every register and memory word has to match before it touches your board.</p></div>
+    </div>
+    <figure class="gauge">
+      <figcaption id="g-cap">Desktop measurements on an Apple M1, December 2026. Each long mark is ten times the one before.</figcaption>
+      <div class="plot">
+        <div class="mac" style="left:70.1%"><span>The Mac’s own clock, 3.2 GHz</span></div>
+        <div class="lane"><p>Exact, one step at a time</p><div><i class="dot" style="left:12.87%"></i><b style="left:12.87%">4.4 million</b></div></div>
+        <div class="lane"><p>Six programs after optimization</p><div><i class="span" style="left:59.22%;right:32.19%"></i><b class="before" style="right:40.78%">0.9 to 2.5 billion</b></div></div>
+        <div class="lane"><p>Idle Pixel-4, skipped cycles included</p><div><i class="dot" style="left:93.26%"></i><b class="before" style="right:6.74%">46 billion</b></div></div>
+        <div class="rule" aria-hidden="true"><i style="left:6.02%"></i><i style="left:9.54%"></i><i style="left:12.04%"></i><i style="left:13.98%"></i><i style="left:15.56%"></i><i style="left:16.9%"></i><i style="left:18.06%"></i><i style="left:19.08%"></i><i style="left:26.02%"></i><i style="left:29.54%"></i><i style="left:32.04%"></i><i style="left:33.98%"></i><i style="left:35.56%"></i><i style="left:36.9%"></i><i style="left:38.06%"></i><i style="left:39.08%"></i><i style="left:46.02%"></i><i style="left:49.54%"></i><i style="left:52.04%"></i><i style="left:53.98%"></i><i style="left:55.56%"></i><i style="left:56.9%"></i><i style="left:58.06%"></i><i style="left:59.08%"></i><i style="left:66.02%"></i><i style="left:69.54%"></i><i style="left:72.04%"></i><i style="left:73.98%"></i><i style="left:75.56%"></i><i style="left:76.9%"></i><i style="left:78.06%"></i><i style="left:79.08%"></i><i style="left:86.02%"></i><i style="left:89.54%"></i><i style="left:92.04%"></i><i style="left:93.98%"></i><i style="left:95.56%"></i><i style="left:96.9%"></i><i style="left:98.06%"></i><i style="left:99.08%"></i><b style="left:0.0%"><span>1 million</span></b><b style="left:20.0%"><span>10 million</span></b><b style="left:40.0%"><span>100 million</span></b><b style="left:60.0%"><span>1 billion</span></b><b style="left:80.0%"><span>10 billion</span></b><b style="left:100.0%"><span>100 billion</span></b></div>
+      </div>
+    </figure>
+    <div class="tail">
+      <p>That last one is how a simulated machine can outrun the computer it runs on. When a processor or GPU returns to a state it has already been in, the simulator skips whole rounds at once. That idle figure counts skipped cycles. It measures simulated time, not how many new frames or gate evaluations the GPU can produce. Browser performance differs.</p>
+      <p><a href="/speed/">See the measurements and their limits</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="road" aria-labelledby="h-road">
+  <div class="wrap">
+    <h2 id="h-road">Where it is now.</h2>
+    <ol>
+      <li class="done"><h3>The workbench</h3><p class="when">Done</p><p>Build in tape, from single transistors to chips, breadboards and PCBs.</p></li>
+      <li class="now"><h3>Playtests</h3><p class="when"><span>We are here</span></p><p>Fixing what players found in earlier rounds. More rounds are coming.</p></li>
+      <li><h3>Full campaign</h3><p class="when">Next</p><p>Build your own 32-bit computer, chapter by chapter. The plan is to end by booting Linux on it.</p></li>
+      <li><h3>Free demo</h3><p class="when">After that</p><p>A larger slice of the native campaign.</p></li>
+      <li><h3>Bigger machines</h3><p class="when">Later</p><p>Faster simulation, 3D graphics and networking.</p></li>
+      <li><h3>Early Access</h3><p class="when">No date yet</p><p>Planned for Steam, at $17.99.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ask wrap" aria-labelledby="h-ask">
+  <div class="helper">
+    {{bobbin}}
+    <p><b>This is Bobbin.</b> Bobbin explains each new part when you meet it, then gets out of the way.</p>
+  </div>
+  <div class="paper">
+    <h2 id="h-ask">Questions</h2>
+    <details><summary>Do I need to know electronics?</summary><p>No. You start with one switch and one lamp, and each level adds one idea. If you already know electronics, you can test out of the levels that cover what you know.</p></details>
+    <details><summary>When does it come out?</summary><p>There’s no date yet. Playtests are running now, and a free demo comes before release. The wishlist tells you about both.</p></details>
+    <details><summary>What will it cost?</summary><p>The demo will be free. The full game is planned at $17.99 in Early Access.</p></details>
+    <details><summary>Which computers will it run on?</summary><p>We’re testing desktop builds for Apple Silicon Macs, Windows x64 and Linux x64. Availability depends on the playtest.</p></details>
+    <details><summary>Can I play it now?</summary><p><a href="/play/">Play the browser sample</a> now. It uses an earlier two-chapter campaign and a single browser thread. It saves in this browser. Assemble, chip sign-off, real device connections and native machine-code generation are desktop features. The manual covers the broader desktop game. We announce native playtests separately on Discord.</p></details>
+    <details><summary>Was AI used to make it?</summary><p>Yes. AI tools helped write the code and made the music, ambience, sound effects and Bobbin’s sounds. The voice in the videos is an AI voice too. The game doesn’t generate anything with AI while you play.</p></details>
+  </div>
+</section>
+
+<section class="last" id="join" aria-labelledby="h-join">
+  <div class="wrap">
+    <div class="count" aria-hidden="true">
+      <div class="ribbon"><i></i><i></i></div>
+      <svg class="seg" viewBox="0 0 120 190"><g fill="none" stroke-width="15" stroke-linecap="round"><path d="M34 18H86"/><path d="M98 30V82"/><path d="M98 108V160"/><path d="M34 172H86"/><path d="M22 108V160"/><path d="M22 30V82"/><path d="M34 95H86"/></g></svg>
+    </div>
+    <div>
+      <h2 id="h-join">Be there on demo day.</h2>
+      <p>One email when the free demo is out and one when the game is released.</p>
+      {{form:join}}
+      <p class="also">Want to follow along or try a playtest? <a href="{{discord}}">Join the Discord</a>.</p>
+    </div>
+  </div>
+</section>
