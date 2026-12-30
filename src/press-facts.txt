@@ -8,7 +8,7 @@ gates, gates become chips, and chips open so you can go back inside. When
 something's wrong, the game shows you which row fails. Example machines include
 a GPU and a quad-core CPU.
 
-Status      In playtesting. No release date
+Status      Playtest 3, build 20261230.1. No commercial release date
 Players     Single-player
 Price       $17.99 USD, planned for Early Access
 Runs on     Desktop playtest targets include Apple Silicon, Windows x64 and Linux x64. Validation is ongoing.
@@ -16,18 +16,23 @@ Store       Steam. The page isn't up yet
 Demo        A free desktop demo is planned.
 
 Browser sample   https://www.playtapeout.com/play/
-An earlier campaign covering Switches and Numbers. The browser runs on one
+A separate 33-level campaign covering Switches and Numbers. The browser runs on one
 thread without Sandbox, native circuit code generation, Assemble or chip sign-off.
-Native playtests have separate builds and availability.
+PT3 desktop     https://github.com/coolaedev-boop/tapeout-playtest/releases/tag/PT3-20261230.1
+49 levels, three exams, Sandbox, Memory, Sound, Play and a Tapeout preview.
+Art, Code, Scene, Debug, Assemble, PCB export and sign-off are locked.
+Images include development features outside the public build.
 
 Performance     https://www.playtapeout.com/speed/
 Desktop measurements distinguish evaluated steps, optimized execution and
 clock advancement from skipping repeated states. Idle rates include skips.
 Contact         marcelle.j@dreamrocketdesign.com
-Updated         December 29, 2026
+Updated         December 30, 2026
 
 Pixel-4 GPU: 3,175 gates. Quad-core CPU: 5,961 gates in each core.
-Both are example boards in the game.
+Both are development examples outside the PT3 download.
+
+© 2026 Dream Rocket Design
 
 AI tools helped write the code and made the music, ambience, sound effects and
 Bobbin's sounds. The voice in the videos is an AI voice too. Nothing is

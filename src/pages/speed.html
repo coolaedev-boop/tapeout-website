@@ -4,7 +4,7 @@ desc: Tapeout learns the circuit you built, turns the repeating parts into nativ
 -->
 <div class="wrap prose">
   <h1>How we measure simulation speed.</h1>
-  <p class="intro">These are historical desktop results on an Apple M1. They measure simulated clock steps, not physical CPU frequency or browser speed. The browser sample runs WebAssembly on one thread and does not generate native circuit code.</p>
+  <p class="intro">These desktop results were recorded on an Apple M1. They measure simulated clock steps, not physical CPU frequency or browser speed. The browser sample runs WebAssembly on one thread and does not generate native circuit code.</p>
 
   <h2>Why it’s hard</h2>
   <p>At one billion steps a second, each step has one nanosecond. A 3.2 GHz computer gets about three of its own clock cycles in that time, which isn’t enough to work out thousands of gates. Done exactly, one step after another, our 32-bit RISC-V computer runs at about 4.4 million steps a second.</p>
@@ -35,6 +35,10 @@ desc: Tapeout learns the circuit you built, turns the repeating parts into nativ
     <li>Optimized execution computes transitions using the circuit’s recurring paths. Its rate does not count independent full gate evaluations.</li>
     <li>Effective clock advancement includes repeated states skipped in bulk. The two waiting machines below are examples. A high idle rate tells you little about rendering a new picture.</li>
   </ul>
+  <h2>Apogee flight program · December 30, 2026</h2>
+  <p>We held W in a simulated flight program on an 8 GB Apple M1 running macOS 27.3.1 and .NET 10 Release, game revision <code>e75c491</code>. The development benchmark ran five blocks of 524,288 evaluated edges per setting after warm-up. It projected zero edges. Both settings use compiled transitions.</p>
+  <p>With word optimizations off, the median was 11.95 million edges per second and setup took 865 ms. With them on, the median was 38.02 million, the fastest block reached 41.35 million and setup took 484 ms. The combined command took 4.02 seconds including startup and warm-up. A separate check matched the four-state reference through tick 1,179,648.</p>
+  <p>This short run used the developer harness. Download the <a href="/assets/press/tapeout-press-kit.zip">press kit</a> for raw results and the <a href="/assets/press/REVIEWER-GUIDE.md">reviewer guide</a> for checks you can run in the public build.</p>
   <h2>Historical desktop measurements</h2>
   <p>Apple M1 with 8 GB of memory, December 22 and 25, 2026. The original measurements describe steady-state execution after warm-up. They exclude startup and compilation. They are not a benchmark of the current playtest.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Measurements table">
