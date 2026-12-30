@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Draw pictures and moves · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html" aria-current="page"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/art.html">
+<h1 id="pictures-and-moves">Pictures and moves</h1>
+<p>Every picture and animation in Tapeout lives as ordinary words in a memory. Your own circuit reads those words and sends them to a screen or lamp panel.</p>
+<p>The <strong>Art</strong> layout appears under <strong>Logic</strong> once your board has a screen or an 8 × 8 matrix. The size of the canvas, the colors and how many pictures fit all come from the parts on your board. A one-color 8 × 8 matrix gets a one-color 8 × 8 editor by itself.</p>
+<h2 id="pictures">Pictures</h2>
+<p>Draw dot by dot while the running screen stays visible beside you.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pen</strong></td>
+<td>Draw dots in the picked color</td>
+</tr>
+<tr>
+<td><strong>Erase</strong></td>
+<td>Clear dots to color 0</td>
+</tr>
+<tr>
+<td><strong>Line</strong></td>
+<td>Drag a straight line</td>
+</tr>
+<tr>
+<td><strong>Box</strong></td>
+<td>Drag a rectangle outline</td>
+</tr>
+<tr>
+<td><strong>Fill</strong></td>
+<td>Fill connected dots of one color</td>
+</tr>
+<tr>
+<td><strong>Shift</strong></td>
+<td>Drag to wrap pixels across the edges</td>
+</tr>
+<tr>
+<td><strong>Swap</strong></td>
+<td>Swap one color for another across the picture</td>
+</tr>
+<tr>
+<td><strong>Pick</strong></td>
+<td>Pick up a color from the picture (right-click always does this)</td>
+</tr>
+<tr>
+<td><strong>Hit</strong>, <strong>Stand</strong></td>
+<td>Drag the hit box or standing/origin box for this picture</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flip H</strong>, <strong>Flip V</strong> and <strong>Turn</strong> mirror, flip or rotate the picture 90 degrees clockwise. Every stroke and transform is one step of Undo.</p>
+<p>Turn on <strong>3×3</strong> to repeat the picture in a 3 × 3 grid while drawing floors and walls. Turn on <strong>Onion</strong> to see the previous and next poses of your animation faintly behind the active picture.</p>
+<h2 id="sheet">Sheet</h2>
+<p><strong>Sheet</strong> shows every picture in the chosen memory or <code>.pic</code> file.</p>
+<ul>
+<li>Click a picture to edit it.</li>
+<li>Drag one picture onto another to swap their words in memory.</li>
+<li>Choose <strong>1×1</strong>, <strong>2×1</strong>, <strong>1×2</strong> or <strong>2×2</strong> to draw larger figures made of consecutive tiles (such as 16 × 16 from four 8 × 8 pictures).</li>
+<li>The footer shows how many words and bytes the sheet costs in memory.</li>
+</ul>
+<h2 id="colors">Colors and formats</h2>
+<p><strong>Colors</strong> shows the exact colors your screen has. On the console's 16-color screen (<code>Tapeout16</code>), color 0 is see-through in a sprite sheet and each 8 × 8 picture takes 64 words row by row.</p>
+<p>Under <strong>As numbers</strong>, you see the exact words behind the picture, with the picked dot highlighted. Click any word to open it in <strong>Memory</strong>. Change a dot and its word changes; change the word and the dot follows.</p>
+<p>If you built your own graphics hardware, open <strong>Format</strong> in <strong>Colors</strong> to describe how words store dots: width, height, bits a dot, dots in a word, low-first or high-first, rows or columns first, and split bit planes.</p>
+<h2 id="moves">Moves and boxes</h2>
+<p><strong>Moves</strong> animates one figure as a strip of pictures and frame times stored in a <code>.move</code> area of memory.</p>
+<ul>
+<li>Click <strong>Add</strong> to append the current picture to the strip, and <strong>−</strong> / <strong>+</strong> to set how many frames each pose lasts.</li>
+<li>Drag poses (or use <strong>&lt;</strong> and <strong>&gt;</strong>) to change their order.</li>
+<li>Choose <strong>Loop</strong>, <strong>Once</strong> or <strong>Back and forth</strong> (ping-pong).</li>
+<li>Set a <strong>Hit box</strong> or <strong>Stand box</strong> for each picture; your circuit reads them as ordinary numbers from the same list.</li>
+<li>The footer shows the exact words stored in memory: pose count, mode, picture/duration pairs, box count and box coordinates.</li>
+</ul>
+<h2 id="png">PNG in and out</h2>
+<p>Use <strong>PNG in</strong> to bring an image into the current picture or whole sheet. Tapeout maps every pixel to the nearest color of your hardware palette and tells you how many colors did not fit.</p>
+<p>Use <strong>PNG out</strong> to export the current picture or the whole sheet as a clean PNG. When color 0 is see-through, exported PNGs keep color 0 transparent.</p>
+<h2 id="controls">Controls</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Way of control</th>
+<th>Pictures</th>
+<th>Moves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mouse and keyboard</strong></td>
+<td>Drag to draw, right-click picks a color</td>
+<td>Drag to reorder, click <strong>−</strong> / <strong>+</strong> for frames</td>
+</tr>
+<tr>
+<td><strong>Keyboard only</strong></td>
+<td>Arrows move the dot, <kbd>Enter</kbd> draws, <kbd>0</kbd>–<kbd>9</kbd> pick colors, <kbd>[</kbd> / <kbd>]</kbd> step all colors, <kbd>Shift</kbd> + arrows shift</td>
+<td>Arrows walk the strip, <kbd>Shift</kbd> + arrows reorder, <kbd>↑</kbd> / <kbd>↓</kbd> change frames, <kbd>Enter</kbd> edits</td>
+</tr>
+<tr>
+<td><strong>Controller</strong></td>
+<td>D-pad moves one dot, Left Stick moves freely, Confirm draws, <kbd>LB</kbd> / <kbd>RB</kbd> tap changes color, <kbd>LT</kbd> / <kbd>RT</kbd> switch pictures</td>
+<td>D-pad walks the strip, <kbd>LB</kbd> + D-pad reorders, Confirm edits, <kbd>LT</kbd> / <kbd>RT</kbd> zoom</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<footer class="turn"><a href="debugging.html"><small>Back</small>Find a fault</a><a class="next" href="sound.html"><small>Next</small>Compose beats and tunes</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#pictures">Pictures</a>
+<a href="#sheet">Sheet</a>
+<a href="#colors">Colors and formats</a>
+<a href="#moves">Moves and boxes</a>
+<a href="#png">PNG in and out</a>
+<a href="#controls">Controls</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

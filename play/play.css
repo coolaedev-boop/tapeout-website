@@ -2,8 +2,24 @@
 html, body { margin: 0; height: 100%; background: #0B0F16; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; }
 * { -webkit-tap-highlight-color: transparent; }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+/* Top navigation when opened directly at /play/; hidden inside the homepage embed. */
+#sitebar { position: absolute; left: 0; right: 0; top: 0; height: calc(38px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 14px 0; display: flex; align-items: center; gap: 14px; background: #080A0E; border-bottom: 1px solid #2A3142; font: 500 14px/1 system-ui, sans-serif; color: #C3CBD2; z-index: 6; }
+#sitebar a { color: inherit; text-decoration: none; padding: 6px 4px; }
+#sitebar a:hover { color: #EEF1F3; text-decoration: underline; }
+#sitebar .back { font-weight: 700; color: #EEF1F3; }
+#sitebar .back:hover { color: #4FE0B0; text-decoration: none; }
+#sitebar nav { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+#sitebar .cta { background: #4FE0B0; color: #0B1512; font-weight: 600; padding: 5px 11px; border-radius: 4px; }
+#sitebar .cta:hover { background: #8CFAD6; color: #0B1512; text-decoration: none; }
+.embedded #sitebar { display: none; }
 /* The notch, the round corners and the line at the bottom stay clear of every button. */
-#stage { position: absolute; left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); top: env(safe-area-inset-top, 0px); bottom: max(0px, env(safe-area-inset-bottom, 0px) - 8px); transition: transform .18s; }
+#stage { position: absolute; left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); top: calc(38px + env(safe-area-inset-top, 0px)); bottom: max(0px, env(safe-area-inset-bottom, 0px) - 8px); transition: transform .18s; }
+.embedded #stage { top: env(safe-area-inset-top, 0px); }
+@media (max-height: 450px) {
+  #sitebar { height: calc(32px + env(safe-area-inset-top, 0px)); font-size: 13px; }
+  #sitebar .wide { display: none; }
+  #stage { top: calc(32px + env(safe-area-inset-top, 0px)); }
+}
 #game { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
 #panels iframe { position: absolute; border: 0; background: #0B0F16; }
 #panels iframe.typing { position: fixed; left: 0 !important; top: var(--top) !important; width: 100% !important; height: var(--high) !important; z-index: 5; }

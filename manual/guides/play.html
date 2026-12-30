@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Play it and give it away · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html" aria-current="page"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/play.html">
+<h1 id="play-it-and-give-it-away">Play it and give it away</h1>
+<p>Your game runs on a machine you built. <strong>Play</strong> shows only its screen and its buttons. A <strong>cartridge</strong> is one file with the game and the whole machine in it, so a friend can play it, look inside and build on it. If you have no game yet, make <a href="first-game.html">your first one</a>.</p>
+<h2 id="play">Play</h2>
+<p>Open <strong>Logic → Play</strong>. It appears when your board has a screen or a speaker, and something to press: a button, a switch or a keyboard.</p>
+<p>The screen is in the middle. On the left is what you can press, with its key. On the right is what else you can do. The keys belong to the game, so the shortcuts of the board are asleep.</p>
+<ul>
+<li><strong>Mouse:</strong> press and hold a button on the left, and choose on the right at any time. If the machine has a mouse, move over its screen.</li>
+<li><strong>Keyboard only:</strong> press the keys on the left. <kbd>Esc</kbd> goes to the list on the right. Pick with the arrows and <kbd>Enter</kbd>. <kbd>Esc</kbd> again goes back to the board.</li>
+<li><strong>Controller:</strong> press the buttons shown on the left. The left stick works like the D-pad. <strong>View</strong> goes to the list on the right, and <strong>View</strong> again goes back to the board.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In the list</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pause</strong></td>
+<td>Stops the clock. <strong>Go on</strong> starts it again</td>
+</tr>
+<tr>
+<td><strong>Next screen</strong></td>
+<td>Shows another screen, if the machine has more than one</td>
+</tr>
+<tr>
+<td><strong>Take a picture</strong></td>
+<td>Saves the screen of the game as a picture</td>
+</tr>
+<tr>
+<td><strong>Record a clip</strong></td>
+<td>Films the game. It is there on a Mac</td>
+</tr>
+<tr>
+<td><strong>Change the buttons</strong></td>
+<td>Chooses the keys and says what they do</td>
+</tr>
+<tr>
+<td><strong>Take it out</strong></td>
+<td>Makes a cartridge</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing is faked here. A key turns on an input of your board, the same one you can press with the hand. When you let go it turns off.</p>
+<h2 id="buttons">The buttons</h2>
+<p>An input called <em>Left</em>, <em>Right</em>, <em>Up</em>, <em>Down</em>, <em>A</em>, <em>B</em> or <em>Start</em> gets that key and that controller button by itself. The others get the next free ones. A machine without buttons is played with its switches.</p>
+<p><strong>Change the buttons</strong> lists them all. Write what a button does in your game, such as <em>Jump</em>. Pick its key and press the new one, and do the same for the controller. <kbd>Esc</kbd> and <kbd>F1</kbd> to <kbd>F12</kbd> stay yours.</p>
+<p>Your choices are saved in the board, and go with the cartridge.</p>
+<h2 id="take-out">Take it out</h2>
+<ol>
+<li>In Play, choose <strong>Take it out</strong>.</li>
+<li>Give it a title, and your name if you like.</li>
+<li>Choose the picture on the label: the screen as it is now, or one you drew.</li>
+<li>Look at what is the game and what is the machine. A memory with a program, pictures, maps or tunes in it is the <strong>Game</strong>. The others are the <strong>Machine</strong>. Press one to change it. This only matters when somebody puts the game into another machine.</li>
+<li>Press <strong>Take it out</strong>.</li>
+</ol>
+<p>The cartridge is in <strong>Projects</strong>, and <strong>Show the file</strong> opens its folder. It ends in <code>.tapecart</code>. Send it any way you like.</p>
+<div class="admonition note">
+<p class="admonition-title">Everything goes along</p>
+<p>The whole board, its sources and its comments are in the file. Read them before you give it away. The places of files on your computer are left out.</p>
+</div>
+<h2 id="cartridge">Play a cartridge</h2>
+<p>Open it from <strong>Projects</strong>, or drop the file on the window. It plays at once, and it changes nothing on your computer. It can't use the internet or your devices, and it can't save. High scores are gone when you put it away.</p>
+<p>A damaged file says so, and your board stays as it was.</p>
+<ul>
+<li><strong>Look inside</strong> makes an ordinary board of it. You can read and change everything. The cartridge stays as it is.</li>
+<li><strong>Put it in my machine</strong> tries the game in one of your own boards.</li>
+<li><strong>Put it away</strong> goes back.</li>
+</ul>
+<h2 id="machine">Put it in my machine</h2>
+<p>Pick one of your boards. Tapeout puts the memories of the game into a copy of it and runs both machines side by side: first every instruction, then the game with its buttons. Then it tells you what is the same and what is not, for example:</p>
+<ul>
+<li><em>The game draws on a screen of 64 × 64 dots in 16 colors. Your machine has no screen.</em></li>
+<li><em>The game has a button A. Your machine has none left for it.</em></li>
+<li><em>Both screens show the same picture.</em></li>
+</ul>
+<p><strong>Put it in</strong> makes a new board with the game in your machine. Your own board isn't changed. If something is different, you can still press <strong>Put it in anyway</strong>, and mend it there.</p>
+</article>
+<footer class="turn"><a href="scenes.html"><small>Back</small>Make maps and scenes</a><a class="next" href="code.html"><small>Next</small>Write programs</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#play">Play</a>
+<a href="#buttons">The buttons</a>
+<a href="#take-out">Take it out</a>
+<a href="#cartridge">Play a cartridge</a>
+<a href="#machine">Put it in my machine</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

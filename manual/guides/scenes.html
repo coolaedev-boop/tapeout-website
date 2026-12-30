@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make maps and scenes · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html" aria-current="page"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/scenes.html">
+<h1 id="make-maps-and-scenes">Make maps and scenes</h1>
+<p>A <strong>map</strong> is a room painted with your pictures. A <strong>scene</strong> is a small film: a title, a story, or the moment before a boss. Both are ordinary words in your memories. Your own program plays them on your own hardware.</p>
+<h2 id="scene">The Scene layout</h2>
+<p>Open <strong>Logic → Scene</strong>. It appears when your board has a screen and a processor.</p>
+<ul>
+<li><strong>Stage</strong> and <strong>Game map</strong> are at the top left, and <strong>In this scene</strong> is below them.</li>
+<li><strong>Timeline</strong> lies under the board.</li>
+<li><strong>At this frame</strong> is on the right.</li>
+</ul>
+<h2 id="things">In this scene</h2>
+<p><strong>New scene</strong> adds a <code>.scene</code> file to a memory your program can read. Then add things to it:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Figure</strong></td>
+<td>Moves over the screen and shows a picture or the moves you made in <strong>Moves</strong></td>
+</tr>
+<tr>
+<td><strong>Text</strong></td>
+<td>Writes letters. They can blink</td>
+</tr>
+<tr>
+<td><strong>Map</strong></td>
+<td>Scrolls the room</td>
+</tr>
+<tr>
+<td><strong>Tune</strong></td>
+<td>Plays a tune from the sound memory</td>
+</tr>
+<tr>
+<td><strong>Wait</strong></td>
+<td>Stops until the player presses a button</td>
+</tr>
+<tr>
+<td><strong>Color</strong></td>
+<td>Changes a color. The screen must take its colors from a memory</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Color can only be added when <strong>Colors can change</strong> is on, under <strong>Doors of this machine</strong>.</p>
+<h2 id="stage">Stage</h2>
+<p>The stage shows what your list will put on the screen at one frame. Drag a figure to move it. That keeps a mark at this frame, and the dashed line shows its way. The stage is a preview. When your board plays the scene, the line below it says so.</p>
+<ul>
+<li><strong>Keyboard only:</strong> arrows move the picked thing by one dot, <kbd>Shift</kbd> + arrows by eight. <kbd>[</kbd> and <kbd>]</kbd> pick another thing.</li>
+<li><strong>Controller:</strong> the D-pad moves it, and <strong>LB</strong> + D-pad moves it by eight.</li>
+</ul>
+<h2 id="timeline">Timeline</h2>
+<p>Every thing has a row, and a figure has two. A round <strong>mark</strong> says where something is at a frame. A <strong>strip</strong> says what is shown or played, from one frame to another. 60 frames are one second.</p>
+<ul>
+<li><strong>Mouse:</strong> drag the red line to look at another frame. Drag marks and strips to move them, and the end of a strip to make it longer. Hold <kbd>Ctrl</kbd> and scroll to zoom.</li>
+<li><strong>Keyboard only:</strong> arrows go along the frames and rows. <kbd>Enter</kbd> keeps the place at this frame, and on a mark it goes to the stage. <kbd>Shift</kbd> + arrows moves what is there, <kbd>[</kbd> and <kbd>]</kbd> move the end of a strip, <kbd>Delete</kbd> removes it, and <kbd>Space</kbd> plays the preview.</li>
+<li><strong>Controller:</strong> the D-pad goes along, <strong>Confirm</strong> keeps or changes, <strong>LB</strong> + D-pad moves it, <strong>Cut</strong> removes, <strong>Quick</strong> plays the preview, and the triggers zoom.</li>
+</ul>
+<h2 id="moment">At this frame</h2>
+<p>Here you set the picked thing by numbers. <strong>How it gets there</strong> says how a figure moves to its next mark: <strong>Even</strong>, <strong>Slow start</strong> or <strong>Jump</strong>.</p>
+<p><strong>As a list in memory</strong> says in words what the scene does, and <strong>Price</strong> says how many words it takes. When a scene does not fit, your timeline is kept, and the panel says how many words are missing. The memory keeps the last list that fitted.</p>
+<h2 id="play">Play it on your board</h2>
+<ol>
+<li>In <code>machine.json</code>, name three places of your hardware: <code>doors</code> is the first one your scene writes to, <code>frame</code> counts the frames, and <code>buttons</code> has one bit for each button. Under <strong>Doors of this machine</strong>, say what lies behind it: the figures, the scroll, the letters and the tune.</li>
+<li>Pick the scene itself and press <strong>Make room for a player</strong>. It adds <code>tracks.words</code>, 68 words that the program needs.</li>
+<li>In the <strong>Code</strong> layout, open <strong>Files</strong> and insert the routine <strong>Play a scene</strong>. It is there for Tapeout-8 assembly, RISC-V assembly and Small C.</li>
+<li>Build it and press Play.</li>
+</ol>
+<p><strong>Title Screen</strong>, under Examples, is a finished one: a processor, a screen, a speaker and one scene. Take it apart to see how it works. <a href="jumper.html">Hop</a> and <a href="bigger-game.html">Vault</a> are whole games that begin with a scene.</p>
+<p>The routine is ordinary source. Read it and change it. Your game goes on where it says <em>your game goes on here</em>.</p>
+<h2 id="list">The list</h2>
+<p>A scene has parts, and a part has up to eight tracks that play side by side. Every number is one word. A part starts with how many tracks it has, then two words for each track: where its first order lies, low half first, counted from the start of the scene.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Then</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td></td>
+<td>The end of this track</td>
+</tr>
+<tr>
+<td>1</td>
+<td>frames</td>
+<td>Waits</td>
+</tr>
+<tr>
+<td>2</td>
+<td>door, value</td>
+<td>Puts a value in a door</td>
+</tr>
+<tr>
+<td>3</td>
+<td>door, value, speed low, speed high, frames</td>
+<td>Slides a door. The speed is in 128ths for each frame, 7 bits in each half</td>
+</tr>
+<tr>
+<td>4</td>
+<td>times, back</td>
+<td>Goes back that many words, so many times. 0 is for ever</td>
+</tr>
+<tr>
+<td>5</td>
+<td>count, door, values</td>
+<td>Puts one value after another in the same door</td>
+</tr>
+<tr>
+<td>6</td>
+<td>mask, value</td>
+<td>Waits until the buttons under the mask are this value</td>
+</tr>
+<tr>
+<td>7</td>
+<td>low, high</td>
+<td>Goes to another part</td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td>The scene is over</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gamemap">Game map</h2>
+<p>Each cell of a map is one word that holds the number of a picture. The white frame is what the player sees at this moment of the scene.</p>
+<ul>
+<li><strong>Mouse:</strong> pick a picture below and paint. <strong>Box</strong> fills a rectangle and <strong>Fill</strong> fills what touches. A right-click takes the picture of a cell.</li>
+<li><strong>Keyboard only:</strong> arrows move the cell and <kbd>Enter</kbd> paints. <kbd>[</kbd> and <kbd>]</kbd> change the picture. <kbd>D</kbd>, <kbd>R</kbd>, <kbd>G</kbd>, <kbd>I</kbd> and <kbd>X</kbd> pick Paint, Box, Fill, Pick and Erase.</li>
+<li><strong>Controller:</strong> the D-pad moves, <strong>Confirm</strong> paints, <strong>Cut</strong> empties the cell, <strong>Quick</strong> changes the tool, and <strong>LB</strong> / <strong>RB</strong> change the picture.</li>
+</ul>
+<p><strong>Marks</strong> say what a picture means: wall, hurts, coin, or a name of your own. Each mark is one bit in a list with a word for every picture. Your program reads the picture at a place, looks up its marks, and knows whether the hero can stand there. <kbd>1</kbd> to <kbd>8</kbd> turn the marks of the picked picture on and off.</p>
+</article>
+<footer class="turn"><a href="sound.html"><small>Back</small>Compose beats and tunes</a><a class="next" href="play.html"><small>Next</small>Play it and give it away</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#scene">The Scene layout</a>
+<a href="#things">In this scene</a>
+<a href="#stage">Stage</a>
+<a href="#timeline">Timeline</a>
+<a href="#moment">At this frame</a>
+<a href="#play">Play it on your board</a>
+<a href="#list">The list</a>
+<a href="#gamemap">Game map</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

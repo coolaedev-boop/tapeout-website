@@ -9,7 +9,7 @@
 </head>
 <body data-root="..">
 <a class="skip" href="#main">Skip to the page</a>
-<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
 <div id="band" aria-hidden="true"></div>
 <div id="shell">
 <nav id="nav" aria-label="Contents">
@@ -50,9 +50,18 @@
 <a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
 </section>
 <section><h2>Guides</h2>
+<a href="../guides/first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="../guides/jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="../guides/bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
 <a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
 <a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="../guides/sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="../guides/scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="../guides/play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
 <a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="../guides/own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
 <a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
 <a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
 <a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
@@ -211,8 +220,80 @@
 <td>Every word in every ROM, RAM, register file and screen. <a href="../parts/memory.html#see-and-change-what-is-inside">More about it</a></td>
 </tr>
 <tr>
+<td><strong>Map of memory</strong></td>
+<td>What lies where, and what is read and written right now. <a href="../parts/memory.html#map">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Values</strong></td>
+<td>Words with a name, such as the lives of a game, and <strong>Find by change</strong>. <a href="../parts/memory.html#values">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Pictures</strong></td>
+<td>Draw pictures for your screen, dot by dot, with tools, transforms, onion skin and 3 × 3 tiling. <a href="../guides/art.html#pictures">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Sheet</strong></td>
+<td>Every picture in memory, drag to swap and multi-tile figures. <a href="../guides/art.html#sheet">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Colors</strong></td>
+<td>The hardware palette, the words behind each dot and custom formats. <a href="../guides/art.html#colors">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Moves</strong></td>
+<td>Animation strip, timing, Loop / Once / Back and forth and hit/standing boxes. <a href="../guides/art.html#moves">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Game map</strong></td>
+<td>Paint a room with your pictures, and say what each picture means. <a href="../guides/scenes.html#gamemap">More about it</a></td>
+</tr>
+<tr>
+<td><strong>In this scene</strong></td>
+<td>The figures, texts, maps and tunes of a scene. <a href="../guides/scenes.html#things">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Stage</strong></td>
+<td>The scene at one frame, as the screen will show it. <a href="../guides/scenes.html#stage">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Timeline</strong></td>
+<td>What happens at every frame of a scene. <a href="../guides/scenes.html#timeline">More about it</a></td>
+</tr>
+<tr>
+<td><strong>At this frame</strong></td>
+<td>Where the picked thing is and how it gets there, and the scene as a list. <a href="../guides/scenes.html#moment">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Sounds</strong></td>
+<td>Lists every <code>.tune</code>, <code>.beat</code> and <code>.sound</code> file in memory and its word price. <a href="../guides/sound.html#sounds">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Beat</strong></td>
+<td>Drum grid of voices and steps backed 1-to-1 by memory words. <a href="../guides/sound.html#beat">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Tune</strong></td>
+<td>Notes on chart paper, one colored lane per hardware voice. <a href="../guides/sound.html#tune">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Sound</strong></td>
+<td>Pitch and loudness curves for short sound effects, with Listen and Try in the game. <a href="../guides/sound.html#soundfx">More about it</a></td>
+</tr>
+<tr>
 <td><strong>Code</strong></td>
 <td>The program editor</td>
+</tr>
+<tr>
+<td><strong>Lines</strong></td>
+<td>Edit assembly one strip at a time with arrow keys, mouse or a controller. <a href="../guides/code.html#lines">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Files</strong></td>
+<td>Program files, Routines and named memory addresses usable in code. <a href="../guides/code.html#files">More about it</a></td>
+</tr>
+<tr>
+<td><strong>Registers</strong></td>
+<td>Live screen preview, program counter, registers, flags and step controls. <a href="../guides/code.html#registers">More about it</a></td>
 </tr>
 <tr>
 <td><strong>Test bench</strong></td>
@@ -220,7 +301,15 @@
 </tr>
 <tr>
 <td><strong>Debug</strong></td>
-<td>Stops, pinned signals, the gate by gate list and the way into Debug</td>
+<td>Stops, going back, pinned signals, the gate by gate list and the way into Debug</td>
+</tr>
+<tr>
+<td><strong>Why this?</strong></td>
+<td>Click a dot on the screen to see who wrote it: the line, the picture and the gates. <a href="../guides/debugging.html#why-this">More about it</a></td>
+</tr>
+<tr>
+<td><strong>One frame</strong></td>
+<td>Where the clocks of one frame went, and how much is left. <a href="../guides/debugging.html#one-frame">More about it</a></td>
 </tr>
 <tr>
 <td><strong>Telemetry</strong></td>
@@ -261,15 +350,31 @@
 </tr>
 <tr>
 <td><strong>Code</strong></td>
-<td>Writing programs. Code on the left, a wide memory under the board</td>
+<td>Writing programs. Code, Lines and Files on the left, Registers and Values on the right, Console and Memory below</td>
 </tr>
 <tr>
 <td><strong>Memory</strong></td>
-<td>Reading and changing what a memory holds</td>
+<td>Reading and changing what a memory holds: the map on the left, the words below the board, named values on the right</td>
+</tr>
+<tr>
+<td><strong>Art</strong></td>
+<td>Drawing pictures and moves: Sheet and Pictures on the left, Colors on the right, Moves below the board</td>
+</tr>
+<tr>
+<td><strong>Scene</strong></td>
+<td>Titles and stories: Stage, Game map and In this scene on the left, Timeline below the board, At this frame on the right</td>
+</tr>
+<tr>
+<td><strong>Sound</strong></td>
+<td>Composing beats, tunes and sound effects: Sounds on the left, Beat and Tune below the board, Sound curves on the right</td>
+</tr>
+<tr>
+<td><strong>Play</strong></td>
+<td>Only the screen and its buttons, over the whole window. <a href="../guides/play.html">More about it</a></td>
 </tr>
 <tr>
 <td><strong>Debug</strong></td>
-<td>Hunting for a fault. Long signal charts</td>
+<td>Hunting for a fault. Why this?, One frame and long signal charts</td>
 </tr>
 <tr>
 <td><strong>Tape out</strong></td>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Small C · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html" aria-current="page"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/small-c.html">
+<h1 id="small-c">Small C</h1>
+<p>Write C and watch your processor run the instructions it makes. Tapeout includes the compiler.</p>
+<h2 id="try-it">Try it</h2>
+<ol>
+<li>Open <strong>Tapeout-8 Computer</strong> and switch to the <strong>Code</strong> layout.</li>
+<li>In <strong>Files</strong>, choose <strong>C (small)</strong>. You can also pick it from the language list in <strong>Code</strong>. Tapeout opens <code>main.c</code> and keeps your assembly file.</li>
+<li>Wait for <code>machine.target</code> to appear. Press <strong>Build</strong>.</li>
+<li>Put a stop on <code>score += 8;</code> and press <strong>Run</strong>. <strong>Values</strong> shows 7 for <code>score</code>. Press <strong>Step</strong> and it becomes 15.</li>
+</ol>
+<p>In <strong>Lines</strong>, press Left at the first word or use <strong>Cut</strong> on a controller to open <strong>Actions</strong>. Choose <strong>C (small)</strong> there. Use arrows or the D-pad to reach a number, then Enter or <strong>Confirm</strong> to change it. The same menu has <strong>Build</strong>, <strong>Stop here</strong>, <strong>Run</strong> and <strong>Step</strong>. See <a href="code.html#lines">Lines</a> for the keys.</p>
+<p><strong>Console</strong> lists build errors with the file, line and column. Fix the first error and build again. The board keeps the last working program until a build succeeds.</p>
+<h2 id="follow-a-call">Follow a call</h2>
+<p>Try this program. It adds the numbers from 5 down to 1. Each call keeps its own <code>n</code>.</p>
+<pre><code class="language-c">unsigned char result;
+
+unsigned char sum(unsigned char n) {
+    if (!n) return 0;
+    return n + sum(n - 1);
+}
+
+int main(void) {
+    result = sum(5);
+    return result;
+}
+</code></pre>
+<p>Stop on <code>result = sum(5);</code> and step into the call. Watch <code>n</code> change as the function calls itself. If there is no room for another call, the board stops on the line that tried to make it.</p>
+<h2 id="numbers-and-memory">Numbers and memory</h2>
+<ul>
+<li>Use <code>int8_t</code>, <code>int16_t</code> or <code>int32_t</code> for signed numbers of a given size. Use <code>uint8_t</code>, <code>uint16_t</code> or <code>uint32_t</code> for numbers starting at zero. Plain <code>char</code> is unsigned. An <code>int</code> has 16 bits on Tapeout-8 and 32 on RISC-V.</li>
+<li>You can use arrays, pointers, structs, constants, characters and strings. Pass a pointer when a function needs a struct. Use whole numbers. For example, keep time as a count of ticks.</li>
+<li>You can use <code>if</code> and <code>else</code>, <code>while</code>, <code>for</code>, <code>break</code>, <code>continue</code>, <code>switch</code> and <code>return</code>. With <code>&amp;&amp;</code> and <code>||</code>, the second part runs only if needed.</li>
+<li>Use <code>#include "helper.h"</code> to bring another project file into <code>main.c</code>. For full C on RISC-V, choose <strong>C (full, RISC-V)</strong> with a RISC-V version of GCC installed.</li>
+</ul>
+<p>The names under <strong>Files</strong> are addresses. If data memory holds a file called <code>hero.words</code>, <code>hero</code> is its address and <code>hero_words</code> counts its words. If you name a byte <code>lives</code> in <strong>Values</strong>, write <code>*(unsigned char *)lives = 3;</code> to change it. Global C variables appear in <strong>Values</strong> after a build. Open an array there to see more than its first number.</p>
+<h2 id="your-own-processor">Your own processor</h2>
+<p>Choose <strong>Your own instruction set</strong> and describe the instructions in <code>machine.isa</code>. Tapeout runs them on the board to learn what each one does. For a large board, choose <strong>Test this machine</strong>. When you choose <strong>C (small)</strong>, Tapeout puts the steps it found in <code>machine.target</code>. Open that file in <strong>Code</strong> to change a step.</p>
+<pre><code class="language-text">step add = ADD {d}, {s}
+step load = LDR {d}, {p}
+</code></pre>
+<p>Here <code>{d}</code> is the register that gets the answer, <code>{s}</code> holds a number and <code>{p}</code> holds an address. Use your machine's own instructions. A line marked <code>built</code> combines simpler steps. A vertical bar separates instructions. If a step is missing, the message tells you what C needs, such as “C needs a way to come back from a function.”</p>
+<h2 id="what-fits-on-tapeout-8">What fits on Tapeout-8</h2>
+<p>There are 256 words for instructions and a separate 256 bytes of RAM. The sum above uses 68 instruction words and four bytes before the calls start. Each call uses more RAM until it returns. A test that divided two bytes and added the remainder used 141 instruction words. Even a short line of C can need many instructions. Use small types when the numbers fit, and use a loop instead of repeating the same line.</p>
+<p>For a whole game in C, see <a href="bigger-game.html">Vault</a>.</p>
+</article>
+<footer class="turn"><a href="code.html"><small>Back</small>Write programs</a><a class="next" href="own-language.html"><small>Next</small>Your own language</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#try-it">Try it</a>
+<a href="#follow-a-call">Follow a call</a>
+<a href="#numbers-and-memory">Numbers and memory</a>
+<a href="#your-own-processor">Your own processor</a>
+<a href="#what-fits-on-tapeout-8">What fits on Tapeout-8</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 </head>
 <body data-root="..">
 <a class="skip" href="#main">Skip to the page</a>
-<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
 <div id="band" aria-hidden="true"></div>
 <div id="shell">
 <nav id="nav" aria-label="Contents">
@@ -50,9 +50,18 @@
 <a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
 </section>
 <section><h2>Guides</h2>
+<a href="../guides/first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="../guides/jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="../guides/bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
 <a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
 <a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="../guides/sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="../guides/scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="../guides/play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
 <a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="../guides/own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
 <a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
 <a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
 <a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
@@ -97,7 +106,7 @@
 <tr>
 <td><strong>Step</strong></td>
 <td><kbd>.</kbd></td>
-<td>One tick</td>
+<td>One tick (or step forward when rewound; <kbd>Shift</kbd>+<kbd>.</kbd> jumps further)</td>
 </tr>
 <tr>
 <td><strong>+10</strong></td>
@@ -106,8 +115,8 @@
 </tr>
 <tr>
 <td><strong>Back</strong></td>
-<td></td>
-<td>One tick back</td>
+<td><kbd>,</kbd></td>
+<td>One tick back (<kbd>Shift</kbd>+<kbd>,</kbd> jumps further back)</td>
 </tr>
 <tr>
 <td><strong>Reset</strong></td>
@@ -142,9 +151,43 @@
 </tbody>
 </table></div>
 <h2 id="rewind">Rewind</h2>
-<p>Drag the tape between the two reels to the left. The whole board goes back with it: tape, lamps, registers and memory. Drag right to come forward again.</p>
-<p>If you flip a switch after winding back, history splits there. The deck puts a gold mark there, and the old future is dropped once you carry on. A coral mark shows where a stop was reached. Point at a mark to read its tick.</p>
-<p>The recorder keeps a limited stretch of ticks. At very high speed it cannot keep them all. Turn on <strong>Record every tick</strong> in the speed menu when you need each one.</p>
+<p>Twice a second Tapeout takes a compact copy of the whole machine — registers, signals and memory — sharing unchanged memory pages so even large boards fit comfortably in RAM. Every switch flip, button press, hand edit in Memory, held word and external device input is logged with its exact clock.</p>
+<h3 id="three-ways-to-scrub">Three ways to scrub</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mouse</strong></td>
+<td>Drag the tape between the two reels left or right. The screen shows the nearest copy at once while you drag, then replays to the exact tick when you let go</td>
+</tr>
+<tr>
+<td><strong>Keyboard</strong></td>
+<td>Press <kbd>,</kbd> to step back and <kbd>.</kbd> to step forward. Hold the key or hold <kbd>Shift</kbd> to jump across longer stretches</td>
+</tr>
+<tr>
+<td><strong>Controller</strong></td>
+<td>Hold <strong>Play</strong> (<kbd>Start</kbd> / <kbd>Menu</kbd>) and move the <strong>Left Stick</strong> left or right. Let go of Play to land on the exact tick</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="branches-and-devices">Branches and devices</h3>
+<p>If you flip a switch, press a button or edit memory after winding back, history splits there. The deck puts a gold mark on the tape where the new branch starts, and the old future is dropped. A coral mark shows where a stop was reached. Point at a mark to read its tick.</p>
+<p>If a board talks to outside devices (such as Bluetooth or Wi-Fi), rewinding replays what the board received at that clock without sending anything out a second time.</p>
+<h3 id="loop-three-seconds-while-you-edit">Loop three seconds while you edit</h3>
+<p>Press <kbd>L</kbd> (or click <strong>Loop</strong> on the tape deck, in the Speed menu or on the Debug toolbar) to mark the last three seconds of play and replay them continuously with your recorded button presses.</p>
+<ul>
+<li><strong>Adjust the span:</strong> drag the two gold loop handles on the tape track with the mouse, press <kbd>Shift</kbd>+<kbd>[</kbd> and <kbd>Shift</kbd>+<kbd>]</kbd> to mark loop start and end at the current tick, or on a controller hold <strong>Play</strong> (<kbd>Start</kbd> / <kbd>Menu</kbd>) and press <strong>Quick</strong> (<kbd>Y</kbd>) to toggle Loop or <strong>D-Pad Left / Right</strong> to mark the ends.</li>
+<li><strong>Edit live:</strong> any change you make during the loop — pulling a named value, painting a picture, punching a beat, or hot-reloading code at the frame border — stays active on every pass. On each repeat, the machine starts from loop start with your latest edits applied and replays the recorded button presses so you can tune a jump or picture without restarting.</li>
+<li><strong>Keep playing:</strong> turn <strong>Loop</strong> off when it feels right to carry on from that tuned state.</li>
+</ul>
+<h3 id="memory-budget">Memory budget</h3>
+<p>Long rewind starts with a <strong>64 MB</strong> memory budget. You can change it (or turn it off) in <strong>Options → Simulation → Long rewind</strong> or in the deck's speed menu. When the budget fills up, older copies thin out first so recent play stays dense while keeping the start of the run reachable; if the tape still exceeds the budget, the oldest part is dropped and the deck shows the earliest tick still on the tape.</p>
+<p>At very high speed the short Signals chart skips intermediate ticks. Turn on <strong>Record every tick</strong> in the speed menu when you need every clock on the chart.</p>
 <div class="admonition note">
 <p class="admonition-title">No clock on the board</p>
 <p>In Simple the deck is a single line that says so, and it grows when the board gets a clock. In Builder the keys are grey, because nothing waits for a tick. Changes show right away.</p>

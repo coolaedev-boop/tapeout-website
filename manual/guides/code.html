@@ -9,7 +9,7 @@
 </head>
 <body data-root="..">
 <a class="skip" href="#main">Skip to the page</a>
-<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
 <div id="band" aria-hidden="true"></div>
 <div id="shell">
 <nav id="nav" aria-label="Contents">
@@ -50,9 +50,18 @@
 <a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
 </section>
 <section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
 <a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
 <a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
 <a href="code.html" data-url="guides/code.html" aria-current="page"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
 <a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
 <a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
 <a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
@@ -77,9 +86,29 @@
 <h2 id="start-here">Start here</h2>
 <ol>
 <li>Open <strong>Projects → Computers → Tapeout-8 Computer</strong>.</li>
-<li>Press <kbd>F4</kbd>. The code opens beside the board.</li>
+<li>Open the <strong>Code</strong> layout from the Logic tab (<kbd>F8</kbd>), or press <kbd>F4</kbd>. On macOS and Windows the editor sits inside the window beside the board; on Linux it opens in its own dedicated window, and <strong>Lines</strong> sits beside the board on every system.</li>
 <li>Change something and press <kbd>Ctrl</kbd> <kbd>Enter</kbd>. The program is built, loaded into the ROM and started. The words it became are in <a href="../parts/memory.html#see-and-change-what-is-inside">Memory</a>.</li>
 </ol>
+<h2 id="live-reload">Change code while it plays</h2>
+<p>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd> — or choose <strong>Apply live</strong> in <strong>Lines</strong> or <strong>Registers</strong> — to load changes without restarting the machine.</p>
+<ul>
+<li><strong>At the next frame border:</strong> while a game is running, Tapeout waits for the next screen refresh (or a short safe fallback if the board has no screen) before swapping the words in memory, then reports <code>Loaded N words. The game kept running.</code> in the status bar and <strong>Console</strong>.</li>
+<li><strong>Moved lines:</strong> before swapping, Tapeout checks the processor's current address against both builds. If the machine is inside lines that moved or disappeared, Tapeout never guesses — it keeps the old program running, says so in <strong>Console</strong>, <strong>Lines</strong> and <strong>Registers</strong>, and offers <strong>Start program again</strong> (clean restart) or <strong>Keep old program</strong>.</li>
+<li><strong>Works inside a Loop:</strong> hot-reloading code while a <a href="../interface/tape-deck.html#loop-three-seconds-while-you-edit">3-second Loop</a> is running applies your new instructions on every repeat pass without restarting.</li>
+</ul>
+<h2 id="lines">Lines</h2>
+<p><strong>Lines</strong> is a second view of the same assembly or <a href="small-c.html">Small C</a> file, drawn inside the workbench. Each line is a strip of tape, and every word on it can be picked from a list of what fits there — instructions, registers, labels, named memory files and numbers.</p>
+<ul>
+<li><strong>Mouse:</strong> click a word to change it, click a line number to set or clear a stop, right-click a line for actions, or use the buttons across the top.</li>
+<li><strong>Keyboard only:</strong> arrow keys move between lines and words, <kbd>Enter</kbd> chooses a word or adds a line, <kbd>Left</kbd> at the start of a line opens actions, <kbd>Insert</kbd> adds a line, <kbd>Delete</kbd> removes one, <kbd>Shift</kbd> + arrows reorders lines, <kbd>F9</kbd> toggles a stop, <kbd>F5</kbd> runs or pauses, <kbd>F10</kbd> steps, <kbd>Shift</kbd> + <kbd>F10</kbd> steps back and <kbd>Ctrl</kbd> + <kbd>Enter</kbd> builds.</li>
+<li><strong>Controller:</strong> D-pad moves along lines and words, <strong>Confirm</strong> chooses a word, <strong>Quick</strong> adds a line, <strong>Cut</strong> opens line actions (move, remove, Routines, stop, build, run, step, step back, reset, undo, order puzzle, clear) and <strong>Cancel</strong> goes back.</li>
+</ul>
+<h2 id="routines">Routines</h2>
+<p><strong>Routines</strong> is a shelf of short, readable pieces for both <strong>Tapeout-8</strong> and <strong>RISC-V</strong>: <em>Read the buttons</em>, <em>Draw a picture</em>, <em>Wait for the next frame</em>, <em>Show a number</em> and <em>Play a tune</em>. Choosing one copies its source straight into your program — nothing stays hidden in a library. If your board names its devices or memory files (such as <code>buttons</code>, <code>picture</code>, <code>screen</code> or <code>tune</code>), the routine uses those names automatically.</p>
+<h2 id="files">Files</h2>
+<p>The <strong>Files</strong> panel lists every source file in the program (<code>main.asm</code>, <code>main.s</code>, <code>main.c</code>, <code>machine.json</code>, <code>machine.isa</code>, <code>machine.target</code>), offers the <strong>Routines</strong> shelf, and shows every named memory file and value from <a href="../parts/memory.html#see-and-change-what-is-inside">Memory</a> (<code>hero</code>, <code>hero_words</code>, <code>lives</code>) along with its address. Those names work directly in assembly, C and completion.</p>
+<h2 id="registers">Registers</h2>
+<p>The <strong>Registers</strong> panel sits beside the board with the live screen (when your board has one), quick <strong>Build / Run / Step / Step back / Reset</strong> buttons, the program counter, the next disassembled instruction, and live register and flag values that highlight whenever they change.</p>
 <h2 id="follow-a-program">Follow a program</h2>
 <ul>
 <li>Click left of a line number to set a <strong>breakpoint</strong>. Press <kbd>F5</kbd> to run until it is reached.</li>
@@ -105,8 +134,12 @@
 <td>The RISC-V computers</td>
 </tr>
 <tr>
-<td><strong>C</strong></td>
-<td>The RISC-V computers. You need to install a RISC-V version of GCC. Tapeout finds it</td>
+<td><a href="small-c.html"><strong>C (small)</strong></a></td>
+<td>RISC-V, Tapeout-8 and processors with your own instructions. Built into Tapeout</td>
+</tr>
+<tr>
+<td><strong>C (full, RISC-V)</strong></td>
+<td>RISC-V computers with an installed RISC-V version of GCC</td>
 </tr>
 <tr>
 <td><strong>VCB assembly</strong></td>
@@ -233,12 +266,17 @@ again:  SUB  R0, R1     ; one less
 <p>Your program runs only on the simulated machine. It cannot read files on your computer.</p>
 </div>
 </article>
-<footer class="turn"><a href="debugging.html"><small>Back</small>Find a fault</a><a class="next" href="computer.html"><small>Next</small>Build a computer</a></footer>
+<footer class="turn"><a href="play.html"><small>Back</small>Play it and give it away</a><a class="next" href="small-c.html"><small>Next</small>Small C</a></footer>
 
 </div>
 </main>
 <aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
 <a href="#start-here">Start here</a>
+<a href="#live-reload">Change code while it plays</a>
+<a href="#lines">Lines</a>
+<a href="#routines">Routines</a>
+<a href="#files">Files</a>
+<a href="#registers">Registers</a>
 <a href="#follow-a-program">Follow a program</a>
 <a href="#languages">Languages</a>
 <a href="#tapeout-8">Tapeout-8</a>

@@ -9,7 +9,7 @@
 </head>
 <body data-root="..">
 <a class="skip" href="#main">Skip to the page</a>
-<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
 <div id="band" aria-hidden="true"></div>
 <div id="shell">
 <nav id="nav" aria-label="Contents">
@@ -50,9 +50,18 @@
 <a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
 </section>
 <section><h2>Guides</h2>
+<a href="../guides/first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="../guides/jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="../guides/bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
 <a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
 <a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="../guides/sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="../guides/scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="../guides/play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
 <a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="../guides/own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
 <a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
 <a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
 <a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
@@ -75,7 +84,9 @@
 <h1 id="wires-and-buses">Wires and buses</h1>
 <p>Use <strong>Signal</strong> for one bit or <strong>Ribbon</strong> for up to 64 bits side by side.</p>
 <h2 id="lay-a-strip">Lay a strip</h2>
-<p>Press <kbd>W</kbd>. Drag in any direction or click the two ends of a strip. Press <kbd>Esc</kbd> to cancel.</p>
+<p>Press <kbd>W</kbd> and drag. Signal and Ribbon turn one square corner if both legs have room. The ring lights up where the end will stick. While dragging, tap <kbd>T</kbd> to put the bend on the other side, or <kbd>A</kbd> to switch free angles on or off. Gates and special tape stay straight.</p>
+<p>For a path of your own, click at the start and at each corner. Each click lays one straight strip. Right-click or press <kbd>Esc</kbd> to take back one corner at a time. With no corners left, either one lets go. A click on another pin or strip finishes the path. Press <kbd>V</kbd> to finish on empty space and keep all the corners.</p>
+<p>With a controller, hold Confirm and move the stick to drag. Press the left stick to flip a bend or hold the left bumper and press the left stick to switch free angles. Cancel takes back one corner.</p>
 <p>You can also do it <a href="../interface/keys.html#without-a-mouse">without a mouse</a>: move with the arrow keys and press <kbd>Enter</kbd> at each end.</p>
 <ul>
 <li>End a strip on another wire to join them. If the wires just cross, they stay separate.</li>
@@ -85,8 +96,19 @@
 </ul>
 <p><strong>Glow</strong> lights when the signal is high. <strong>Ticker</strong> shows recent values, newest first. <strong>Clock</strong> follows the tape deck and draws its own waveform. <strong>Power</strong> supplies a steady 1. <strong>Wireless</strong> connects strips on the same channel. Gates read loose tape as 0.</p>
 <h2 id="color">Color</h2>
-<p>Pick a color in <strong>In your hand</strong>, or select a strip and change it in Inspect. Color never changes what a circuit does. It helps you tell wires apart: one color for data, another for control.</p>
+<p>Press <kbd>B</kbd> for the brush and drag it over tape. Hold <kbd>Shift</kbd> and click to paint a whole signal, bends and all. One stroke is one Undo.</p>
+<p>Press <kbd>C</kbd> for the color wheel, or pick a color in <strong>In your hand</strong>. New tape gets that color too. The <a href="../interface/keys.html#paint">keys</a> for painting work without a mouse, and a controller has the same wheel on <kbd>L3</kbd>.</p>
+<p>Color never changes what a circuit does. It helps you tell wires apart: one color for data, another for control.</p>
 <p>In a level, tape gets its color from what it carries. All tape from one pin has the same color, so you can follow it across the board. Addresses are yellow, switches such as Go and En are pink, and resets are white. Pick any color but mint to use your own.</p>
+<h2 id="thickness">Thickness</h2>
+<p>Tape comes in four sizes: <strong>Thin</strong>, <strong>Normal</strong>, <strong>Thick</strong> and <strong>Extra thick</strong>. It is only a look. The bits and what is connected stay the same.</p>
+<ul>
+<li><strong>Mouse</strong> — Click a strip, then drag its long edge.</li>
+<li><strong>Keys</strong> — <kbd>Alt</kbd>+<kbd>]</kbd> makes the picked tape thicker and <kbd>Alt</kbd>+<kbd>[</kbd> thinner. With the tape tool out they set the next strip you lay.</li>
+<li><strong>Inspect</strong> — Pick a size under <strong>Thickness</strong>. Select several strips to change them all.</li>
+<li><strong>Controller</strong> — Pick a strip, move the pointer to its edge, hold A and move.</li>
+</ul>
+<p>The size goes on round corners. Wires on a ribbon stay on their own bit. If thicker tape would touch something new, nothing changes.</p>
 <h2 id="buses">Buses</h2>
 <p>A bus is a wide strip that carries several bits. Set the width before you place a part, from 1 to 64.</p>
 <figure class="board">
@@ -150,6 +172,7 @@
 <aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
 <a href="#lay-a-strip">Lay a strip</a>
 <a href="#color">Color</a>
+<a href="#thickness">Thickness</a>
 <a href="#buses">Buses</a>
 <a href="#long-distances">Long distances</a>
 <a href="#reading-numbers">Reading numbers</a>

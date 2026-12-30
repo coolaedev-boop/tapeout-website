@@ -5,7 +5,7 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 const here = path.dirname(fileURLToPath(import.meta.url)), at = (...p) => path.join(here, ...p), read = f => fs.readFileSync(at(f), 'utf8');
 const release = process.argv.includes('--release'), cfg = JSON.parse(read('site.config.json')), out = at('public');
 const webTree = process.env.TAPEOUT_WEB_TREE || path.join(process.env.HOME ?? '', '.t3/worktrees/Tapeout/web');
-const manual = [at('manual'), path.join(webTree, 'assets/manual'), at('../VirtualLogicSimulator/VirtualLogicSimulator/assets/manual')].find(d => fs.existsSync(d));
+const manual = [at('manual'), at('../VirtualLogicSimulator/VirtualLogicSimulator/assets/manual'), path.join(webTree, 'assets/manual')].find(d => fs.existsSync(d));
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 const need = { domain: 'the web address, for example example.com', kitFormId: 'the number of the Kit form', discord: 'the Discord invite', contactEmail: 'a contact address you are happy to show in public', maker: 'the name for the copyright line' };

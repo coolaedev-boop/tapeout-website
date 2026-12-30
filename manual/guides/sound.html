@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compose beats and tunes · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html" aria-current="page"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/sound.html">
+<h1 id="compose-beats-tunes-and-sounds">Compose beats, tunes and sounds</h1>
+<p>Sound in Tapeout is always ordinary memory words read by your own sound hardware. Place a <strong>Speaker</strong> or an <strong>Audio</strong> device on your board and the <strong>Sound</strong> layout appears under <strong>Logic</strong>.</p>
+<h2 id="sound">The Sound layout</h2>
+<p>Open <strong>Logic → Sound</strong> (or press <kbd>F8</kbd> and pick <strong>Sound</strong>, or choose <strong>Layouts → Sound</strong> on the controller action wheel).</p>
+<ul>
+<li><strong>Sounds</strong> on the left lists every <code>.tune</code>, <code>.beat</code> and <code>.sound</code> file stored in your memories, along with its word price.</li>
+<li><strong>Beat</strong> and <strong>Tune</strong> sit below the board. On a smaller window (such as 1280 × 720) they share one space as tabs so the board keeps room.</li>
+<li><strong>Sound</strong> on the right edits pitch and loudness curves for short sound effects.</li>
+</ul>
+<p>The editor adapts automatically to the sound hardware on your board: one voice for a single speaker, or multiple voices (such as two melody channels and a noise channel) for a console audio chip or multi-speaker board.</p>
+<h2 id="sounds">Sounds</h2>
+<p>The <strong>Sounds</strong> panel shows every sound file in your memories and lets you add new <code>.tune</code>, <code>.beat</code> or <code>.sound</code> files directly into free memory space. Every file shows its word price and its code name (such as <code>theme</code> and <code>theme_words</code>) so your program can address it directly.</p>
+<h2 id="beat">Beat</h2>
+<p>The <strong>Beat</strong> grid shows one row per voice and one column per step. Each step is one word in memory, with one bit per voice. Click a cell (or move with the arrows / D-pad and press <kbd>Enter</kbd> / <strong>Confirm</strong>) to turn a hit on or off.</p>
+<h2 id="tune">Tune</h2>
+<p>The <strong>Tune</strong> panel draws notes on chart paper, one colored lane per voice your hardware supports. Every step maps directly to memory words — changing a note changes the word immediately, and editing the word in <strong>Memory</strong> updates the chart paper.</p>
+<ul>
+<li><strong>Mouse:</strong> click to place a note, drag horizontally to extend its length, right-click (or use <strong>Erase</strong>) to remove, and scroll or use octave arrows to shift pitch range.</li>
+<li><strong>Keyboard only:</strong> arrows move across steps and pitches, <kbd>Enter</kbd> places or clears a note, <kbd>Shift</kbd> + arrows moves a note, <kbd>[</kbd> and <kbd>]</kbd> make it shorter or longer, <kbd>V</kbd> switches voice, <kbd>Space</kbd> plays it.</li>
+<li><strong>Controller:</strong> D-pad moves across steps and pitches, <strong>Confirm</strong> places or clears a note, <strong>Cut</strong> erases, <strong>LB</strong>/<strong>RB</strong> switches voice, <strong>LT</strong>/<strong>RT</strong> zooms or adjusts length, <strong>Quick</strong> plays it.</li>
+</ul>
+<p>You can also view and edit any <code>.tune</code> area directly inside the <strong>Memory</strong> panel by choosing the <strong>Tune</strong> view.</p>
+<h2 id="soundfx">Sound effects</h2>
+<p>The <strong>Sound</strong> panel edits short sound-effect curves (such as jump, coin or crash) as <strong>How high</strong> (pitch) and <strong>How loud</strong> (loudness) envelopes over 4 to 32 frames. Starting presets (<em>Jump</em>, <em>Star</em>, <em>Crash</em>) simply write editable words into memory.</p>
+<ul>
+<li><strong>Listen</strong> plays through your own sound hardware when a circuit on the board can play from that memory. When no sound player circuit is wired yet, Tapeout plays a <strong>Quick listen</strong> preview instead and says so clearly.</li>
+<li><strong>Try in the game</strong> starts the board running so you can hear the sound in context.</li>
+</ul>
+</article>
+<footer class="turn"><a href="art.html"><small>Back</small>Draw pictures and moves</a><a class="next" href="scenes.html"><small>Next</small>Make maps and scenes</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#sound">The Sound layout</a>
+<a href="#sounds">Sounds</a>
+<a href="#beat">Beat</a>
+<a href="#tune">Tune</a>
+<a href="#soundfx">Sound effects</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

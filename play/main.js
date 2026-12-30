@@ -1,5 +1,5 @@
 // The page around the game: files, saves, the frame clock, and every key, mouse, finger and pad.
-import { dotnet } from './_framework/dotnet.js?03c0f54bdc';
+import { dotnet } from './_framework/dotnet.js?123d04a2db';
 import { openGraphics, readPixels } from './gpu.js';
 import * as sound from './audio.js';
 import * as saves from './saves.js';
@@ -287,7 +287,7 @@ function listen() {
 
   // ---------- files from outside ----------
   addEventListener('dragover', e => e.preventDefault());
-  addEventListener('drop', e => { e.preventDefault(); take(e.dataTransfer.files); });
+  addEventListener('drop', e => { e.preventDefault(); notice('Sandbox and board files are available in the desktop game.'); });
 
   // ---------- coming and going ----------
   addEventListener('blur', () => { if (document.activeElement?.tagName === 'IFRAME') return; letGo(); game.Program.Focus(false); });
