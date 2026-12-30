@@ -224,6 +224,23 @@ details p { padding-bottom: 20px; max-width: 60ch; }
 .facts dt { color: var(--soft); } .facts dd { margin: 0; max-width: 60ch; }
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-top: 24px; }
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.press-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 28px; }
+.plain main .press-actions .tape { margin-top: 0; }
+.press-btn { position: static; text-decoration: none; display: inline-block; }
+.press-note { color: var(--soft); margin-top: 10px !important; }
+.press-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 28px 24px; }
+.shot { display: flex; flex-direction: column; }
+.shot > a { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--dark); transition: border-color .15s; }
+.shot > a:hover { border-color: var(--mint); }
+.shot figcaption { margin-top: 10px; font-size: .96rem; line-height: 1.45; color: var(--soft); max-width: none; }
+.shot figcaption a { color: var(--mint); margin-left: 4px; white-space: nowrap; }
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 28px 24px; margin-top: 24px; }
+.clip video { width: 100%; aspect-ratio: 16 / 9; background: var(--dark); border: 1px solid var(--line); border-radius: 6px; }
+.clip figcaption { margin-top: 10px; font-size: .96rem; line-height: 1.45; color: var(--soft); max-width: none; }
+.clip figcaption a { color: var(--mint); margin-left: 4px; white-space: nowrap; }
+.logo-card { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 36px; margin-top: 20px; padding: 28px; background: var(--dark); border: 1px solid var(--line); border-radius: 8px; }
+.logo-card img { width: min(100%, 260px); }
+.logo-links { margin-top: 10px; }
 .gap { margin-top: 40px; max-width: 620px; }
 
 @media (max-width: 900px) {
@@ -254,8 +271,10 @@ details p { padding-bottom: 20px; max-width: 60ch; }
 @media (max-width: 700px) {
   .rule b:nth-of-type(2) span, .rule b:nth-of-type(3) span, .rule b:nth-of-type(5) span { display: none; }
 }
-@media (max-width: 480px) {
+@media (max-width: 700px) {
   .roomy { display: none; }
+}
+@media (max-width: 480px) {
   .row { flex-direction: column; }
   .join .tape { width: 100%; }
   .foot p { margin-left: 0; width: 100%; }
@@ -287,7 +306,9 @@ details p { padding-bottom: 20px; max-width: 60ch; }
 .tape.big { font-size: clamp(1.5rem, 3.4vw, 2.1rem); padding: .7em 2em; }
 
 .mat .hero { padding-top: clamp(64px, 7vw, 104px); }
-.game:has(> iframe):fullscreen { height: 100%; min-height: 0; border: 0; }
+html.game-expanded { overflow: hidden; }
+.game.expanded { position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100dvh; max-height: none; min-height: 0; border: 0; background: #0B0F16; }
+.game.expanded .play-controls { border-top: 1px solid var(--line); }
 @media (max-height: 520px) { .startup { gap: 14px; } .startup h1 { font-size: 2rem; } }
 @media (max-height: 520px) { .game { min-height: 302px; } }
 @media (max-width: 430px) { .plain .tape { white-space: normal; text-align: center; max-width: 100%; } }

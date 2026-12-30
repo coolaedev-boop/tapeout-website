@@ -9,7 +9,7 @@
 </head>
 <body data-root="..">
 <a class="skip" href="#main">Skip to the page</a>
-<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
 <div id="band" aria-hidden="true"></div>
 <div id="shell">
 <nav id="nav" aria-label="Contents">
@@ -50,9 +50,18 @@
 <a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
 </section>
 <section><h2>Guides</h2>
+<a href="../guides/first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="../guides/jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="../guides/bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
 <a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
 <a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="../guides/sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="../guides/scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="../guides/play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
 <a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="../guides/own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
 <a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
 <a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
 <a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
@@ -100,24 +109,44 @@
 <td>Lay tape</td>
 </tr>
 <tr>
+<td><kbd>B</kbd></td>
+<td><a href="#paint">Paint</a></td>
+</tr>
+<tr>
+<td><kbd>E</kbd></td>
+<td>Cut</td>
+</tr>
+<tr>
 <td><kbd>P</kbd></td>
 <td>Probe</td>
 </tr>
 <tr>
-<td><kbd>X</kbd></td>
-<td>Cut</td>
-</tr>
-<tr>
-<td><kbd>C</kbd> or <kbd>Shift</kbd> <kbd>C</kbd></td>
-<td>Cycle signal tape colors forward or backward</td>
+<td>Any of these, held</td>
+<td>Use the tool while you hold the key, then go back to the one before</td>
 </tr>
 <tr>
 <td><kbd>T</kbd></td>
-<td>Flip the output side of gate tape</td>
+<td>Flip gate output, flip a bend while dragging or turn a block in hand</td>
 </tr>
 <tr>
 <td><kbd>N</kbd></td>
-<td>Toggle AND/NAND, OR/NOR or XOR/XNOR</td>
+<td>Toggle AND/NAND, OR/NOR or XOR/XNOR, or mirror a block in hand</td>
+</tr>
+<tr>
+<td><kbd>A</kbd></td>
+<td>Switch between square bends and free angles when dragging tape</td>
+</tr>
+<tr>
+<td><kbd>G</kbd></td>
+<td>Repeat the last copy at the same offset</td>
+</tr>
+<tr>
+<td><kbd>[</kbd>, <kbd>]</kbd></td>
+<td>Ribbon one bit narrower or wider, before you place it</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>[</kbd>, <kbd>Alt</kbd>+<kbd>]</kbd></td>
+<td>Tape drawn thinner or thicker</td>
 </tr>
 <tr>
 <td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td>
@@ -126,6 +155,45 @@
 <tr>
 <td><kbd>Esc</kbd></td>
 <td>Close or cancel one thing. In Simple it also lets go of the part you picked</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paint">Paint</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>B</kbd></td>
+<td>Take the brush, then drag it over tape</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> and a click</td>
+<td>Paint the whole signal</td>
+</tr>
+<tr>
+<td><kbd>C</kbd></td>
+<td>Open the color wheel. Press <kbd>1</kbd> to <kbd>8</kbd>, or point with the arrows and press <kbd>Enter</kbd></td>
+</tr>
+<tr>
+<td><kbd>C</kbd>, held</td>
+<td>Point at a color and let go</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> <kbd>C</kbd></td>
+<td>Next color, without the wheel</td>
+</tr>
+<tr>
+<td><kbd>X</kbd></td>
+<td>The color you had before</td>
+</tr>
+<tr>
+<td><kbd>I</kbd>, or <kbd>Alt</kbd>-click</td>
+<td>Pick up the color under the pointer</td>
 </tr>
 </tbody>
 </table></div>
@@ -139,7 +207,7 @@
 </thead>
 <tbody>
 <tr>
-<td><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></td>
+<td><kbd>Q</kbd>, <kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></td>
 <td>Quick place. Type the name of a part or a tool and press <kbd>Enter</kbd></td>
 </tr>
 <tr>
@@ -176,6 +244,162 @@
 <tr>
 <td><kbd>↑</kbd>, <kbd>↓</kbd></td>
 <td>The word before, the word after</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>-click, or <kbd>Shift</kbd> and an arrow in a word</td>
+<td>Pick several words</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pictures-and-moves">Pictures and moves</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></td>
+<td>Move the dot in Pictures, or walk the strip in Moves</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Draw a dot (hold and move to draw a stroke), or edit the picked pose in Moves</td>
+</tr>
+<tr>
+<td><kbd>0</kbd> to <kbd>9</kbd>, <kbd>[</kbd> / <kbd>]</kbd></td>
+<td>Pick a hardware color</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> + arrows</td>
+<td>Shift the picture by one dot, or reorder poses in Moves</td>
+</tr>
+<tr>
+<td><kbd>D</kbd>, <kbd>X</kbd>, <kbd>L</kbd>, <kbd>R</kbd>, <kbd>G</kbd>, <kbd>I</kbd></td>
+<td>Pencil, Erase, Line, Box, Fill, Pick</td>
+</tr>
+<tr>
+<td><kbd>H</kbd>, <kbd>V</kbd>, <kbd>T</kbd>, <kbd>O</kbd></td>
+<td>Mirror, Flip, Turn 90°, Onion skin</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="maps-and-scenes">Maps and scenes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></td>
+<td>Go along the frames and rows of the Timeline, move the picked thing on the Stage, or go to the next cell of a Game map</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Keep the place at this frame, or paint the cell</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> + arrows</td>
+<td>Move a mark or a strip in time. On the Stage and the map, eight at a time</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Move the end of a strip, pick another thing on the Stage, or change the picture on a map</td>
+</tr>
+<tr>
+<td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td>
+<td>Ten frames back or on</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Remove the mark or strip, or empty the cell</td>
+</tr>
+<tr>
+<td><kbd>D</kbd>, <kbd>R</kbd>, <kbd>G</kbd>, <kbd>I</kbd>, <kbd>X</kbd></td>
+<td>Paint, Box, Fill, Pick, Erase on a map</td>
+</tr>
+<tr>
+<td><kbd>1</kbd> to <kbd>8</kbd></td>
+<td>Turn a mark of the picked picture on or off</td>
+</tr>
+<tr>
+<td><kbd>Space</kbd></td>
+<td>Play or stop the preview</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="beats-tunes-and-sounds">Beats, tunes and sounds</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></td>
+<td>Move across steps and pitches in Tune, cells in Beat, or frames and values in Sound</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Place or clear a note in Tune, turn a hit on or off in Beat, switch between the two curves in Sound</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> + arrows</td>
+<td>Move a note in Tune</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Make a note shorter or longer</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Remove a note</td>
+</tr>
+<tr>
+<td><kbd>V</kbd></td>
+<td>Next voice</td>
+</tr>
+<tr>
+<td><kbd>Space</kbd></td>
+<td>Listen / stop preview</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-this-and-one-frame">Why this? and One frame</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click a dot, or right-click a word in Memory</td>
+<td>Ask <strong>Why this?</strong> for that dot or word</td>
+</tr>
+<tr>
+<td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> or D-Pad (in <strong>Why this?</strong>)</td>
+<td>Ask the dot next to it</td>
+</tr>
+<tr>
+<td><kbd>1</kbd>–<kbd>5</kbd>, <kbd>[</kbd> / <kbd>]</kbd>, <kbd>LT</kbd> / <kbd>RT</kbd></td>
+<td>Pick a step</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd> or Confirm (<kbd>A</kbd>)</td>
+<td>Go to that line, picture, word, clock or gates</td>
+</tr>
+<tr>
+<td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> or D-Pad + <kbd>Enter</kbd> / <kbd>A</kbd> (in <strong>One frame</strong>)</td>
+<td>Pick a bar and go to it</td>
 </tr>
 </tbody>
 </table></div>
@@ -220,6 +444,41 @@
 </tbody>
 </table></div>
 <p>Moving the mouse puts the pointer away.</p>
+<p>Press <kbd>J</kbd> to reach the toolbar and the panels. An arrow goes to the next button that way.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>J</kbd></td>
+<td>Go to the buttons and panels, and back</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Press</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd>, held, and an arrow</td>
+<td>Pull a slider or a panel</td>
+</tr>
+<tr>
+<td><kbd>Page Up</kbd>, <kbd>Page Down</kbd></td>
+<td>Scroll</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> <kbd>F10</kbd></td>
+<td>More choices for what you point at</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Back to the board</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="with-a-controller">With a controller</h2>
 <p>Plug in any Xbox, PlayStation, Nintendo or USB controller at any time. Tapeout detects it automatically and uses the same pointer and jump controls as the keyboard. Button prompts in <strong>Options → Controls</strong> match your controller.</p>
 <div class="scroll"><table>
@@ -264,7 +523,7 @@
 </tr>
 <tr>
 <td>Tap <kbd>RB</kbd></td>
-<td>Cycle active tool (Select, Lay tape, Probe, Cut)</td>
+<td>Cycle active tool (Select, Lay tape, Paint, Probe, Cut)</td>
 </tr>
 <tr>
 <td>Right Stick</td>
@@ -280,7 +539,7 @@
 </tr>
 <tr>
 <td><kbd>Start</kbd> (Menu)</td>
-<td>Play or pause the clock, or Verify (<kbd>LB</kbd> + <kbd>Start</kbd> steps one tick)</td>
+<td>Play or pause the clock, or Verify (<kbd>LB</kbd> + <kbd>Start</kbd> steps one tick; hold <kbd>Start</kbd> + Left Stick to scrub the rewind tape; hold <kbd>Start</kbd> + <kbd>Y</kbd> to toggle Loop; hold <kbd>Start</kbd> + D-Pad Left/Right to mark Loop start/end)</td>
 </tr>
 <tr>
 <td><kbd>LB</kbd> + <kbd>X</kbd> / <kbd>Y</kbd></td>
@@ -293,6 +552,10 @@
 <tr>
 <td><kbd>L3</kbd></td>
 <td>Open the color wheel, flip gate tape, Verify, or toggle Parts (<kbd>LB</kbd> + <kbd>L3</kbd> inverts gate or asks for a Hint)</td>
+</tr>
+<tr>
+<td><kbd>A</kbd>, with the brush</td>
+<td>Hold and move to paint (<kbd>LB</kbd> + <kbd>A</kbd> paints the whole signal, <kbd>LB</kbd> + <kbd>L3</kbd> picks up a color)</td>
 </tr>
 <tr>
 <td><kbd>LB</kbd> + <kbd>LT</kbd> / <kbd>RT</kbd></td>
@@ -354,8 +617,24 @@
 <td>Play or pause the clock</td>
 </tr>
 <tr>
-<td><kbd>.</kbd></td>
-<td>One tick</td>
+<td><kbd>,</kbd>, <kbd>.</kbd></td>
+<td>Step back one tick, or forward one tick (<kbd>Shift</kbd>+<kbd>,</kbd> / <kbd>Shift</kbd>+<kbd>.</kbd> to scrub faster)</td>
+</tr>
+<tr>
+<td><kbd>L</kbd></td>
+<td>Toggle 3-second Loop on the rewind tape</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>[</kbd>, <kbd>Shift</kbd>+<kbd>]</kbd></td>
+<td>Mark Loop start or Loop end at the current tick</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd></td>
+<td>Apply code changes live at the next frame border</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>R</kbd></td>
+<td>Start program again after a moved-line reload notice</td>
 </tr>
 <tr>
 <td><kbd>Enter</kbd></td>
@@ -521,8 +800,13 @@
 <aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
 <a href="#remap-controls">Remap controls</a>
 <a href="#tools">Tools</a>
+<a href="#paint">Paint</a>
 <a href="#placing-parts">Placing parts</a>
 <a href="#memory">Memory</a>
+<a href="#pictures-and-moves">Pictures and moves</a>
+<a href="#maps-and-scenes">Maps and scenes</a>
+<a href="#beats-tunes-and-sounds">Beats, tunes and sounds</a>
+<a href="#why-this-and-one-frame">Why this? and One frame</a>
 <a href="#without-a-mouse">Without a mouse</a>
 <a href="#with-a-controller">With a controller</a>
 <a href="#editing">Editing</a>

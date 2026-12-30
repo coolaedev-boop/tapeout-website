@@ -205,23 +205,28 @@ $$('form.join').forEach(f => {
     watchdog = setTimeout(help, 35000);
     const focus = () => game.contentWindow.focus();
     button('Resume', focus);
-    if (document.fullscreenEnabled && box.requestFullscreen) {
-      const big = button('Full screen', async () => {
-        try {
-          if (document.fullscreenElement === box) await document.exitFullscreen();
-          else await box.requestFullscreen();
-          focus();
-        } catch { status.textContent = 'Full screen is unavailable in this browser.'; }
-      });
-      document.addEventListener('fullscreenchange', () => {
-        big.textContent = document.fullscreenElement === box ? 'Exit full screen' : 'Full screen';
-      }, options);
-    }
+    let expanded = false;
+    const setExpanded = on => {
+      expanded = on;
+      box.classList.toggle('expanded', on);
+      document.documentElement.classList.toggle('game-expanded', on);
+      big.textContent = on ? 'Collapse' : 'Expand';
+      big.setAttribute('aria-pressed', String(on));
+      if (ready) status.textContent = on ? 'Expanded · Click Collapse or press F6 then Esc to return to the page' : 'Browser sample · F6 returns to these controls';
+    };
+    const big = button('Expand', () => {
+      setExpanded(!expanded);
+      focus();
+    });
+    big.setAttribute('aria-pressed', 'false');
+    window.addEventListener('keydown', e => {
+      if (expanded && e.key === 'Escape') { e.preventDefault(); setExpanded(false); big.focus(); }
+    }, options);
     let forced = false;
     const close = button('Close game', async () => {
       close.disabled = true;
       try {
-        if (document.fullscreenElement === box) await document.exitFullscreen();
+        if (expanded) setExpanded(false);
         if (!forced) await game.contentWindow.tapeoutClose?.();
       } catch {
         forced = true;

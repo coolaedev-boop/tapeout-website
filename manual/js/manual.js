@@ -5,6 +5,7 @@ const $ = s => document.querySelector(s), root = new URL(document.body.dataset.r
 const native = window.webkit?.messageHandlers?.tapeout, framed = window.name === 'tapeout', game = !!native || framed;
 const tell = m => { if (native) native.postMessage(JSON.stringify(m)); else if (framed) parent.postMessage({ tapeout: m }, '*'); };
 document.documentElement.classList.toggle('game', game);
+document.documentElement.classList.toggle('standalone-file', location.protocol === 'file:');
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), set = { still: calm.matches, look: 'pcb' };
 calm.addEventListener('change', e => { set.still = set.requested || e.matches; });
@@ -88,10 +89,34 @@ function back() { const p = trail.pop(); if (p) go(new URL(p[0], root), 'back').
 addEventListener('popstate', () => { if (window === top) go(location.href, 'pop'); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-try]'); if (b) return tell({ type: 'try', board: b.dataset.try, doc: framed ? BOARDS[b.dataset.try]() : undefined });
+  const c = e.target.closest('[data-copy]'); if (c) return copy(c);
   const a = e.target.closest('a[href]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; const u = new URL(a.href);
   if (!u.href.startsWith(root.href)) { if (game) { e.preventDefault(); tell({ type: 'link', url: u.href }); } return; }
   if (!/(\.html|\/)$/.test(u.pathname)) return; e.preventDefault(); if (a.getAttribute('href')[0] === '#') return show(a.getAttribute('href').slice(1)); go(u.href);
 });
+/* ---- files to copy: the game has the clipboard, and a website asks the browser ---- */
+async function copy(b) {
+  const code = b.closest('.listing').querySelector('code'), text = code.textContent; let ok = game;
+  if (game) tell({ type: 'copy', name: b.dataset.copy, text });
+  else try { await navigator.clipboard.writeText(text); ok = true; } catch { getSelection().selectAllChildren(code); ok = document.execCommand('copy'); }
+  b.textContent = ok ? 'Copied' : 'Press Ctrl C'; b.classList.toggle('done', ok); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+}
+
+/* ---- a controller in the game: the stick scrolls, the D-pad picks, the bumpers turn the page ---- */
+let picked = null;
+function pad(m) {
+  const main = $('#main'), box = main.getBoundingClientRect(), inside = picked?.closest('.listing pre');
+  if (m.by) (inside || main).scrollTop += m.by;
+  if (m.page) { const i = pages.findIndex(a => a.dataset.url === here), to = pages[Math.max(0, Math.min(pages.length - 1, i + m.page))]; if (to && to.dataset.url !== here) go(to.href); }
+  if (m.pick) {
+    const all = [...document.querySelectorAll('#view a[href], #view button, #view pre[tabindex], #view canvas[tabindex], #view g[role]')].filter(e => e.getClientRects().length);
+    const at = e => { const r = e.getBoundingClientRect(); return r.bottom > box.top && r.top < box.bottom; };
+    let i = picked && at(picked) ? all.indexOf(picked) + m.pick : m.pick > 0 ? all.findIndex(at) : all.findLastIndex(at);
+    if (i < 0 || !all[i] || !at(all[i]) && Math.abs(all[i].getBoundingClientRect().top - box.top) > box.height * 1.6) main.scrollTop += m.pick * box.height * .6;
+    if (all[i]) { picked?.classList.remove('picked'); picked = all[i]; picked.classList.add('picked'); picked.focus({ preventScroll: true }); picked.scrollIntoView({ block: 'nearest' }); }
+  }
+  if (m.press && picked?.isConnected) { if (picked.tagName === 'PRE') copy(picked.closest('.listing').querySelector('.copy')); else picked.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }
+}
 $('#back').onclick = back;
 $('#open').onclick = () => { const on = document.body.classList.toggle('contents'); $('#open').setAttribute('aria-expanded', on); };
 
@@ -116,7 +141,7 @@ addEventListener('keydown', e => { if (e.target.closest?.('input') && e.key !== 
 
 /* ---- what the game may ask ---- */
 window.tapeout = { receive(text) { const m = typeof text === 'string' ? JSON.parse(text) : text;
-  if (m.type === 'go') go(new URL(m.page, root)); else if (m.type === 'back') back(); else if (m.type === 'search') { document.body.classList.add('contents'); q.value = m.text || ''; hits(); q.focus(); }
+  if (m.type === 'go') go(new URL(m.page, root)); else if (m.type === 'back') back(); else if (m.type === 'pad') pad(m); else if (m.type === 'search') { document.body.classList.add('contents'); q.value = m.text || ''; hits(); q.focus(); }
   else if (m.type === 'settings') { if (m.still !== undefined) { set.requested = m.still; set.still = m.still || calm.matches; if (set.still) document.getAnimations().forEach(a => a.finish()); } if (LOOKS[m.look]) set.look = m.look; if (m.scale) document.documentElement.style.zoom = m.scale; if (m.read) { seen = new Set(m.read); seen.add(here); dots(); } } } };
 addEventListener('message', e => { if (framed && e.source === parent && e.data?.tapeout) tapeout.receive(e.data.tapeout); });
 

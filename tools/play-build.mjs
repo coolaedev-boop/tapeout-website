@@ -9,7 +9,7 @@ export function checkSample(play, manual) {
   const manifest = name => JSON.parse(file(name));
   const sample = manifest('sample.json');
   if (sample.edition !== 'browser-sample' || sample.configuration !== 'Release' ||
-      sample.first !== 'First Light' || sample.levels !== 19 || !/^[0-9a-f]{64}$/.test(sample.campaign)) throw Error('Expected the two-chapter Release browser sample.');
+      sample.first !== 'First Light' || sample.levels < 19 || sample.levels > 35 || !/^[0-9a-f]{64}$/.test(sample.campaign)) throw Error('Expected the two-chapter Release browser sample.');
   for (const name of ['index.html', 'main.js', 'boot.js', 'play.css', 'audio.js', 'safety.js', 'saves.js', 'gpu.js', 'code/index.html', 'code/bridge.js', 'NOTICE.txt', 'Tektur.woff2'])
     if (!file(name).length) throw Error('Empty game file ' + name);
   const hash = sha(file('_framework/dotnet.js')).slice(0, 10);

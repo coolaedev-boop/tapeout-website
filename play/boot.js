@@ -1,4 +1,5 @@
 // Keep the error surface independent of .NET and graphics initialization.
+if (self !== top) document.documentElement.classList.add('embedded');
 const loading = document.getElementById('loading'), retry = document.getElementById('retry');
 let finished = false, timer;
 const waiting = () => {

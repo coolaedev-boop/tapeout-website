@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A jumper on your own processor · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html" aria-current="page"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/jumper.html">
+<h1 id="a-jumper-on-your-own-processor-hop">A jumper on your own processor: Hop</h1>
+<p>Hop is a jumper with a title, three rooms, coins and slimes. Its processor has 24 instructions that you made up, and the game is written in a language that you made up as well.</p>
+<p>You have made <a href="first-game.html">your first game</a> before this one, and you know the <a href="scenes.html">Scene layout</a>.</p>
+<p>To see where this goes, open <strong>Projects → Things to try → Examples → Hop</strong> and press Play. Left and right run, and A jumps. You can also take it apart while you read.</p>
+<h2 id="console">Begin with a console</h2>
+<p>Open <strong>Title Screen</strong> in the Examples and save it as <em>Hop</em>. It has everything a small console needs: a screen with a map, four figures and letters, a sound player, and a Tapeout-8 processor. You change three things: the processor, the room for maps, and everything the player sees and hears.</p>
+<p>Four signals join the processor to the console. Keep their names, and you can put any processor there.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Bits</th>
+<th>What it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read</strong></td>
+<td>8, in</td>
+<td>What the picked door says</td>
+</tr>
+<tr>
+<td><strong>At</strong></td>
+<td>8, out</td>
+<td>The address</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>8, out</td>
+<td>The number to write</td>
+</tr>
+<tr>
+<td><strong>Write</strong></td>
+<td>1, out</td>
+<td>On when an address from 240 to 255 is written</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="processor">Build the processor</h2>
+<p>Tapeout-8 has 256 lines of program and four drawers. Hop needs more. Open the chip <strong>Computer</strong> and build this one in it. <a href="computer.html">Build a computer</a> shows an order that works. It does one instruction each clock.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Size</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ROM</strong></td>
+<td>1,024 × 18</td>
+<td>The program</td>
+</tr>
+<tr>
+<td><strong>RAM</strong></td>
+<td>256 × 8</td>
+<td>The scene and the numbers of the game</td>
+</tr>
+<tr>
+<td><strong>Registers</strong></td>
+<td>8 × 8, two reads</td>
+<td>The drawers R0 to R7</td>
+</tr>
+<tr>
+<td><strong>Ways back</strong></td>
+<td>8 × 10</td>
+<td>Where each <code>CALL</code> has to go back to</td>
+</tr>
+<tr>
+<td><strong>PC</strong></td>
+<td>10 bits</td>
+<td>The line that runs now</td>
+</tr>
+<tr>
+<td><strong>Pile</strong></td>
+<td>3 bits</td>
+<td>How many ways back are in use</td>
+</tr>
+<tr>
+<td><strong>Zero</strong>, <strong>Low</strong></td>
+<td>1 bit each</td>
+<td>The last answer was zero. The first number was smaller</td>
+</tr>
+<tr>
+<td><strong>Halted</strong></td>
+<td>1 bit</td>
+<td>On after <code>HALT</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>An instruction has 18 bits. The top five say what to do, the next three pick the drawer <strong>rd</strong>, and the next three pick <strong>rs</strong>. The lowest ten are a line of the program. Their lowest eight are a number or an address.</p>
+<ul>
+<li><strong>Second number.</strong> <code>LDI</code>, <code>ADDI</code> and <code>CMPI</code> take the eight bits. All others take the drawer rs.</li>
+<li><strong>Adder.</strong> One adder is enough. For <code>SUB</code>, <code>CMP</code> and <code>CMPI</code>, turn every bit of the second number around and put 1 into <strong>Cin</strong>. If <strong>Cout</strong> is then 0, the first number was smaller.</li>
+<li><strong>Zero</strong> listens to <code>ADD</code>, <code>SUB</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>ADDI</code>, <code>CMP</code>, <code>CMPI</code> and <code>HALF</code>. <strong>Low</strong> listens to <code>SUB</code>, <code>CMP</code> and <code>CMPI</code>.</li>
+<li><strong>Address.</strong> <code>LD</code> and <code>ST</code> take the eight bits. <code>LDR</code> and <code>STR</code> take the drawer rs. If the top four bits are all 1, it is a door: read from <strong>Read</strong> and switch on <strong>Write</strong>. If not, use the RAM.</li>
+<li><strong><code>CALL</code></strong> writes the next line into Ways back at Pile, and Pile goes up by one. <strong><code>RET</code></strong> takes Pile down by one and goes to the line it finds there. A routine may call another, up to eight deep.</li>
+<li><strong><code>JZ</code>, <code>JNZ</code>, <code>JL</code> and <code>JNL</code></strong> jump only if Zero or Low is right. All other lines go on with PC plus one.</li>
+</ul>
+<h2 id="instructions">Tell the editor</h2>
+<p>In <strong>Code</strong>, choose <strong>Your own instruction set</strong> and write this into <code>machine.isa</code>. The words behind each <code>;</code> are the help you see while you type.</p>
+<div class="listing"><div class="file"><b>machine.isa</b><button class="copy" data-copy="machine.isa">Copy</button></div><pre tabindex="0" aria-label="machine.isa"><code class="language-text">name Hop
+word 18
+registers R0 R1 R2 R3 R4 R5 R6 R7
+
+; Each field is its lowest bit and its width.
+field op   13 5
+field rd   10 3
+field rs   7 3
+field imm  0 10
+
+; Instruction, opcode, operands. Put -&gt; before a target that is a distance.
+NOP  0x0                    ; Nothing
+LDI  0x1  rd, imm           ; Put a number in a drawer
+ADD  0x2  rd, rs            ; Add
+SUB  0x3  rd, rs            ; Subtract. Low says that the first was smaller
+AND  0x4  rd, rs            ; AND, bit by bit
+OR   0x5  rd, rs            ; OR, bit by bit
+XOR  0x6  rd, rs            ; XOR, bit by bit
+ADDI 0x7  rd, imm           ; Add a number
+LD   0x8  rd, imm           ; Read from memory
+ST   0x9  rd, imm           ; Write to memory
+LDR  0xA  rd, rs            ; Read from the address in a drawer
+STR  0xB  rd, rs            ; Write to the address in a drawer
+JMP  0xC  target            ; Go to a label
+JZ   0xD  target            ; Go there if the last answer was zero
+JNZ  0xE  target            ; Go there if it was not zero
+HALT 0xF                    ; Stop
+CALL 0x10 target            ; Go to a routine and remember the way back
+RET  0x11                   ; Go back
+MOV  0x12 rd, rs            ; Copy a drawer
+CMP  0x13 rd, rs            ; Compare: subtract, but keep only Zero and Low
+CMPI 0x14 rd, imm           ; Compare with a number
+JL   0x15 target            ; Go there if the first was smaller
+JNL  0x16 target            ; Go there if it was not smaller
+HALF 0x17 rd                ; Half of it, without the rest
+</code></pre></div>
+<p>Now press <strong>Test this machine</strong>. Tapeout tries every instruction on a copy of your board and tells you what each one did. If one is wrong, look at its line in the list above.</p>
+<h2 id="words">Make up your words</h2>
+<p>Choose <strong>My language</strong>. These words go into <code>my.lang</code>. Each one says what it looks like, what it does, and which instructions it becomes.</p>
+<div class="listing"><div class="file"><b>my.lang</b><button class="copy" data-copy="my.lang">Copy</button></div><pre tabindex="0" aria-label="my.lang"><code class="language-text">; Words for Hop. They use the drawers R0 and R1. R7 counts for repeat.
+
+word &quot;put&quot; {place: name} {n: value}
+    look blue
+    help &quot;Put a number in a place.&quot;
+    LDI R0, {n}
+    ST R0, {place}
+
+word &quot;copy&quot; {from: name} &quot;to&quot; {place: name}
+    look blue
+    help &quot;Copy one place to another.&quot;
+    LD R0, {from}
+    ST R0, {place}
+
+word &quot;give&quot; {n: value} &quot;to&quot; {place: name}
+    look blue
+    help &quot;Add a number. 255 is one less.&quot;
+    LD R0, {place}
+    ADDI R0, {n}
+    ST R0, {place}
+
+word &quot;take&quot; {other: name} &quot;from&quot; {place: name}
+    look blue
+    help &quot;Subtract one place from another.&quot;
+    LD R0, {place}
+    LD R1, {other}
+    SUB R0, R1
+    ST R0, {place}
+
+word &quot;eighth&quot; &quot;of&quot; {from: name} &quot;to&quot; {place: name}
+    look blue
+    help &quot;Divide by eight.&quot;
+    LD R0, {from}
+    HALF R0
+    HALF R0
+    HALF R0
+    ST R0, {place}
+
+word &quot;fetch&quot; {place: name}
+    look blue
+    help &quot;Read the next number of the list.&quot;
+    LD R1, list
+    LDR R0, R1
+    ST R0, {place}
+    ADDI R1, 1
+    ST R1, list
+
+word &quot;when&quot; {place: name} &quot;is&quot; {n: value} {body: lines} &quot;end&quot;
+    look gold
+    help &quot;Do these lines when a place holds this number.&quot;
+    LD R0, {place}
+    CMPI R0, {n}
+    JNZ skip
+    {body}
+skip:
+
+word &quot;unless&quot; {place: name} &quot;is&quot; {n: value} {body: lines} &quot;end&quot;
+    look gold
+    help &quot;Do these lines when a place holds another number.&quot;
+    LD R0, {place}
+    CMPI R0, {n}
+    JZ skip
+    {body}
+skip:
+
+word &quot;if&quot; {place: name} &quot;under&quot; {n: value} {body: lines} &quot;end&quot;
+    look gold
+    help &quot;Do these lines when a place holds less than this.&quot;
+    LD R0, {place}
+    CMPI R0, {n}
+    JNL skip
+    {body}
+skip:
+
+word &quot;held&quot; {button: value} {body: lines} &quot;end&quot;
+    look gold
+    help &quot;Do these lines while a button is down.&quot;
+    LD R0, buttons
+    LDI R1, {button}
+    AND R0, R1
+    JZ skip
+    {body}
+skip:
+
+word &quot;near&quot; {one: name} {two: name} {body: lines} &quot;end&quot;
+    look gold
+    help &quot;Do these lines when two places are less than 7 dots apart.&quot;
+    LD R0, {one}
+    LD R1, {two}
+    SUB R0, R1
+    ADDI R0, 6
+    CMPI R0, 13
+    JNL skip
+    {body}
+skip:
+
+word &quot;feel&quot; {across: value} {down: value}
+    look purple
+    help &quot;Find out what the map has at this dot of the hero, and add it to felt.&quot;
+    LD R0, hero_y
+    ADDI R0, {down}
+    LDI R1, 248
+    AND R0, R1
+    ADD R0, R0
+    ADD R0, R0
+    LD R1, hero_x
+    ADDI R1, {across}
+    HALF R1
+    HALF R1
+    HALF R1
+    OR R0, R1
+    ST R0, cell
+    LD R0, marks
+    LD R1, felt
+    OR R0, R1
+    ST R0, felt
+
+word &quot;has&quot; {mark: value} {body: lines} &quot;end&quot;
+    look purple
+    help &quot;Do these lines when the hero felt this mark.&quot;
+    LD R0, felt
+    LDI R1, {mark}
+    AND R0, R1
+    JZ skip
+    {body}
+skip:
+
+word &quot;forever&quot; {body: lines} &quot;end&quot;
+    look pink
+    help &quot;Do these lines again and again.&quot;
+top:
+    {body}
+    JMP top
+
+word &quot;repeat&quot; {place: name} {body: lines} &quot;end&quot;
+    look pink
+    help &quot;Do these lines as often as a place says. It counts down to 0.&quot;
+top:
+    LD R0, {place}
+    ADDI R0, 0
+    JZ out
+    ADDI R0, 255
+    ST R0, {place}
+    {body}
+    JMP top
+out:
+
+word &quot;routine&quot; {called: name} {body: lines} &quot;done&quot;
+    look red
+    help &quot;Lines with a name. Do them with do.&quot;
+{called}:
+    {body}
+    RET
+
+word &quot;do&quot; {called: name}
+    look red
+    help &quot;Do the lines of a routine, and then go on here.&quot;
+    CALL {called}
+
+word &quot;goto&quot; {place: name}
+    look red
+    help &quot;Go on somewhere else.&quot;
+    JMP {place}
+
+word &quot;next&quot; &quot;picture&quot;
+    look teal
+    help &quot;Wait until the screen begins its next picture.&quot;
+    LD R0, frame
+same:
+    LD R1, frame
+    SUB R1, R0
+    JZ same
+
+word &quot;sound&quot; {number: value}
+    look teal
+    help &quot;Play a tune for a moment.&quot;
+    LDI R0, {number}
+    ST R0, tune
+    LDI R0, 28
+    ST R0, hush
+
+word &quot;at&quot; {place: value}
+    look teal
+    help &quot;Choose where the next letter goes. The screen has 8 rows of 8.&quot;
+    LDI R0, {place}
+    ST R0, cell
+
+word &quot;type&quot; {picture: value}
+    look teal
+    help &quot;Write one letter. The next one goes beside it.&quot;
+    LDI R0, {picture}
+    ST R0, letter
+
+; Numbers with a name.
+word &quot;left&quot;
+    gives 1
+word &quot;right&quot;
+    gives 2
+word &quot;jump&quot;
+    gives 16
+word &quot;wall&quot;
+    gives 1
+word &quot;spike&quot;
+    gives 2
+word &quot;flag&quot;
+    gives 8
+
+; The pictures of the letters begin at 28.
+word &quot;A&quot;
+    gives 28
+word &quot;E&quot;
+    gives 32
+word &quot;G&quot;
+    gives 34
+word &quot;I&quot;
+    gives 36
+word &quot;M&quot;
+    gives 40
+word &quot;N&quot;
+    gives 41
+word &quot;O&quot;
+    gives 42
+word &quot;R&quot;
+    gives 45
+word &quot;U&quot;
+    gives 48
+word &quot;V&quot;
+    gives 49
+word &quot;W&quot;
+    gives 50
+word &quot;Y&quot;
+    gives 52
+
+try put coins 7 gives 180 = 7
+try give 2 to coins gives 180 = 2
+</code></pre></div>
+<p>Choose <strong>Try my words</strong> in the More menu. The two lines at the end are the tries.</p>
+<div class="admonition note">
+<p class="admonition-title">Words and instructions share one page</p>
+<p>An instruction like <code>ADD</code> still works between your words. So do not give a word the name of an instruction. That is why this language says <code>give 1 to coins</code> and not <code>add</code>.</p>
+</div>
+<h2 id="maps">Room for more maps</h2>
+<p>Title Screen has one map of 256 cells. For three rooms, the console has to know which one to show.</p>
+<ol>
+<li>Give the memory <strong>Map</strong> two more address bits. It now has room for four maps.</li>
+<li>Add a register <strong>Room</strong> with two bits. Its output goes to the two new address bits, on both reads of the map.</li>
+<li>When <strong>letter</strong> is written while <strong>cell</strong> is 128 or more, the lowest two bits of the value go into Room. The letters use only the cells 0 to 63, so this door was free.</li>
+</ol>
+<p>Now make three maps in <strong>Scene → Game map</strong>, each 32 across and 8 down, one behind the other. Each sign is one cell. A dot is empty, and <code>a</code> to <code>d</code> are the pictures 10 to 13.</p>
+<div class="listing"><div class="file"><b>room1.map</b><button class="copy" data-copy="room1.map">Copy</button></div><pre tabindex="0" aria-label="room1.map"><code class="language-text">................................
+..9.......9.......9.......9.....
+.....9.......9........9......9..
+................................
+..........33..........33........
+......33................33......
+.a.....b......c...b.a.......b..d
+1111111111111111111..11111111111
+</code></pre></div>
+<div class="listing"><div class="file"><b>room2.map</b><button class="copy" data-copy="room2.map">Copy</button></div><pre tabindex="0" aria-label="room2.map"><code class="language-text">................................
+....9.........9.......9.......9.
+.9.......9.........9......9.....
+................................
+.............33.................
+................................
+..b...b.........c....a........bd
+11111111..111111111111..11111111
+</code></pre></div>
+<div class="listing"><div class="file"><b>room3.map</b><button class="copy" data-copy="room3.map">Copy</button></div><pre tabindex="0" aria-label="room3.map"><code class="language-text">................................
+.9.......9.......9........9.....
+.....9......9.........9......9..
+................................
+................................
+......3.....333........3........
+....3.3.....333...c....3..c....d
+11111111111111111111111111111111
+</code></pre></div>
+<h2 id="pictures">Pictures, marks and sounds</h2>
+<p>The pictures 1 to 12 and the letters are there already. Draw five more in <strong>Art</strong>: 13 is a flag, 14 a heart, 15 and 16 the slime, and 17 the hero when it hurts. <code>a</code> to <code>f</code> are the colors 10 to 15.</p>
+<div class="listing"><div class="file"><b>pictures 13 to 17</b><button class="copy" data-copy="pictures 13 to 17">Copy</button></div><pre tabindex="0" aria-label="pictures 13 to 17"><code class="language-text">.7......  ........  ........  ........  ..8888..
+.7888...  .88.88..  ........  ........  .888888.
+.788888.  8888888.  ..dddd..  ........  ..1ff1f.
+.7888...  8888888.  .dddddd.  ..dddd..  ..f11f..
+.7......  .88888..  dd7dd7dd  .d7dd7d.  f888888f
+.7......  ..888...  dd1dd1dd  dd1dd1dd  .fccccf.
+.7......  ...8....  dddddddd  dddddddd  ..c..c..
+.7......  ........  dddddddd  dddddddd  .5....5.
+</code></pre></div>
+<p>In <strong>Marks</strong>, give picture 13 the fourth mark and call it <em>flag</em>. Wall, hurts and coin are the first three.</p>
+<p><code>theme.tune</code> is there already. Add four short tunes behind it, in this order. Each has 16 steps and three voices, and a voice without a line is silent. A note that comes again is held, and – is an empty step.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tune</th>
+<th>Number</th>
+<th>Voice</th>
+<th>Notes from step 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jump.tune</code></td>
+<td>2</td>
+<td>1</td>
+<td>G4 D5</td>
+</tr>
+<tr>
+<td><code>coin.tune</code></td>
+<td>3</td>
+<td>1</td>
+<td>G5 C6 C6</td>
+</tr>
+<tr>
+<td><code>ouch.tune</code></td>
+<td>4</td>
+<td>1</td>
+<td>F4 C4 C4</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Hiss</td>
+<td>N9 N9</td>
+</tr>
+<tr>
+<td><code>flag.tune</code></td>
+<td>5</td>
+<td>1</td>
+<td>C5 E5 G5 C6 C6 C6</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>2</td>
+<td>– – – C5 C5 C5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="places">Places in the RAM</h2>
+<p>The game reads where the slime walks and where the coins are. Each room has eight numbers: from where to where the slime walks, and then across and down for three coins. In <strong>Memory</strong>, make a file called <code>places.words</code> at 88, 24 words long, and write these into it. The 88 is hexadecimal, like every address there.</p>
+<div class="listing"><div class="file"><b>places.words</b><button class="copy" data-copy="places.words">Copy</button></div><pre tabindex="0" aria-label="places.words"><code class="language-text">64, 96, 52, 32, 84, 24, 156, 32,
+200, 216, 72, 32, 108, 24, 180, 32,
+56, 88, 48, 28, 144, 28, 184, 24
+</code></pre></div>
+<p>The game itself remembers only 25 numbers. They lie from A8 on, where the title keeps its tracks. That is fine, because the title and the game never run together. Give them their names in <code>machine.json</code>:</p>
+<div class="listing"><div class="file"><b>machine.json</b><button class="copy" data-copy="machine.json">Copy</button></div><pre tabindex="0" aria-label="machine.json"><code class="language-json">{
+  &quot;devices&quot;: {
+    &quot;doors&quot;: &quot;0xF0&quot;, &quot;buttons&quot;: &quot;0xF0&quot;, &quot;frame&quot;: &quot;0xF1&quot;, &quot;marks&quot;: &quot;0xF2&quot;, &quot;dice&quot;: &quot;0xF3&quot;,
+    &quot;hero_across&quot;: &quot;0xF0&quot;, &quot;hero_down&quot;: &quot;0xF1&quot;, &quot;hero_picture&quot;: &quot;0xF2&quot;,
+    &quot;slime_across&quot;: &quot;0xF3&quot;, &quot;slime_down&quot;: &quot;0xF4&quot;, &quot;slime_picture&quot;: &quot;0xF5&quot;,
+    &quot;coin_across&quot;: &quot;0xF6&quot;, &quot;coin_down&quot;: &quot;0xF7&quot;, &quot;coin_picture&quot;: &quot;0xF8&quot;,
+    &quot;scroll&quot;: &quot;0xFC&quot;, &quot;cell&quot;: &quot;0xFD&quot;, &quot;letter&quot;: &quot;0xFE&quot;, &quot;tune&quot;: &quot;0xFF&quot;,
+
+    &quot;hero_x&quot;: &quot;0xA8&quot;, &quot;hero_y&quot;: &quot;0xA9&quot;, &quot;air&quot;: &quot;0xAA&quot;, &quot;landed&quot;: &quot;0xAB&quot;, &quot;moving&quot;: &quot;0xAC&quot;,
+    &quot;slime_x&quot;: &quot;0xAD&quot;, &quot;slime_way&quot;: &quot;0xAE&quot;, &quot;slime_from&quot;: &quot;0xAF&quot;, &quot;slime_to&quot;: &quot;0xB0&quot;,
+    &quot;coin_x&quot;: &quot;0xB1&quot;, &quot;coin_y&quot;: &quot;0xB2&quot;, &quot;coins_left&quot;: &quot;0xB3&quot;, &quot;coins&quot;: &quot;0xB4&quot;,
+    &quot;room&quot;: &quot;0xB5&quot;, &quot;lives&quot;: &quot;0xB6&quot;, &quot;view&quot;: &quot;0xB7&quot;, &quot;felt&quot;: &quot;0xB8&quot;, &quot;event&quot;: &quot;0xB9&quot;,
+    &quot;hush&quot;: &quot;0xBA&quot;, &quot;list&quot;: &quot;0xBB&quot;, &quot;count&quot;: &quot;0xBC&quot;, &quot;speed&quot;: &quot;0xBD&quot;, &quot;walk&quot;: &quot;0xBE&quot;, &quot;place&quot;: &quot;0xBF&quot;,
+    &quot;slime_y&quot;: &quot;0xC0&quot;
+  }
+}
+</code></pre></div>
+<h2 id="title">The title</h2>
+<p>Make the scene <code>title.scene</code> 150 frames long, with these things in it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Where and when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Figure</strong> hero</td>
+<td>At frame 0 at −8 across and 48 down, at frame 100 at 28 across. Until 100 it shows <code>hero.move</code>, then picture 7</td>
+</tr>
+<tr>
+<td><strong>Map</strong> <code>room1.map</code></td>
+<td>From frame 130 on it slides to 88</td>
+</tr>
+<tr>
+<td><strong>Text</strong> HOP</td>
+<td>Column 2, row 1, from frame 20</td>
+</tr>
+<tr>
+<td><strong>Text</strong> PRESS A</td>
+<td>Column 0, row 3, from frame 60, and it blinks every 20 frames</td>
+</tr>
+<tr>
+<td><strong>Tune</strong> <code>theme.tune</code></td>
+<td>From the first frame to the last</td>
+</tr>
+<tr>
+<td><strong>Wait</strong> for A</td>
+<td>At frame 148</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="game">The game</h2>
+<p>Write <code>opening:</code> as the first line of <code>main.own</code>. Insert the routine <strong>Play a scene</strong> below it. At its end, the line <code>over:</code> says that your game goes on there. Replace that line and everything below it with the game:</p>
+<div class="listing"><div class="file"><b>main.own</b><button class="copy" data-copy="main.own">Copy</button></div><pre tabindex="0" aria-label="main.own"><code class="language-text">; ---- The game begins ----
+over:
+    put tune 0
+    put hush 0
+    put lives 3
+    put coins 0
+    put room 0
+    do wipe
+
+new_room:
+    put cell 128            ; this cell is the door for the room
+    copy room to letter
+    put list places         ; each room has 8 numbers in places.words
+    copy room to count
+    repeat count
+        give 8 to list
+    end
+    fetch slime_from
+    fetch slime_to
+    put coins_left 3
+    do next_coin
+
+new_life:
+    put hero_x 8
+    put hero_y 48
+    put air 32
+    put landed 0
+    put event 0
+    copy slime_from to slime_x
+    put slime_y 48
+    put slime_way 1
+    do score
+
+    forever
+        do walks
+        do jumps
+        do slime_walks
+        next picture
+        do show
+        do touches
+        unless hush is 0
+            give 255 to hush
+            when hush is 0
+                put tune 0
+            end
+        end
+        when event is 1
+            goto hurt
+        end
+        when event is 2
+            goto through
+        end
+    end
+
+hurt:
+    sound 4
+    give 255 to lives
+    do score
+    put hero_picture 17
+    put count 50
+    repeat count
+        next picture
+    end
+    put tune 0
+    unless lives is 0
+        goto new_life
+    end
+    at 26
+    type G
+    type A
+    type M
+    type E
+    at 34
+    type O
+    type V
+    type E
+    type R
+    goto the_end
+
+through:
+    sound 5
+    put count 70
+    repeat count
+        next picture
+    end
+    put tune 0
+    give 1 to room
+    unless room is 3
+        goto new_room
+    end
+    at 26
+    type Y
+    type O
+    type U
+    at 34
+    type W
+    type I
+    type N
+
+the_end:
+    next picture
+    held jump
+        put scroll 0
+        put cell 128
+        put letter 0        ; the title needs the first room
+        do wipe
+        goto opening
+    end
+    goto the_end
+
+; ---- The hero ----
+
+routine walks
+    put moving 0
+    held left
+        put moving 1
+        when hero_x is 0
+            goto no_left
+        end
+        put felt 0
+        feel 255 1
+        feel 255 6
+        has wall
+            goto no_left
+        end
+        give 255 to hero_x
+no_left:
+    end
+    held right
+        put moving 1
+        when hero_x is 247
+            goto no_right
+        end
+        put felt 0
+        feel 8 1
+        feel 8 6
+        has wall
+            goto no_right
+        end
+        give 1 to hero_x
+no_right:
+    end
+done
+
+; air counts from 8 to 47. An eighth of it is the speed: 1 and 2 go up, 3 waits, 4 and 5 go down.
+routine jumps
+    held jump
+        when landed is 1
+            put air 8
+            sound 2
+        end
+    end
+    put landed 0
+    eighth of air to speed
+    if speed under 3
+        put count 3
+        take speed from count
+        repeat count
+            do one_up
+        end
+        goto flown
+    end
+    copy speed to count
+    give 253 to count
+    repeat count
+        do one_down
+    end
+flown:
+    if air under 47
+        give 1 to air
+    end
+done
+
+routine one_up
+    put felt 0
+    feel 1 255
+    feel 6 255
+    has wall
+        put air 24
+        goto bumped
+    end
+    give 255 to hero_y
+bumped:
+done
+
+routine one_down
+    put felt 0
+    feel 1 8
+    feel 6 8
+    has wall
+        put air 32
+        put landed 1
+        goto stands
+    end
+    give 1 to hero_y
+stands:
+done
+
+; ---- The others ----
+
+routine slime_walks
+    LD R0, frame            ; every second picture
+    LDI R1, 1
+    AND R0, R1
+    JZ slime_rests
+    take slime_way from slime_x
+    LD R0, slime_x
+    LD R1, slime_from
+    CMP R0, R1
+    JNZ not_first
+    put slime_way 255
+not_first:
+    LD R0, slime_x
+    LD R1, slime_to
+    CMP R0, R1
+    JNZ slime_rests
+    put slime_way 1
+slime_rests:
+done
+
+routine next_coin
+    put coin_y 128          ; out of sight
+    when coins_left is 0
+        goto no_coin
+    end
+    fetch coin_x
+    fetch coin_y
+no_coin:
+done
+
+routine touches
+    put felt 0
+    feel 4 4
+    has spike
+        put event 1
+    end
+    has flag
+        put event 2
+    end
+    LD R0, hero_y           ; under the screen
+    CMPI R0, 64
+    JL not_fallen
+    put event 1
+not_fallen:
+    near hero_x slime_x
+        near hero_y slime_y
+            put event 1
+            unless speed is 5   ; not falling fast, so the slime wins
+                goto slimed
+            end
+            put event 0
+            put slime_y 128     ; hop!
+            put air 8
+            sound 3
+slimed:
+        end
+    end
+    near hero_x coin_x
+        near hero_y coin_y
+            sound 3
+            give 1 to coins
+            give 255 to coins_left
+            do next_coin
+            do score
+        end
+    end
+done
+
+; ---- The screen ----
+
+routine show
+    put view 0
+    unless hero_x is 28
+        if hero_x under 28
+            goto seen
+        end
+    end
+    copy hero_x to view
+    give 228 to view
+    if view under 192
+        goto seen
+    end
+    put view 192
+seen:
+    copy view to scroll
+    copy hero_x to place
+    take view from place
+    copy place to hero_across
+    copy hero_y to hero_down
+    copy slime_x to place
+    take view from place
+    copy place to slime_across
+    copy slime_y to slime_down
+    copy coin_x to place
+    take view from place
+    copy place to coin_across
+    copy coin_y to coin_down
+    put coin_picture 4
+    copy frame to place
+    eighth of place to walk
+    LD R0, walk
+    LDI R1, 1
+    AND R0, R1
+    ST R0, walk
+    ADDI R0, 15
+    ST R0, slime_picture
+    put hero_picture 7
+    when landed is 1
+        put hero_picture 5
+        when moving is 1
+            LD R0, walk
+            ADDI R0, 5
+            ST R0, hero_picture
+        end
+    end
+done
+
+routine score
+    at 0
+    copy lives to count
+    repeat count
+        type 14
+    end
+    type 0
+    type 0
+    type 0
+    at 6
+    type 4
+    LD R0, coins
+    ADDI R0, 54
+    ST R0, letter
+done
+
+routine wipe
+    put slime_down 128      ; out of sight
+    put coin_down 128
+    at 0
+    put count 64
+    repeat count
+        type 0
+    end
+done
+</code></pre></div>
+<h2 id="play">Play it</h2>
+<p>Press <kbd>Ctrl</kbd> <kbd>Enter</kbd> to build, and open <strong>Logic → Play</strong>.</p>
+<ul>
+<li><strong>Keyboard only:</strong> left and right arrow run, and <kbd>A</kbd> jumps.</li>
+<li><strong>Controller:</strong> the D-pad or the left stick runs, and <strong>A</strong> jumps.</li>
+</ul>
+<p>Take the coins, jump on the slimes from above, and touch the flag. You have three hearts.</p>
+<h2 id="how">How it works</h2>
+<ul>
+<li><strong>One number makes a jump.</strong> <code>air</code> counts from 8 to 47, once each picture. An eighth of it is the speed: first two dots up, then one, then none, then one down, then two.</li>
+<li><strong>One dot at a time.</strong> <code>one_up</code> and <code>one_down</code> move the hero by one dot and look first. So the hero never sticks in a wall.</li>
+<li><strong><code>feel</code> asks the map.</strong> It writes the cell under a dot of the hero into <strong>cell</strong>, and <strong>marks</strong> answers with what is there.</li>
+<li><strong>The hero stays in the middle.</strong> <code>view</code> is the hero minus 28, but never less than 0 or more than 192. Everything else on the screen is drawn minus <code>view</code>.</li>
+<li><strong>A coin that is out of sight</strong> has 128 as its place down. The next one comes when you take it.</li>
+</ul>
+<h2 id="change">Change it</h2>
+<ul>
+<li>Give yourself five hearts.</li>
+<li>Let the slime walk every picture instead of every second one.</li>
+<li>Make a fourth map, and change <code>unless room is 3</code> to 4. Add eight numbers to <code>places.words</code>.</li>
+<li>Make up a word <code>twice</code> that does its lines two times.</li>
+</ul>
+<p>Next: <a href="bigger-game.html">a larger game in C</a>.</p>
+</article>
+<footer class="turn"><a href="first-game.html"><small>Back</small>Your first game</a><a class="next" href="bigger-game.html"><small>Next</small>A larger game in C</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#console">Begin with a console</a>
+<a href="#processor">Build the processor</a>
+<a href="#instructions">Tell the editor</a>
+<a href="#words">Make up your words</a>
+<a href="#maps">Room for more maps</a>
+<a href="#pictures">Pictures, marks and sounds</a>
+<a href="#places">Places in the RAM</a>
+<a href="#title">The title</a>
+<a href="#game">The game</a>
+<a href="#play">Play it</a>
+<a href="#how">How it works</a>
+<a href="#change">Change it</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

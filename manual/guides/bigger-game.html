@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A larger game in C · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html" aria-current="page"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/bigger-game.html">
+<h1 id="a-larger-game-in-c-vault">A larger game in C: Vault</h1>
+<p>Vault is an adventure with sixteen rooms, a sword, keys, locks, monsters and a king. It is written in C and runs on a console with a RISC-V processor.</p>
+<p>You can read this page after <a href="jumper.html">Hop</a>. The console, the title and the maps work in the same way, so here is mostly what is new.</p>
+<p>To see where this goes, open <strong>Projects → Things to try → Examples → Vault</strong> and press Play. The arrows walk, and A swings the sword when you have found it.</p>
+<h2 id="console">Put a RISC-V into the console</h2>
+<p>Begin with your <em>Hop</em>, or with a copy of the example, and save it as <em>Vault</em>. You keep its screen, sound, pictures and the room for four maps.</p>
+<p>Then open <strong>RISC-V Starter Computer</strong>, under <strong>Computers</strong>. Bring these four signals out to lamps. Pick everything except the lamps and switches, and press <strong>Make chip</strong>. Each wire that crosses the edge is a pin of the new chip. Put it into the console in place of Computer.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Bits</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>At</strong></td>
+<td>8, out</td>
+<td>Bits 2 to 9 of the chip <strong>Address</strong></td>
+</tr>
+<tr>
+<td><strong>Outside</strong></td>
+<td>1, out</td>
+<td>Bit 28 of the chip <strong>Address</strong></td>
+</tr>
+<tr>
+<td><strong>Store</strong></td>
+<td>1, out</td>
+<td><strong>Store</strong> of the chip <strong>Decoder</strong></td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>8, out</td>
+<td>The lowest eight bits of the second read of <strong>Registers</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The console writes to a door when Store and Outside are both on. What a door says goes into <strong>Switches</strong>. So the first door is at address 0x10000000, and each next one is four further. Write that into <code>machine.json</code>:</p>
+<div class="listing"><div class="file"><b>machine.json</b><button class="copy" data-copy="machine.json">Copy</button></div><pre tabindex="0" aria-label="machine.json"><code class="language-json">{
+  &quot;devices&quot;: {
+    &quot;doors&quot;: &quot;0x10000000&quot;, &quot;buttons&quot;: &quot;0x10000000&quot;, &quot;frame&quot;: &quot;0x10000004&quot;, &quot;marks&quot;: &quot;0x10000008&quot;, &quot;dice&quot;: &quot;0x1000000C&quot;
+  }
+}
+</code></pre></div>
+<h2 id="pictures">Pictures</h2>
+<p>The hero, the heart and the slimes are there from Hop. Draw ten more: 18 wall, 19 water, 20 pebbles, 21 key, 22 lock, 23 sword, 24 sword upright, 25 bat, 26 king and 27 crown.</p>
+<div class="listing"><div class="file"><b>pictures 18 to 22</b><button class="copy" data-copy="pictures 18 to 22">Copy</button></div><pre tabindex="0" aria-label="pictures 18 to 22"><code class="language-text">66666661  cccccccc  ........  ........  .aaaaaa.
+6cccccc1  cc77cccc  ..1.....  .aaa....  a999999a
+6cccccc1  c7cc77cc  ........  a...a...  a991199a
+11111111  cccccccc  .....1..  a...aaaa  a991199a
+66616666  cccccccc  ........  a...a.a.  a999199a
+ccc16ccc  cccc77cc  .1......  .aaa..a.  a999199a
+ccc16ccc  cc77cc7c  ......1.  ........  a999999a
+11111111  cccccccc  ........  ........  .aaaaaa.
+</code></pre></div>
+<div class="listing"><div class="file"><b>pictures 23 to 27</b><button class="copy" data-copy="pictures 23 to 27">Copy</button></div><pre tabindex="0" aria-label="pictures 23 to 27"><code class="language-text">........  ...66...  ........  .a.aa.a.  ........
+........  ...77...  d......d  .aaaaaa.  a..aa..a
+........  ...77...  dd.dd.dd  .777777.  aa.aa.aa
+67777776  ...77...  ddddddcd  71177117  aaaaaaaa
+67777776  ...77...  ddd8d8dd  71177117  a8aaaa8a
+........  ...77...  .dddddd.  77777777  aaaaaaaa
+........  ...77...  ...dd...  77788777  .aaaaaa.
+........  ...66...  ........  7.7777.7  ........
+</code></pre></div>
+<p>In <strong>Marks</strong>, only the pictures 18 and 19 are walls. Take the marks of all others away.</p>
+<h2 id="maps">Sixteen rooms on four maps</h2>
+<p>A room is as large as the screen, 8 by 8 cells. Four rooms lie beside each other on one map, and there are four maps. So the number of a room says everything: divided by four it is the map, and the rest times 64 is the scroll.</p>
+<p>Here <code>#</code> is the wall, <code>~</code> the water, <code>,</code> the pebbles, and a dot is empty.</p>
+<div class="listing"><div class="file"><b>floor1.map</b><button class="copy" data-copy="floor1.map">Copy</button></div><pre tabindex="0" aria-label="floor1.map"><code class="language-text">################################
+#,.....##......##~....~##......#
+#......##.#..#.##......##......#
+#.................,....##......#
+#..,...................##......#
+#......##.#..#.##......##......#
+#.....,##......##~....~##......#
+###########..##############..###
+</code></pre></div>
+<div class="listing"><div class="file"><b>floor2.map</b><button class="copy" data-copy="floor2.map">Copy</button></div><pre tabindex="0" aria-label="floor2.map"><code class="language-text">###########..##############..###
+#......###....###......##......#
+#.~~...##......##..,...##.~..~.#
+#.~~.......,...##....#....~..~.#
+#....,.........##.#.......~..~.#
+#......##......##......##.....,#
+#......###....###......##......#
+###..##############..###########
+</code></pre></div>
+<div class="listing"><div class="file"><b>floor3.map</b><button class="copy" data-copy="floor3.map">Copy</button></div><pre tabindex="0" aria-label="floor3.map"><code class="language-text">###..##############..###########
+#......###....###......##..,...#
+#......##......##.~....##.#..#.#
+#.,............##..............#
+#..............##..............#
+#.~~~~.##......##....~.##.#..#.#
+#......###....###......##......#
+###########..##############..###
+</code></pre></div>
+<div class="listing"><div class="file"><b>floor4.map</b><button class="copy" data-copy="floor4.map">Copy</button></div><pre tabindex="0" aria-label="floor4.map"><code class="language-text">###########..##############..###
+#~~....##......##......##......#
+#~.....##.....,##.#....##......#
+#..........................##..#
+#..........................##..#
+#.....,##.~~~~.##....#.##......#
+#....,.##.~~~~.##......##......#
+################################
+</code></pre></div>
+<h2 id="sounds">Sounds</h2>
+<p><code>theme.tune</code> stays number 1. These come behind it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tune</th>
+<th>Number</th>
+<th>Voice</th>
+<th>Notes from step 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sword.tune</code></td>
+<td>2</td>
+<td>Hiss</td>
+<td>N12</td>
+</tr>
+<tr>
+<td><code>thing.tune</code></td>
+<td>3</td>
+<td>1</td>
+<td>E5 G5 C6</td>
+</tr>
+<tr>
+<td><code>ouch.tune</code></td>
+<td>4</td>
+<td>1</td>
+<td>E4 C4 C4</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Hiss</td>
+<td>N9 N9</td>
+</tr>
+<tr>
+<td><code>hit.tune</code></td>
+<td>5</td>
+<td>1</td>
+<td>D4</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Hiss</td>
+<td>N14</td>
+</tr>
+<tr>
+<td><code>vault.tune</code></td>
+<td>6</td>
+<td>1</td>
+<td>C4 – G4 – E4 – G4 – D4 – A4 – F4 – D4</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>2</td>
+<td>C5 C5 C5 C5 – – – – D5 D5 D5 D5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="title">The title</h2>
+<p><code>title.scene</code> is 180 frames long.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Where and when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Figure</strong> hero</td>
+<td>At frame 0 at 28 across and 64 down, at frame 100 at 40 down. Until 100 it shows <code>hero.move</code>, then picture 5</td>
+</tr>
+<tr>
+<td><strong>Figure</strong> crown</td>
+<td>Figure number 2, at 28 across and 28 down, picture 27 from frame 100</td>
+</tr>
+<tr>
+<td><strong>Map</strong> <code>floor1.map</code></td>
+<td>It does not move</td>
+</tr>
+<tr>
+<td><strong>Text</strong> VAULT</td>
+<td>Column 1, row 1, from frame 20</td>
+</tr>
+<tr>
+<td><strong>Text</strong> PRESS A</td>
+<td>Column 0, row 6, from frame 60, and it blinks every 20 frames</td>
+</tr>
+<tr>
+<td><strong>Tune</strong> <code>theme.tune</code></td>
+<td>From the first frame to the last</td>
+</tr>
+<tr>
+<td><strong>Wait</strong> for A</td>
+<td>At frame 178</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="program">The program</h2>
+<p>Choose <strong>C (small)</strong> in <strong>Code</strong>. Tapeout adds <code>machine.target</code> by itself. You write three files.</p>
+<p><strong><code>title.h</code></strong> plays the title. Make the file, insert the routine <strong>Play a scene</strong>, and delete <code>main</code> at its end. Your game has its own.</p>
+<p><strong><code>rooms.h</code></strong> says what lies in the rooms and who lives there. This is the file to change when you want another adventure.</p>
+<div class="listing"><div class="file"><b>rooms.h</b><button class="copy" data-copy="rooms.h">Copy</button></div><pre tabindex="0" aria-label="rooms.h"><code class="language-c">/* The rooms of VAULT: 0 to 15, four in a row. Room 0 is at the top left. */
+
+/* The pictures on the sheet. */
+#define HEART 14
+#define SLIME 15
+#define KEY 21
+#define LOCK 22
+#define SWORD 23
+#define SWORD_DOWN 24
+#define BAT 25
+#define KING 26
+#define CROWN 27
+
+#define START_ROOM 12
+#define VAULT_ROOM 3
+
+/* What lies there: room, cell (0 to 63) and picture. A lock takes two cells. */
+#define ITEMS 14
+const unsigned char items[42] = {
+    9, 28, SWORD,
+    0, 18, KEY,
+    2, 21, KEY,
+    15, 45, KEY,
+    13, 31, LOCK,
+    13, 39, LOCK,
+    11, 24, LOCK,
+    11, 32, LOCK,
+    7, 3, LOCK,
+    7, 4, LOCK,
+    4, 42, HEART,
+    10, 21, HEART,
+    7, 42, HEART,
+    3, 19, CROWN
+};
+
+/* Who lives there, two for each room: kind, across, down and lives. */
+const unsigned char monsters[128] = {
+    SLIME, 32, 32, 1,   SLIME, 16, 40, 1,       /* 0 */
+    SLIME, 24, 24, 1,   0, 0, 0, 0,             /* 1 */
+    BAT, 24, 16, 1,     BAT, 40, 40, 1,         /* 2 */
+    KING, 24, 16, 6,    0, 0, 0, 0,             /* 3 */
+    0, 0, 0, 0,         0, 0, 0, 0,             /* 4 */
+    BAT, 32, 24, 1,     0, 0, 0, 0,             /* 5 */
+    SLIME, 32, 32, 2,   BAT, 24, 40, 1,         /* 6 */
+    0, 0, 0, 0,         0, 0, 0, 0,             /* 7 */
+    SLIME, 32, 32, 1,   0, 0, 0, 0,             /* 8 */
+    0, 0, 0, 0,         0, 0, 0, 0,             /* 9 */
+    BAT, 24, 24, 1,     BAT, 32, 40, 1,         /* 10 */
+    SLIME, 24, 40, 1,   0, 0, 0, 0,             /* 11 */
+    0, 0, 0, 0,         0, 0, 0, 0,             /* 12 */
+    SLIME, 40, 16, 1,   0, 0, 0, 0,             /* 13 */
+    SLIME, 32, 40, 1,   BAT, 24, 16, 1,         /* 14 */
+    BAT, 16, 24, 1,     SLIME, 40, 32, 2        /* 15 */
+};
+</code></pre></div>
+<p><strong><code>main.c</code></strong> is the game.</p>
+<div class="listing"><div class="file"><b>main.c</b><button class="copy" data-copy="main.c">Copy</button></div><pre tabindex="0" aria-label="main.c"><code class="language-c">/* VAULT. The crown is behind three locks. */
+#include &quot;title.h&quot;
+#include &quot;rooms.h&quot;
+
+/* The doors of the console, counted from the first one. */
+#define OUT ((volatile word_t *)doors)
+#define SCROLL 12
+#define CELL 13
+#define LETTER 14
+#define TUNE 15
+#define NOWHERE 128
+
+#define LEFT 1
+#define RIGHT 2
+#define UP 4
+#define DOWN 8
+#define A 16
+
+/* ---- What the game remembers ---- */
+
+struct Monster {
+    int kind;                   /* 0 when there is none */
+    int x;
+    int y;
+    int life;
+    int across;                 /* where it goes: -1, 0 or 1 */
+    int down;
+    int hurt;                   /* pictures until it can be hit again */
+};
+struct Monster monster[2];
+
+int room;                       /* 0 to 15, four in a row */
+int x;
+int y;
+int facing;
+int hearts;
+int keys;
+int armed;                      /* found the sword */
+int swing;                      /* pictures that the sword is still out */
+int safe;                       /* pictures until something can hurt */
+int held;                       /* A was down in the last picture */
+int won;
+int hush;                       /* pictures until the music goes on */
+int clock;
+unsigned char taken[ITEMS];     /* 1 for a thing that is gone */
+unsigned char beaten[16];       /* one bit for each monster of a room */
+unsigned char shut[64];         /* 1 for a cell with a lock in it */
+
+/* ---- Small helpers ---- */
+
+void next_picture(void)
+{
+    word_t now = *(volatile word_t *)frame;
+    while (*(volatile word_t *)frame == now) { }
+    clock++;
+}
+
+void sound(int number)
+{
+    OUT[TUNE] = number;
+    hush = 24;
+}
+
+void letter_at(int place, int picture)
+{
+    OUT[CELL] = place;
+    OUT[LETTER] = picture;
+}
+
+void wipe(void)
+{
+    OUT[CELL] = 0;
+    for (int i = 0; i &lt; 64; i++) OUT[LETTER] = 0;
+    for (int i = 0; i &lt; 4; i++) OUT[3 * i + 1] = NOWHERE;
+}
+
+void say(int place, char *text)
+{
+    OUT[CELL] = place;
+    while (*text != 0) {
+        OUT[LETTER] = *text - 'A' + 28;
+        text++;
+    }
+}
+
+/* Is there a wall at this dot of the room? The ways out are open. */
+int wall(int across, int down)
+{
+    if (across &lt; 0 || across &gt; 63 || down &lt; 0 || down &gt; 63) return 0;
+    across = across &gt;&gt; 3;
+    down = down &gt;&gt; 3;
+    if (shut[down * 8 + across] != 0) return 1;
+    OUT[CELL] = down * 32 + (room &amp; 3) * 8 + across;
+    return *(volatile word_t *)marks &amp; 1;
+}
+
+/* Can something of 6 by 6 dots stand here? */
+int free_at(int across, int down)
+{
+    if (wall(across + 1, down + 1) != 0) return 0;
+    if (wall(across + 6, down + 1) != 0) return 0;
+    if (wall(across + 1, down + 6) != 0) return 0;
+    return wall(across + 6, down + 6) == 0;
+}
+
+int apart(int a, int b)
+{
+    return a &gt; b ? a - b : b - a;
+}
+
+/* ---- Rooms ---- */
+
+void score(void)
+{
+    for (int i = 0; i &lt; 3; i++) letter_at(i, i &lt; hearts ? HEART : 0);
+    letter_at(6, KEY);
+    letter_at(7, 54 + keys);
+}
+
+void enter(void)
+{
+    wipe();
+    OUT[CELL] = NOWHERE;
+    OUT[LETTER] = room &gt;&gt; 2;
+    OUT[SCROLL] = (room &amp; 3) * 64;
+    for (int i = 0; i &lt; 64; i++) shut[i] = 0;
+    for (int i = 0; i &lt; ITEMS; i++) {
+        const unsigned char *thing = items + 3 * i;
+        if (thing[0] != room || taken[i] != 0) continue;
+        if (thing[2] == CROWN &amp;&amp; beaten[room] == 0) continue;   /* the king has it */
+        if (thing[2] == LOCK) shut[thing[1]] = 1;
+        letter_at(thing[1], thing[2]);
+    }
+    for (int i = 0; i &lt; 2; i++) {
+        const unsigned char *who = monsters + 4 * (2 * room + i);
+        struct Monster *m = &amp;monster[i];
+        m-&gt;kind = (beaten[room] &gt;&gt; i &amp; 1) != 0 ? 0 : who[0];
+        m-&gt;x = who[1];
+        m-&gt;y = who[2];
+        m-&gt;life = who[3];
+        m-&gt;across = 1;
+        m-&gt;down = 1;
+        m-&gt;hurt = 0;
+    }
+    swing = 0;
+    score();
+}
+
+/* ---- The hero ---- */
+
+/* A lock is two cells wide or high. One key opens both. */
+void unlock(void)
+{
+    for (int i = 0; i &lt; ITEMS; i++) {
+        const unsigned char *thing = items + 3 * i;
+        if (thing[0] != room || thing[2] != LOCK) continue;
+        taken[i] = 1;
+        shut[thing[1]] = 0;
+        letter_at(thing[1], 0);
+    }
+}
+
+void touch(void)
+{
+    for (int i = 0; i &lt; ITEMS; i++) {
+        const unsigned char *thing = items + 3 * i;
+        if (thing[0] != room || taken[i] != 0) continue;
+        int near = thing[2] == LOCK ? 10 : 6;
+        if (apart(x, (thing[1] &amp; 7) * 8) &gt; near || apart(y, (thing[1] &gt;&gt; 3) * 8) &gt; near) continue;
+        if (thing[2] == CROWN &amp;&amp; beaten[room] == 0) continue;
+        if (thing[2] == LOCK) {
+            if (keys == 0) continue;
+            keys--;
+            unlock();
+        }
+        if (thing[2] == KEY) keys++;
+        if (thing[2] == SWORD) armed = 1;
+        if (thing[2] == HEART) {
+            if (hearts == 3) continue;
+            hearts++;
+        }
+        if (thing[2] == CROWN) won = 1;
+        taken[i] = 1;
+        letter_at(thing[1], 0);
+        sound(3);
+        score();
+    }
+}
+
+void walk(void)
+{
+    int down = *(volatile word_t *)buttons;
+    int across_by = 0;
+    int down_by = 0;
+    if ((down &amp; LEFT) != 0) { across_by = -1; facing = LEFT; }
+    if ((down &amp; RIGHT) != 0) { across_by = 1; facing = RIGHT; }
+    if ((down &amp; UP) != 0) { down_by = -1; facing = UP; }
+    if ((down &amp; DOWN) != 0) { down_by = 1; facing = DOWN; }
+    if (across_by != 0 &amp;&amp; free_at(x + across_by, y) != 0) x += across_by;
+    if (down_by != 0 &amp;&amp; free_at(x, y + down_by) != 0) y += down_by;
+
+    if (swing &gt; 0) swing--;
+    if ((down &amp; A) != 0 &amp;&amp; held == 0 &amp;&amp; armed != 0 &amp;&amp; swing == 0) {
+        swing = 14;
+        sound(2);
+    }
+    held = down &amp; A;
+
+    if (x &lt; 0) { room -= 1; x = 56; enter(); }
+    if (x &gt; 56) { room += 1; x = 0; enter(); }
+    if (y &lt; 0) { room -= 4; y = 56; enter(); }
+    if (y &gt; 56) { room += 4; y = 0; enter(); }
+}
+
+void ouch(void)
+{
+    if (safe != 0) return;
+    hearts--;
+    safe = 60;
+    sound(4);
+    score();
+}
+
+/* ---- The monsters ---- */
+
+int sword_x(void) { return facing == LEFT ? x - 7 : facing == RIGHT ? x + 7 : x; }
+int sword_y(void) { return facing == UP ? y - 7 : facing == DOWN ? y + 7 : y; }
+
+void hit(struct Monster *m, int which)
+{
+    m-&gt;life--;
+    m-&gt;hurt = 20;
+    /* It is thrown back. */
+    int to_x = m-&gt;x + (sword_x() - x);
+    int to_y = m-&gt;y + (sword_y() - y);
+    if (to_x &gt; 7 &amp;&amp; to_x &lt; 49 &amp;&amp; to_y &gt; 7 &amp;&amp; to_y &lt; 49 &amp;&amp; free_at(to_x, to_y) != 0) { m-&gt;x = to_x; m-&gt;y = to_y; }
+    sound(5);
+    if (m-&gt;life &gt; 0) return;
+    m-&gt;kind = 0;
+    beaten[room] = beaten[room] | 1 &lt;&lt; which;
+    if (room == VAULT_ROOM) enter();                /* now the crown is there */
+}
+
+void move(struct Monster *m)
+{
+    int roll = *(volatile word_t *)dice;
+    if (m-&gt;kind == SLIME) {                         /* wanders about, slowly */
+        if ((clock &amp; 3) != 0) return;
+        if ((roll &amp; 15) == 0) { m-&gt;across = (roll &gt;&gt; 4 &amp; 1) * 2 - 1; m-&gt;down = 0; }
+        if ((roll &amp; 15) == 1) { m-&gt;down = (roll &gt;&gt; 4 &amp; 1) * 2 - 1; m-&gt;across = 0; }
+    }
+    if (m-&gt;kind == KING) {                          /* comes for you */
+        if ((clock &amp; 3) == 0) return;
+        if ((clock &amp; 1) == 0) return;
+        m-&gt;across = m-&gt;x &lt; x ? 1 : m-&gt;x &gt; x ? -1 : 0;
+        m-&gt;down = m-&gt;y &lt; y ? 1 : m-&gt;y &gt; y ? -1 : 0;
+    }
+    if (m-&gt;kind == BAT &amp;&amp; (clock &amp; 1) != 0) return; /* flies in straight lines */
+    int to = m-&gt;x + m-&gt;across;
+    if (to &lt; 8 || to &gt; 48 || free_at(to, m-&gt;y) == 0) m-&gt;across = -m-&gt;across; else m-&gt;x = to;
+    to = m-&gt;y + m-&gt;down;
+    if (to &lt; 8 || to &gt; 48 || free_at(m-&gt;x, to) == 0) m-&gt;down = -m-&gt;down; else m-&gt;y = to;
+}
+
+void monsters_go(void)
+{
+    for (int i = 0; i &lt; 2; i++) {
+        struct Monster *m = &amp;monster[i];
+        if (m-&gt;kind == 0) continue;
+        if (m-&gt;hurt &gt; 0) { m-&gt;hurt--; continue; }
+        move(m);
+        if (swing &gt; 0 &amp;&amp; apart(m-&gt;x, sword_x()) &lt; 8 &amp;&amp; apart(m-&gt;y, sword_y()) &lt; 8) hit(m, i);
+        else if (apart(m-&gt;x, x) &lt; 6 &amp;&amp; apart(m-&gt;y, y) &lt; 6) ouch();
+    }
+}
+
+/* ---- The screen ---- */
+
+void figure(int number, int across, int down, int picture)
+{
+    volatile word_t *to = OUT + 3 * number;
+    to[0] = across &amp; 255;
+    to[1] = down &amp; 255;
+    to[2] = picture;
+}
+
+void draw(void)
+{
+    int step = clock &gt;&gt; 3 &amp; 1;
+    int moving = (*(volatile word_t *)buttons &amp; 15) != 0;
+    /* A hurt hero blinks. */
+    if ((safe &amp; 4) != 0) figure(0, x, NOWHERE, 5);
+    else figure(0, x, y, 5 + (moving != 0 ? step : 0));
+    if (swing &gt; 0) figure(1, sword_x(), sword_y(), facing == UP || facing == DOWN ? SWORD_DOWN : SWORD);
+    else OUT[4] = NOWHERE;
+    for (int i = 0; i &lt; 2; i++) {
+        struct Monster *m = &amp;monster[i];
+        if (m-&gt;kind == 0 || (m-&gt;hurt &amp; 2) != 0) OUT[7 + 3 * i] = NOWHERE;
+        else figure(2 + i, m-&gt;x, m-&gt;y, m-&gt;kind == SLIME ? SLIME + step : m-&gt;kind);
+    }
+}
+
+/* ---- The whole game ---- */
+
+void wait_for_a(void)
+{
+    for (int i = 0; i &lt; 40; i++) next_picture();
+    while ((*(volatile word_t *)buttons &amp; A) == 0) next_picture();
+    while ((*(volatile word_t *)buttons &amp; A) != 0) next_picture();
+}
+
+void play(void)
+{
+    for (int i = 0; i &lt; ITEMS; i++) taken[i] = 0;
+    for (int i = 0; i &lt; 16; i++) beaten[i] = 0;
+    room = START_ROOM;
+    x = 28;
+    y = 28;
+    facing = DOWN;
+    hearts = 3;
+    keys = 0;
+    armed = 0;
+    safe = 0;
+    held = A;
+    won = 0;
+    hush = 0;
+    OUT[TUNE] = 6;
+    enter();
+    while (hearts &gt; 0 &amp;&amp; won == 0) {
+        next_picture();
+        draw();
+        walk();
+        touch();
+        monsters_go();
+        if (safe &gt; 0) safe--;
+        if (hush &gt; 0) { hush--; if (hush == 0) OUT[TUNE] = 6; }
+    }
+    wipe();
+    OUT[TUNE] = won != 0 ? 1 : 4;
+    if (won != 0) { say(18, &quot;YOU&quot;); say(26, &quot;WIN&quot;); letter_at(29, CROWN); }
+    else { say(18, &quot;GAME&quot;); say(26, &quot;OVER&quot;); }
+    wait_for_a();
+    wipe();
+    OUT[CELL] = NOWHERE;
+    OUT[LETTER] = 0;
+    OUT[SCROLL] = 0;
+}
+
+int main(void)
+{
+    while (1) {
+        play_scene();
+        play();
+    }
+}
+</code></pre></div>
+<h2 id="play">Play it</h2>
+<p>Press <kbd>Ctrl</kbd> <kbd>Enter</kbd> to build, and open <strong>Logic → Play</strong>.</p>
+<ul>
+<li><strong>Keyboard only:</strong> the arrows walk, and <kbd>A</kbd> swings the sword.</li>
+<li><strong>Controller:</strong> the D-pad or the left stick walks, and <strong>A</strong> swings the sword.</li>
+</ul>
+<p>You need the sword and three keys to reach the king. He is hit six times before he gives up the crown.</p>
+<h2 id="how">How it works</h2>
+<ul>
+<li><strong><code>OUT[SCROLL]</code></strong> is a door. <code>volatile</code> tells the compiler that a door can change by itself, so it has to look every time.</li>
+<li><strong>Things lie in the letters.</strong> A key or a lock is written into a cell like a letter. So the four figures stay free for the hero, the sword and two monsters.</li>
+<li><strong><code>taken</code>, <code>beaten</code> and <code>shut</code></strong> are the memory of the world. When you come back into a room, <code>enter</code> leaves out what is gone.</li>
+<li><strong>A struct for each monster.</strong> <code>move</code>, <code>hit</code> and <code>draw</code> get a pointer to one of them, and work for both.</li>
+<li><strong>Watch it.</strong> Stop the game with a stop in <code>hit</code> and look at <code>monster</code> in <strong>Values</strong>. Change <code>life</code> there, and go on.</li>
+</ul>
+<h2 id="change">Change it</h2>
+<ul>
+<li>Put a second heart into a room.</li>
+<li>Make the king faster. Which line in <code>move</code> says how fast he is?</li>
+<li>Let a bat fly toward you when you have no sword.</li>
+<li>Draw your own rooms. Every lock needs a key that you can reach before it.</li>
+<li>Take it out as a <a href="play.html#take-out">cartridge</a>.</li>
+</ul>
+</article>
+<footer class="turn"><a href="jumper.html"><small>Back</small>A jumper on your own processor</a><a class="next" href="testing.html"><small>Next</small>Test a circuit</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#console">Put a RISC-V into the console</a>
+<a href="#pictures">Pictures</a>
+<a href="#maps">Sixteen rooms on four maps</a>
+<a href="#sounds">Sounds</a>
+<a href="#title">The title</a>
+<a href="#program">The program</a>
+<a href="#play">Play it</a>
+<a href="#how">How it works</a>
+<a href="#change">Change it</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>

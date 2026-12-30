@@ -9,7 +9,7 @@
 </head>
 <body data-root="..">
 <a class="skip" href="#main">Skip to the page</a>
-<header id="top"><a class="brand" href="..">Tapeout <span>manual</span></a><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
 <div id="band" aria-hidden="true"></div>
 <div id="shell">
 <nav id="nav" aria-label="Contents">
@@ -50,9 +50,18 @@
 <a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
 </section>
 <section><h2>Guides</h2>
+<a href="../guides/first-game.html" data-url="guides/first-game.html"><i></i>Your first game</a>
+<a href="../guides/jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="../guides/bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
 <a href="../guides/testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
 <a href="../guides/debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="../guides/art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="../guides/sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="../guides/scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="../guides/play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
 <a href="../guides/code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="../guides/small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="../guides/own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
 <a href="../guides/computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
 <a href="../guides/scale.html" data-url="guides/scale.html"><i></i>Build big</a>
 <a href="../guides/tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
@@ -84,46 +93,51 @@
 <li><strong>Controller</strong> — Move with the left stick and press Confirm at each end. Hold the left bumper and tap the D-pad to jump between parts.</li>
 </ul>
 <p>When the lamp lights, give your computer a name or accept the suggested one.</p>
-<h2 id="the-seven-zones">The seven zones</h2>
+<h2 id="which-levels-can-i-play">Which levels can I play?</h2>
+<p>The PT3 <strong>Playtest</strong> ends at level 49, <strong>Paint by Gates</strong>. The <strong>Demo</strong> ends at level 98, <strong>It Plays</strong>. The <strong>Complete</strong> build includes the remaining console levels, extra challenges and a preview of the PC chapters. The campaign tree shows the levels in your edition.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Zone</th>
-<th>You build</th>
+<th>Chapter</th>
+<th>What you make</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1. Switches and logic</td>
-<td>A lamp that lights, an inverter and a NAND from transistors, then the other gates and a half adder</td>
+<td>1. Switches</td>
+<td>A lamp, transistor gates and a half adder</td>
 </tr>
 <tr>
-<td>2. Buses and arithmetic</td>
-<td>Adders, subtraction, selectors and an ALU</td>
+<td>2. Numbers</td>
+<td>Adders, selectors, an ALU and a calculator</td>
 </tr>
 <tr>
-<td>3. Clock, state and memory</td>
-<td>An enabled flip-flop, registers, a program counter, RAM and ROM</td>
+<td>3. Memory</td>
+<td>A bit that remembers, registers, a counter and a beat</td>
 </tr>
 <tr>
-<td>4. Single-core CPU</td>
-<td>A decoder, branches and a processor that runs a program</td>
+<td>4. Pictures</td>
+<td>Colored dots, a moving sprite and a light show</td>
 </tr>
 <tr>
-<td>5. Program your CPU</td>
-<td>Programs that add numbers, find the largest value and change data</td>
+<td>5. The Brain</td>
+<td>An 8-bit processor that runs cartridges</td>
 </tr>
 <tr>
-<td>6. Multi-core</td>
-<td>A shared bus, an arbiter, a lock and two processors working together</td>
+<td>6. Your First Programs</td>
+<td>Programs for the processor you made</td>
 </tr>
 <tr>
-<td>7. Tapeout</td>
-<td>The same work on two cores, then four, then the final check</td>
+<td>7. The Console</td>
+<td>A console with buttons, pictures, sound and Snake</td>
+</tr>
+<tr>
+<td>8. Your Games</td>
+<td>A pet with battery-backed memory and a cartridge of your own</td>
 </tr>
 </tbody>
 </table></div>
-<p>You can start Zone 2 after <strong>Two Coins</strong> and Zone 3 after <strong>2-to-1 MUX</strong>. The <strong>Program Counter</strong> needs both the <strong>8-Bit Register</strong> and the <strong>4-Bit Ripple Adder</strong>. You can skip levels marked <strong>Optional</strong>.</p>
+<p>After Switches, you can work on Numbers and Memory in either order. You can skip levels marked <strong>Optional</strong>. Chapters marked <strong>preview</strong> use smaller models to teach the parts of a PC. Their final boot sequence is a model. It does not run a Linux kernel.</p>
 <h2 id="in-a-level">In a level</h2>
 <ul>
 <li>What the circuit must do is at the top left of the board. Click it to open the <strong>Lesson</strong> panel, which also names the pins and shows the par score.</li>
@@ -133,7 +147,7 @@
 <li>Some parts may be missing from the tray on purpose. Build them from the parts you have.</li>
 </ul>
 <h2 id="if-you-have-built-circuits-before">If you have built circuits before</h2>
-<p>Choose <strong>I’ve built circuits before</strong> in the first level, or <strong>Test out</strong> on the campaign tree. Build the last machine of a chapter from an empty board. If it passes, that chapter and the ones before it are open, and you go on with the next.</p>
+<p>Choose <strong>I’ve built circuits before</strong> in the first level, or <strong>Test out</strong> on the campaign tree. Choose a chapter and follow its test brief. Some tests ask for a machine on an empty board. Others ask for a program. Passing opens the included levels up to that chapter. Only chapters whose test is in your edition appear here.</p>
 <h2 id="hints">Hints</h2>
 <p><strong>Bobbin</strong> is the small robot at the edge of the Parts tray. He shows what the level asks and gives the hints. Click him to read his note again. He is quiet while you work.</p>
 <p>Press <kbd>H</kbd> or choose <strong>Next hint</strong> on his note. Each one says more than the last. After that, Bobbin can do it instead of telling it:</p>
@@ -170,7 +184,8 @@
 <p>On levels with a cycle target, the two extra stars are for clock cycles and gate count. A correct answer always opens the next level, whatever the score. Your computer's speed never matters.</p>
 <h2 id="your-parts">Your parts</h2>
 <p>Later levels can reuse the parts you’ve built. On arithmetic levels, choose <strong>Use standard library</strong> to use the supplied parts.</p>
-<p>Pick any finished level on the map to <strong>Open my part</strong> or <strong>Use in sandbox</strong>.</p>
+<p>Pick a finished circuit on the map to <strong>Open my part</strong> or <strong>Use in sandbox</strong>.</p>
+<p>If a PT1 or PT2 circuit no longer fits its lesson, you keep the stars. Open a sandbox board and look under <strong>My chips</strong> in the Parts tray to use the earlier circuit. The game also keeps a backup of the old progress file when it upgrades your save.</p>
 </article>
 <footer class="turn"><a href="workflow.html"><small>Back</small>From idea to chip</a><a class="next" href="../interface/window.html"><small>Next</small>Around the window</a></footer>
 
@@ -178,7 +193,7 @@
 </main>
 <aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
 <a href="#first-light">First Light</a>
-<a href="#the-seven-zones">The seven zones</a>
+<a href="#which-levels-can-i-play">Which levels can I play?</a>
 <a href="#in-a-level">In a level</a>
 <a href="#if-you-have-built-circuits-before">If you have built circuits before</a>
 <a href="#hints">Hints</a>

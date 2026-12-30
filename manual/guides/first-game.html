@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your first game · Tapeout manual</title>
+<meta name="description" content="How to build, test and make circuits in Tapeout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/manual.css">
+</head>
+<body data-root="..">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="site-back" href="/"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Tapeout</a><span class="site-sep" aria-hidden="true">/</span><a class="brand" href=".."><span>Manual</span></a><nav class="site-nav" aria-label="Main site"><a href="/">Home</a><a href="/play/">Play</a><a href="/speed/">Speed</a><a href="/press/">Press</a><a class="site-cta" href="/#join">Wishlist</a></nav><button id="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><b id="now"></b><button id="open" aria-expanded="false" aria-controls="nav">Contents</button></header>
+<div id="band" aria-hidden="true"></div>
+<div id="shell">
+<nav id="nav" aria-label="Contents">
+<div class="find"><label for="q" class="off">Search the manual</label><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+<div id="tree">
+<section><h2>Start here</h2>
+<a href="../index.html" data-url="index.html"><i></i>Welcome</a>
+<a href="../start/first-circuit.html" data-url="start/first-circuit.html"><i></i>Your first circuit</a>
+<a href="../start/workflow.html" data-url="start/workflow.html"><i></i>From idea to chip</a>
+<a href="../start/campaign.html" data-url="start/campaign.html"><i></i>The campaign</a>
+</section>
+<section><h2>The interface</h2>
+<a href="../interface/window.html" data-url="interface/window.html"><i></i>Around the window</a>
+<a href="../interface/toolbar.html" data-url="interface/toolbar.html"><i></i>The toolbar</a>
+<a href="../interface/panels.html" data-url="interface/panels.html"><i></i>Panels and layouts</a>
+<a href="../interface/tape-deck.html" data-url="interface/tape-deck.html"><i></i>Run and rewind</a>
+<a href="../interface/home.html" data-url="interface/home.html"><i></i>Home, Projects, Options</a>
+<a href="../interface/keys.html" data-url="interface/keys.html"><i></i>Keys</a>
+<a href="../interface/touch.html" data-url="interface/touch.html"><i></i>Touch</a>
+</section>
+<section><h2>How circuits work</h2>
+<a href="../basics/signals.html" data-url="basics/signals.html"><i></i>Signals</a>
+<a href="../basics/wires.html" data-url="basics/wires.html"><i></i>Wires and buses</a>
+<a href="../basics/chips.html" data-url="basics/chips.html"><i></i>Chips inside chips</a>
+<a href="../basics/clocks.html" data-url="basics/clocks.html"><i></i>Clocks and memory</a>
+<a href="../basics/silicon.html" data-url="basics/silicon.html"><i></i>Down to transistors</a>
+</section>
+<section><h2>Every part</h2>
+<a href="../parts/index.html" data-url="parts/index.html"><i></i>Find a part</a>
+<a href="../parts/io.html" data-url="parts/io.html"><i></i>Switches and lamps</a>
+<a href="../parts/gates.html" data-url="parts/gates.html"><i></i>Gates</a>
+<a href="../parts/buses.html" data-url="parts/buses.html"><i></i>Buses</a>
+<a href="../parts/memory.html" data-url="parts/memory.html"><i></i>Memory</a>
+<a href="../parts/displays.html" data-url="parts/displays.html"><i></i>Displays</a>
+<a href="../parts/devices.html" data-url="parts/devices.html"><i></i>Devices</a>
+<a href="../parts/library.html" data-url="parts/library.html"><i></i>Ready-made chips</a>
+<a href="../parts/silicon.html" data-url="parts/silicon.html"><i></i>Silicon parts</a>
+<a href="../parts/assemble.html" data-url="parts/assemble.html"><i></i>Assemble parts</a>
+</section>
+<section><h2>Guides</h2>
+<a href="first-game.html" data-url="guides/first-game.html" aria-current="page"><i></i>Your first game</a>
+<a href="jumper.html" data-url="guides/jumper.html"><i></i>A jumper on your own processor</a>
+<a href="bigger-game.html" data-url="guides/bigger-game.html"><i></i>A larger game in C</a>
+<a href="testing.html" data-url="guides/testing.html"><i></i>Test a circuit</a>
+<a href="debugging.html" data-url="guides/debugging.html"><i></i>Find a fault</a>
+<a href="art.html" data-url="guides/art.html"><i></i>Draw pictures and moves</a>
+<a href="sound.html" data-url="guides/sound.html"><i></i>Compose beats and tunes</a>
+<a href="scenes.html" data-url="guides/scenes.html"><i></i>Make maps and scenes</a>
+<a href="play.html" data-url="guides/play.html"><i></i>Play it and give it away</a>
+<a href="code.html" data-url="guides/code.html"><i></i>Write programs</a>
+<a href="small-c.html" data-url="guides/small-c.html"><i></i>Small C</a>
+<a href="own-language.html" data-url="guides/own-language.html"><i></i>Your own language</a>
+<a href="computer.html" data-url="guides/computer.html"><i></i>Build a computer</a>
+<a href="scale.html" data-url="guides/scale.html"><i></i>Build big</a>
+<a href="tapeout.html" data-url="guides/tapeout.html"><i></i>Make a real chip</a>
+<a href="assemble.html" data-url="guides/assemble.html"><i></i>Breadboards and PCBs</a>
+<a href="connect.html" data-url="guides/connect.html"><i></i>Bluetooth and internet</a>
+<a href="labs.html" data-url="guides/labs.html"><i></i>Examples and labs</a>
+<a href="import.html" data-url="guides/import.html"><i></i>VCB and Verilog</a>
+</section>
+<section><h2>Look it up</h2>
+<a href="../reference/problems.html" data-url="reference/problems.html"><i></i>When something is wrong</a>
+<a href="../reference/words.html" data-url="reference/words.html"><i></i>Words</a>
+<a href="../reference/files.html" data-url="reference/files.html"><i></i>Files and sharing</a>
+</section>
+</div>
+<div id="hits" role="region" aria-live="polite" aria-label="Search results" hidden></div>
+</nav>
+<main id="main" tabindex="-1">
+<div id="view">
+<article data-url="guides/first-game.html">
+<h1 id="your-first-game-stars">Your first game: Stars</h1>
+<p>Stars fall from the sky, and you catch them with a basket. The game runs on the console you built in chapter 7 of the campaign. It has about 200 lines, and you can change every one of them.</p>
+<h2 id="console">Get your console</h2>
+<ol>
+<li>In the campaign, open the level <strong>On the Shelf</strong>. Your finished console is there, with Snake in its cartridge.</li>
+<li>Press the name of the board at the top and choose <strong>Keep a copy</strong>. Call it <em>Stars</em>.</li>
+<li>Open <strong>Projects</strong> and open <em>Stars</em>. This board is yours. Your level stays as it was.</li>
+</ol>
+<h2 id="pictures">Draw two pictures</h2>
+<p>Open <strong>Logic → Art</strong>. The pictures of your console are in the memory <strong>SHEET</strong>. Picture 14 and picture 15 are empty.</p>
+<p>Draw a star as picture 14 and a basket as picture 15. Here each letter is one dot. A dot stands for nothing, <code>a</code> is color 10, <code>9</code> is color 9 and <code>f</code> is color 15.</p>
+<div class="listing"><div class="file"><b>picture 14</b><button class="copy" data-copy="picture 14">Copy</button></div><pre tabindex="0" aria-label="picture 14"><code class="language-text">...aa...
+...aa...
+aaaaaaaa
+.aaaaaa.
+..aaaa..
+.aaaaaa.
+.aa..aa.
+........
+</code></pre></div>
+<div class="listing"><div class="file"><b>picture 15</b><button class="copy" data-copy="picture 15">Copy</button></div><pre tabindex="0" aria-label="picture 15"><code class="language-text">........
+9......9
+9......9
+9f9f9f99
+99f9f9f9
+9f9f9f99
+.9f9f9f.
+..9999..
+</code></pre></div>
+<p>Yours may look different. The game only needs to know their numbers.</p>
+<h2 id="names">Give your numbers names</h2>
+<p>The game keeps seven numbers in the RAM. Open <strong>Logic → Code</strong> and then <strong>Files → machine.json</strong>. Replace everything in it with this:</p>
+<div class="listing"><div class="file"><b>machine.json</b><button class="copy" data-copy="machine.json">Copy</button></div><pre tabindex="0" aria-label="machine.json"><code class="language-json">{
+  &quot;devices&quot;: {
+    &quot;X&quot;: &quot;0xF0&quot;, &quot;Y&quot;: &quot;0xF1&quot;, &quot;STAMP&quot;: &quot;0xF3&quot;, &quot;KEYS&quot;: &quot;0xF4&quot;, &quot;TIME&quot;: &quot;0xF5&quot;, &quot;DICE&quot;: &quot;0xF6&quot;,
+    &quot;NOTE1&quot;: &quot;0xF7&quot;, &quot;NOTE2&quot;: &quot;0xF8&quot;, &quot;HISS&quot;: &quot;0xF9&quot;, &quot;PAGE&quot;: &quot;0xFA&quot;, &quot;TUNE&quot;: &quot;0xFB&quot;,
+
+    &quot;BASKET&quot;: &quot;0x00&quot;, &quot;STARX&quot;: &quot;0x01&quot;, &quot;STARY&quot;: &quot;0x02&quot;, &quot;SPEED&quot;: &quot;0x03&quot;,
+    &quot;ONES&quot;: &quot;0x04&quot;, &quot;TENS&quot;: &quot;0x05&quot;, &quot;LIVES&quot;: &quot;0x06&quot;
+  }
+}
+</code></pre></div>
+<p>The first two lines are the doors of your console. The last two are places in the RAM.</p>
+<h2 id="program">Write the program</h2>
+<p>Go back to the program, remove Snake and write this. Everything after a <code>;</code> is a note for you.</p>
+<div class="listing"><div class="file"><b>main.asm</b><button class="copy" data-copy="main.asm">Copy</button></div><pre tabindex="0" aria-label="main.asm"><code class="language-text">; STARS. Catch them with the basket.
+
+title:
+        LDI  R0, 1
+        ST   R0, TUNE       ; your jingle
+        JMP  clear
+        LDI  R0, 12
+        LDI  R1, 20
+        LDI  R2, 46         ; S
+        JMP  draw
+        LDI  R2, 47         ; T
+        JMP  draw
+        LDI  R2, 28         ; A
+        JMP  draw
+        LDI  R2, 45         ; R
+        JMP  draw
+        LDI  R2, 46         ; S
+        JMP  draw
+        LDI  R0, 28
+        LDI  R1, 40
+        LDI  R2, 14         ; a star
+        JMP  draw
+        LDI  R1, 16         ; the button A
+letgo:  LD   R0, KEYS
+        AND  R0, R1
+        JNZ  letgo
+press:  LD   R0, KEYS
+        AND  R0, R1
+        JZ   press
+
+; A new game.
+        LDI  R0, 0
+        ST   R0, TUNE
+        ST   R0, ONES
+        ST   R0, TENS
+        LDI  R0, 1
+        ST   R0, SPEED
+        LDI  R0, 3
+        ST   R0, LIVES
+        LDI  R0, 28
+        ST   R0, BASKET
+        JMP  clear
+
+; A new star, and the score at the top.
+new:    LDI  R0, 0
+        LDI  R1, 0
+        LDI  R2, 73         ; 9 and 64: rub the old score out
+        JMP  draw
+        JMP  draw
+        LDI  R0, 0
+        LD   R2, TENS
+        ADDI R2, 54         ; the pictures of the digits begin here
+        JMP  draw
+        LD   R2, ONES
+        ADDI R2, 54
+        JMP  draw
+        LD   R0, DICE
+        LDI  R1, 56         ; 0, 8, 16 and so on, up to 56
+        AND  R0, R1
+        ST   R0, STARX
+        LDI  R0, 8
+        ST   R0, STARY
+
+; Thirty times a second: move the basket, then the star.
+tick:   LD   R0, TIME
+wait:   LD   R1, TIME
+        SUB  R1, R0
+        JZ   wait
+
+        LD   R0, BASKET
+        LDI  R1, 56
+        LDI  R2, 79         ; 15 and 64: rub the basket out
+        JMP  draw
+        LD   R0, BASKET
+        LD   R2, KEYS
+        LDI  R3, 1          ; the button Left
+        AND  R3, R2
+        JZ   right
+        ADDI R0, 0
+        JZ   right          ; it is at the wall
+        ADDI R0, 254        ; 2 less
+right:  LDI  R3, 2          ; the button Right
+        AND  R3, R2
+        JZ   stay
+        LDI  R3, 56
+        SUB  R3, R0
+        JZ   stay           ; it is at the other wall
+        ADDI R0, 2
+stay:   ST   R0, BASKET
+        LDI  R2, 15
+        JMP  draw
+
+        LD   R0, STARX
+        LD   R1, STARY
+        LDI  R2, 78         ; 14 and 64: rub the star out
+        JMP  draw
+        LD   R0, STARX
+        LD   R3, SPEED
+        ADD  R1, R3
+        ST   R1, STARY
+        LDI  R2, 56
+        AND  R2, R1
+        LDI  R3, 48
+        SUB  R2, R3
+        JZ   down           ; 48 to 55: as low as the basket
+        LDI  R2, 14
+        JMP  draw
+        LDI  R2, 16
+        AND  R2, R1
+        JZ   tick
+        LDI  R0, 0          ; the sound has been long enough
+        ST   R0, NOTE1
+        ST   R0, HISS
+        JMP  tick
+
+; Is the basket under it?
+down:   LD   R1, BASKET
+        SUB  R0, R1
+        ADDI R0, 7
+        LDI  R1, 240
+        AND  R0, R1
+        JNZ  missed
+
+        LDI  R0, 140
+        ST   R0, NOTE1
+        LD   R0, ONES
+        ADDI R0, 1
+        ST   R0, ONES
+        LDI  R1, 10
+        SUB  R0, R1
+        JNZ  new
+        ST   R0, ONES       ; ten more
+        LD   R0, TENS
+        ADDI R0, 1
+        ST   R0, TENS
+        LD   R0, SPEED      ; and they fall faster
+        ADDI R0, 1
+        ST   R0, SPEED
+        JMP  new
+
+missed: LDI  R0, 60
+        ST   R0, HISS
+        LD   R0, LIVES
+        ADDI R0, 255        ; 1 less
+        ST   R0, LIVES
+        JNZ  new
+
+; Three stars are gone. Show the score until A is pressed.
+        JMP  clear
+        LDI  R0, 24
+        LDI  R1, 28
+        LD   R2, TENS
+        ADDI R2, 54
+        JMP  draw
+        LD   R2, ONES
+        ADDI R2, 54
+        JMP  draw
+        LD   R0, TIME
+        ADDI R0, 12
+long:   LD   R1, TIME       ; hiss a little longer
+        SUB  R1, R0
+        JNZ  long
+        LDI  R0, 0
+        ST   R0, HISS
+        LDI  R1, 16
+again:  LD   R0, KEYS
+        AND  R0, R1
+        JZ   again
+        JMP  title
+
+; ---- Parts that are used from many places ----
+
+; Draws picture R2 at R0 across and R1 down. The next one goes beside it.
+draw:   ST   R0, X
+        ST   R1, Y
+        ST   R2, STAMP
+busy:   LD   R3, STAMP
+        ADDI R3, 0
+        JNZ  busy
+        ADDI R0, 8
+        RET
+
+; Rubs out the whole screen. Picture 9 has no holes, so 9 and 64 rubs out every dot.
+clear:  LDI  R0, 0
+        LDI  R1, 0
+        LDI  R2, 73
+field:  ST   R0, X
+        ST   R1, Y
+        ST   R2, STAMP
+rub:    LD   R3, STAMP
+        ADDI R3, 0
+        JNZ  rub
+        ADDI R0, 8
+        LDI  R3, 64
+        SUB  R3, R0
+        JNZ  field
+        LDI  R0, 0
+        ADDI R1, 8
+        LDI  R3, 64
+        SUB  R3, R1
+        JNZ  field
+        RET
+</code></pre></div>
+<h2 id="play">Play it</h2>
+<p>Press <kbd>Ctrl</kbd> <kbd>Enter</kbd>. The program is built and goes into the cartridge. Then open <strong>Logic → Play</strong> and press A.</p>
+<ul>
+<li><strong>Keyboard only:</strong> the arrows move the basket, and <kbd>A</kbd> starts.</li>
+<li><strong>Controller:</strong> the D-pad or the left stick moves the basket, and <strong>A</strong> starts.</li>
+</ul>
+<p>You win ten more points each time the stars get faster. After three lost stars you see your score, and A starts again.</p>
+<h2 id="how">How it works</h2>
+<ul>
+<li><strong>Rub out, move, draw.</strong> That is all that movement is. Adding 64 to the number of a picture rubs it out.</li>
+<li><strong>Waiting for TIME</strong> makes the game as fast on every computer. TIME counts the pictures of your console, 30 in each second.</li>
+<li><strong>Is the star in the basket?</strong> The program takes the place of the basket from the place of the star and adds 7. If they touch, that is a number from 0 to 15, and AND with 240 leaves nothing.</li>
+<li><strong><code>JMP</code> and <code>RET</code>.</strong> <code>RET</code> goes back to the line after the last <code>JMP</code>. It remembers only one, so <code>draw</code> never uses <code>JMP</code> itself.</li>
+</ul>
+<h2 id="change">Change it</h2>
+<ul>
+<li>Move the basket by 4 instead of 2. Change <code>254</code> to <code>252</code>, too.</li>
+<li>Begin with five lives.</li>
+<li>Give the catch a second note with NOTE2.</li>
+<li>Write a tune for the title in <strong>Logic → Sound</strong>.</li>
+<li>Draw a bomb as picture 16. What happens if you catch it?</li>
+</ul>
+<p>Then <a href="play.html#take-out">take it out as a cartridge</a> and give it to a friend.</p>
+<p>Next: <a href="jumper.html">a jumper on your own processor</a>.</p>
+</article>
+<footer class="turn"><a href="../parts/assemble.html"><small>Back</small>Assemble parts</a><a class="next" href="jumper.html"><small>Next</small>A jumper on your own processor</a></footer>
+
+</div>
+</main>
+<aside id="side" aria-label="On this page"><div id="toc"><h2>On this page</h2>
+<a href="#console">Get your console</a>
+<a href="#pictures">Draw two pictures</a>
+<a href="#names">Give your numbers names</a>
+<a href="#program">Write the program</a>
+<a href="#play">Play it</a>
+<a href="#how">How it works</a>
+<a href="#change">Change it</a>
+</div></aside>
+</div>
+<script src="../js/engine.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/boards.js"></script>
+<script src="../js/search-data.js"></script>
+<script src="../js/manual.js"></script>
+</body>
+</html>
