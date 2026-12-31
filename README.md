@@ -19,7 +19,7 @@ node build.mjs --release  # the same build, but it stops if anything is missing
 | `emails/` | Drafts for the three emails |
 | `tools/check.mjs` | Tests in headless Chrome. It needs `puppeteer-core` from any folder |
 
-The manual at `/manual/` is copied from the game's `assets/manual` on every build.
+The release builds from the website repo's `manual/` and `play/` snapshots. Deploying the site does not rebuild the game.
 
 ## Before it goes live
 
@@ -34,6 +34,8 @@ The manual at `/manual/` is copied from the game's `assets/manual` on every buil
 
 `.github/workflows/deploy.yml` runs `node build.mjs --release` on every push to `main` and syncs `public/` to SiteGround via `rsync` over SSH (port `18765`, strict host-key checking, atomic `--delay-updates`, preserving `.well-known/`).
 
+After the upload, the workflow purges the SiteGround page cache for both `playtapeout.com` and `www.playtapeout.com`. It compares the public pages and game manifests with the build using ordinary URLs. A mismatch fails the deployment check even if the upload succeeded.
+
 Configure these in GitHub **Settings → Environments → `production`**:
 - **Secrets:**
   - `SG_HOST` — SiteGround server hostname (from Site Tools → Devs → SSH Keys Manager)
@@ -44,7 +46,7 @@ Configure these in GitHub **Settings → Environments → `production`**:
   - `SG_TARGET_DIR` — defaults to `www/playtapeout.com/public_html`
   - `SG_PORT` — defaults to `18765`
 
-When the game's browser sample or manual changes, run `node tools/sync-game.mjs`, verify with `node build.mjs --release`, commit, and push.
+To update the browser sample and manual, set `TAPEOUT_WEB_TREE` to the game checkout containing the intended Release build before running `node tools/sync-game.mjs`. By default the script checks the `web` worktree first, which may have an older sample. Check the source and level count in `play/sample.json`, verify with `node build.mjs --release`, commit, and push.
 
 Until `kitFormId` is set, the form tells people the wishlist isn't open and saves nothing.
 

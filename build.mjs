@@ -1,4 +1,5 @@
 import { checkSample } from './tools/play-build.mjs';
+import { brotliCompressSync } from 'node:zlib';
 // Builds the site into public/. No packages needed: node build.mjs
 // node build.mjs --release also refuses to finish while anything in site.config.json is missing.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
@@ -31,11 +32,28 @@ const fill = (t, v) => t.replace(/\{\{([\w:-]+)\}\}/g, (all, k) => { if (k.start
 const play = process.env.TAPEOUT_PLAY || [at('play'), at('../VirtualLogicSimulator/VirtualLogicSimulator/tools/WebEngine/out/play'), path.join(webTree, 'tools/WebEngine/out/play')].find(d => fs.existsSync(path.join(d, 'sample.json')));
 if (release && (!play || !manual || missing.length)) throw Error('Missing browser sample, manual or site configuration. Build the Release sample first.');
 const keep = f => !path.basename(f).startsWith('.') && !/ \d+\.\w+$/.test(path.basename(f));
+// SiteGround serves JS, CSS and JSON directly, with long browser cache lifetimes.
+const stamp = (f, dir = out) => f + '?v=' + crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, f))).digest('hex').slice(0, 8);
+function versionResources(file, pattern) {
+  const text = fs.readFileSync(file, 'utf8').replace(pattern, (_, quote, url) => quote + stamp(url, path.dirname(file)) + quote);
+  fs.writeFileSync(file, text);
+  if (fs.existsSync(file + '.br')) fs.writeFileSync(file + '.br', brotliCompressSync(text));
+}
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 fs.cpSync(at('src/assets'), path.join(out, 'assets'), { recursive: true, filter: keep });
-if (manual) fs.cpSync(manual, path.join(out, 'manual'), { recursive: true, filter: keep });
+if (manual) {
+  const dir = path.join(out, 'manual');
+  fs.cpSync(manual, dir, { recursive: true, filter: keep });
+  for (const page of fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.html'))) {
+    versionResources(path.join(dir, page), /(["'])((?:\.\.\/)*(?:js|css)\/[\w.-]+\.(?:js|css))\1/g);
+  }
+}
 if (play) {
   fs.cpSync(play, path.join(out, 'play'), { recursive: true, filter: keep });
+  // Process dependencies first so a change to parts.json also changes the URL of each importer.
+  for (const name of ['saves.js', 'main.js', 'boot.js', 'index.html']) {
+    versionResources(path.join(out, 'play', name), /(["'])((?:\.\/)?[\w-]+\.js|play\.css|(?:files|parts)\.json)\1/g);
+  }
   if (release) {
     const revision = checkSample(path.join(out, 'play'), path.join(out, 'manual'));
     fs.writeFileSync(path.join(out, 'play', 'revision.json'), JSON.stringify(revision, null, 2));
@@ -43,8 +61,6 @@ if (play) {
   }
 } else console.warn('Missing browser sample. The Play button will not work.');
 fs.writeFileSync(path.join(out, '.assetsignore'), '*.br\n'); // Cloudflare makes its own small copies.
-// A changed file gets a new address, so nobody sees an old copy.
-const stamp = f => `${f}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 8)}`;
 
 const pages = [];
 for (const file of fs.readdirSync(at('src/pages')).filter(f => f.endsWith('.html'))) {
@@ -56,7 +72,7 @@ for (const file of fs.readdirSync(at('src/pages')).filter(f => f.endsWith('.html
     social: url && !hide ? `<link rel="canonical" href="${url}${where}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="${esc(cfg.name)}">\n<meta property="og:title" content="${esc(meta.title)}">\n<meta property="og:description" content="${esc(meta.desc)}">\n<meta property="og:url" content="${url}${where}">\n<meta property="og:image" content="${url}/assets/img/share.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="The Tapeout logo above a circuit made of tape">\n<meta name="twitter:card" content="summary_large_image">\n` : '',
     scripts: (meta.live === 'true' ? '<script defer src="/assets/js/tape.min.js"></script>\n' : '') + (meta.live || meta.script ? '<script defer src="/assets/js/site.js"></script>\n' : '') };
   v.content = fill(src.slice(m[0].length), v).trim();
-  const html = fill(layout, v).replace(/(href|src)="(\/assets\/(?:css|js)\/[^"?]+)"/g, (all, a, f) => `${a}="${stamp(f)}"`);
+  const html = fill(layout, v).replace(/(href|src)="(\/assets\/(?:css|js|press)\/[^"?]+)"/g, (all, a, f) => `${a}="${stamp(f)}"`);
   const to = name === 'index' || name === '404' ? `${name}.html` : `${name}/index.html`; fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true }); fs.writeFileSync(path.join(out, to), html);
   if (!hide) pages.push(where);
 }
@@ -124,6 +140,9 @@ ${redirectRules}
 
 # Security headers
 <IfModule mod_headers.c>
+  <FilesMatch "\\.html$">
+    Header always set Cache-Control "private, no-cache"
+  </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"

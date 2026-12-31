@@ -2,6 +2,7 @@ public/
 node_modules/
 .wrangler/
 .local/
+/github.sh
 .DS_Store
 *.csv
 .env*

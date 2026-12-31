@@ -72,3 +72,23 @@ jobs:
             -e "$SSH_CMD" \
             public/ \
             "${SG_USER}@${SG_HOST}:${SG_TARGET_DIR}/"
+
+          # SiteGround can keep serving old HTML after the files have changed.
+          $SSH_CMD "${SG_USER}@${SG_HOST}" 'sh -se' <<'REMOTE'
+          for host in playtapeout.com www.playtapeout.com; do
+            curl -fsS --max-time 20 -X PURGE -H "Host: $host" 'http://127.0.0.1/*' \
+              -o /dev/null -w "$host cache purge HTTP %{http_code}\n"
+          done
+          REMOTE
+
+      - name: Compare live pages and game manifests with the release
+        run: |
+          set -euo pipefail
+          for host in playtapeout.com www.playtapeout.com; do
+            for page in / /press/ /speed/ /manual/ /play/ /play/sample.json /play/revision.json; do
+              file="public$page"
+              if [[ "$page" == */ ]]; then file+="index.html"; fi
+              echo "Checking https://$host$page"
+              curl -fsS --compressed --max-time 30 --retry 2 "https://$host$page" | cmp "$file" -
+            done
+          done
