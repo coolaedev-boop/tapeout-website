@@ -73,13 +73,26 @@ jobs:
             public/ \
             "${SG_USER}@${SG_HOST}:${SG_TARGET_DIR}/"
 
-          # SiteGround can keep serving old HTML after the files have changed.
-          $SSH_CMD "${SG_USER}@${SG_HOST}" 'sh -se' <<'REMOTE'
-          for host in playtapeout.com www.playtapeout.com; do
-            curl -fsS --max-time 20 -X PURGE -H "Host: $host" 'http://127.0.0.1/*' \
-              -o /dev/null -w "$host cache purge HTTP %{http_code}\n"
-          done
-          REMOTE
+          # Use the hosting account's Site Tools client, as SiteGround Speed Optimizer does.
+          # One request for the registered domain covers www and all child paths.
+          $SSH_CMD "${SG_USER}@${SG_HOST}" php <<'PHP'
+          <?php
+          $client = stream_socket_client('unix:///chroot/tmp/site-tools.sock', $errno, $error, 5);
+          if (!$client) exit(1);
+          stream_set_timeout($client, 20);
+          $request = [
+              'api' => 'domain-all', 'cmd' => 'update', 'settings' => ['json' => 1],
+              'params' => ['id' => 'playtapeout.com', 'flush_cache' => '1', 'path' => '/(.*)']
+          ];
+          fwrite($client, json_encode($request) . "\n");
+          $response = json_decode(fgets($client, 32768), true);
+          fclose($client);
+          if (!is_array($response) || isset($response['err_code'])) {
+              fwrite(STDERR, "SiteGround cache flush failed.\n");
+              exit(1);
+          }
+          echo "SiteGround cache flush accepted.\n";
+          PHP
 
       - name: Compare live pages and game manifests with the release
         run: |
