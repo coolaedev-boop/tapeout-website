@@ -1,8 +1,8 @@
 # Tapeout · Playtest 3 reviewer guide
 
 **Dream Rocket Design** · marcelle.j@dreamrocketdesign.com · December 30, 2026
-**Desktop** [PT3-20261230.1-Playtest](https://github.com/coolaedev-boop/tapeout-playtest/releases/tag/PT3-20261230.1) · game commit `e75c491f7514490a4388f521d56f46f1dcc55f80`
-**Browser sample in this site build** `a8ad01d7c315e3ae` · separate 33-level Switches and Numbers campaign
+**Desktop** [PT3-20261230.2-Playtest](https://github.com/coolaedev-boop/tapeout-playtest/releases/tag/PT3-20261230.2) · game commit `96162a5e4e9be8c953f8ff79d96e7f6c1f0949d0`
+**Browser sample in this site build** `2e93f3af8a04c66a` · separate 33-level Switches and Numbers campaign
 
 Tapeout is a single-player logic game. Lay conductive tape between switches and lights, cross signals with gate tape and turn working circuits into reusable chips. You can inspect a gate down to its digital transistor model.
 

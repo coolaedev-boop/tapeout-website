@@ -1,5 +1,5 @@
 // The page around the game: files, saves, the frame clock, and every key, mouse, finger and pad.
-import { dotnet } from './_framework/dotnet.js?123d04a2db';
+import { dotnet } from './_framework/dotnet.js?6c49ad2ec0';
 import { openGraphics, readPixels } from './gpu.js';
 import * as sound from './audio.js';
 import * as saves from './saves.js';

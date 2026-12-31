@@ -8,7 +8,7 @@ gates, gates become chips, and chips open so you can go back inside. When
 something's wrong, the game shows you which row fails. Example machines include
 a GPU and a quad-core CPU.
 
-Status      Playtest 3, build 20261230.1. No commercial release date
+Status      Playtest 3, build 20261230.2. No commercial release date
 Players     Single-player
 Price       $17.99 USD, planned for Early Access
 Runs on     Desktop playtest targets include Apple Silicon, Windows x64 and Linux x64. Validation is ongoing.
@@ -18,7 +18,7 @@ Demo        A free desktop demo is planned.
 Browser sample   https://www.playtapeout.com/play/
 A separate 33-level campaign covering Switches and Numbers. The browser runs on one
 thread without Sandbox, native circuit code generation, Assemble or chip sign-off.
-PT3 desktop     https://github.com/coolaedev-boop/tapeout-playtest/releases/tag/PT3-20261230.1
+PT3 desktop     https://github.com/coolaedev-boop/tapeout-playtest/releases/tag/PT3-20261230.2
 49 levels, three exams, Sandbox, Memory, Sound, Play and a Tapeout preview.
 Art, Code, Scene, Debug, Assemble, PCB export and sign-off are locked.
 Images include development features outside the public build.
